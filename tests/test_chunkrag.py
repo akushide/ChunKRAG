@@ -1,0 +1,157 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+
+from chunkrag import config
+from chunkrag.chunkers import atoms_of, chunk_fixed, chunk_heading, chunk_parent_child, flat_words
+from chunkrag.normalize import ZWNJ, match_key, n_words, normalize
+from chunkrag.parser import parse_markdown
+
+DATA = os.path.join(os.path.dirname(__file__), "..", "data")
+
+SAMPLE = """<!-- table_000 -->
+```json
+{"headers": ["عنوان", "فهرست مطالب", "صفحه"], "rows": [["فصل اول:", "تعاریف", "۳"]]}
+```
+
+## مقدمه:
+متن مقدمه سند.
+
+# فصل اول- تعاریف
+
+## ماده ۱-
+تعاریف عبارتند از:
+
+### ۱-۱- وزارت:
+منظور وزارت علوم است.
+
+### تبصره ۱ —
+متن تبصره یک. جمله دوم تبصره.
+
+### ماده ۲.
+متن ماده دو که با سه علامت آمده است.
+
+# «پیوست شماره چهار»
+
+## دستورالعمل نحوه نگهداری اموال
+## موضوع ماده «۶۳» آیین‌نامه مالی و معاملاتی
+
+## ۱ — کلیات
+
+## مادۀ ۱ —
+متن ماده یک پیوست.
+
+# ۲ — انتقالات
+
+## ماده ۶ —
+متن ماده شش مطابق جدول زیر:
+
+<!-- table_001 -->
+```json
+{"table_id": "table_001", "headers": ["ردیف", "بازه"], "rows": [["۱", "کمتر از «۱۰۰»"], ["۲", "----"]]}
+```
+"""
+
+
+class NormalizeTest(unittest.TestCase):
+    def test_keeps_zwnj_and_correct_words(self):
+        s = "استاد ممتازی و فوق‌العاده و آیین‌نامه"
+        self.assertEqual(normalize(s), s)
+        self.assertIn(ZWNJ, normalize("می‌شود"))
+
+    def test_unifies_letters_digits_and_marks(self):
+        self.assertEqual(normalize("مادۀ ۲۱ و مادهٔ ٢٢ كيف"), "ماده 21 و ماده 22 کیف")
+        self.assertEqual(normalize("مـــاده‌ ‌دو"), "ماده دو")
+
+    def test_match_key_ignores_zwnj(self):
+        self.assertEqual(match_key("فوق‌العاده"), match_key("فوقالعاده"))
+
+
+class ParserTest(unittest.TestCase):
+    def setUp(self):
+        self.doc = parse_markdown(SAMPLE, "T", "سند آزمایشی")
+        self.by_uid = {a.uid.split("#")[0]: a for a in self.doc.articles}
+
+    def test_articles_and_ids(self):
+        self.assertEqual([a.uid.split("#")[0] for a in self.doc.articles if a.number],
+                         ["T/F1/M1", "T/F1/M2", "T/P4.1/M1", "T/P4.2/M6"])
+
+    def test_toc_is_not_content(self):
+        self.assertFalse(any("فهرست" in b.text for a in self.doc.articles for b in a.blocks))
+
+    def test_irregular_headings(self):
+        kinds = {i["kind"] for i in self.doc.issues}
+        self.assertIn("article_level", kinds)        # ### ماده 2
+        self.assertIn("h1_not_chapter", kinds)       # # 2 — انتقالات
+        a = self.by_uid["T/P4.2/M6"]
+        self.assertTrue(a.chapter.startswith("پیوست شماره چهار: دستورالعمل نحوه نگهداری اموال"))
+        self.assertEqual(a.section, "2 — انتقالات")
+
+    def test_subheadings_and_tables_stay_in_their_article(self):
+        a = self.by_uid["T/F1/M1"]
+        self.assertEqual([b.label for b in a.blocks], ["", "1-1- وزارت", "تبصره 1"])
+        self.assertEqual(a.blocks[1].text, "1-1- وزارت: منظور وزارت علوم است.")
+        t = self.by_uid["T/P4.2/M6"].blocks[-1]
+        self.assertEqual(t.kind, "table")
+        self.assertEqual(t.text.split("\n"), ["ردیف: 1 | بازه: کمتر از «100»", "ردیف: 2"])
+
+
+def real_docs():
+    for fname, (doc_id, title) in config.DOCS.items():
+        path = os.path.join(DATA, fname)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                yield parse_markdown(f.read(), doc_id, title)
+
+
+class ChunkInvariantTest(unittest.TestCase):
+    """No strategy may lose or invent text. Run on the sample and on every real document present."""
+
+    def docs(self):
+        return [parse_markdown(SAMPLE, "T", "سند آزمایشی"), *real_docs()]
+
+    def test_fixed_reconstructs_the_document(self):
+        for doc in self.docs():
+            words = [w for w, _ in flat_words(doc)]
+            for size, overlap in [(50, 10), (200, 40)]:
+                chunks = chunk_fixed(doc, size, overlap)
+                rebuilt = []
+                for c in chunks:
+                    w = c["text"].split()
+                    self.assertLessEqual(len(w), size)
+                    rebuilt += w[len(rebuilt) - c["start_word"]:]
+                self.assertEqual(rebuilt, words, doc.doc_id)
+
+    def test_heading_and_parent_child_cover_every_atom(self):
+        for doc in self.docs():
+            heading = chunk_heading(doc, 350)
+            parents, children = chunk_parent_child(doc, 600, 90, 20)
+            pid = {p["id"]: p for p in parents}
+            self.assertEqual(len({c["id"] for c in heading}), len(heading))
+            self.assertEqual(len({c["id"] for c in children}), len(children))
+            for name, recs in (("heading", heading), ("parent", parents), ("child", children)):
+                by_art = {}
+                for r in recs:
+                    self.assertEqual(len(r["refs"]), 1)
+                    by_art.setdefault(r["primary"], []).append(r["text"])
+                for art in doc.articles:
+                    texts = "\n".join(by_art.get(art.uid, []))
+                    for atom in atoms_of(art, 90):
+                        self.assertIn(atom.text, texts, f"{name} lost text of {art.uid}")
+            for c in children:
+                self.assertIn(c["parent_id"], pid)
+                self.assertEqual(pid[c["parent_id"]]["primary"], c["primary"])
+                body = c["text"].split("\n", 1)[1]
+                self.assertLessEqual(n_words(body), 90 + 20 + 8, c["text"])   # +ctx line of a table continuation
+
+    def test_size_limits(self):
+        for doc in self.docs():
+            for c in chunk_heading(doc, 350):
+                body = c["text"].split("\n", 1)[1]
+                self.assertLessEqual(n_words(body), int(350 * 1.2) + 8)
+
+
+if __name__ == "__main__":
+    unittest.main()
