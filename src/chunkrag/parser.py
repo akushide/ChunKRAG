@@ -200,7 +200,7 @@ def parse_markdown(source: str, doc_id: str, title: str) -> Document:
             if level != 2:
                 issue("article_level", line_no, f"«{title_}» با {'#' * level} آمده است (انتظار: ##)")
             new_article(int(mart.group(1)), f"ماده {mart.group(1)}", mart.group(2).strip(), level, line_no)
-        elif await_title and level <= 2 and not title_.startswith("مقدمه"):
+        elif await_title and level <= 2 and not title_.startswith("مقدمه") and (":" not in ch_label or title_.startswith("موضوع")):
             # appendix title given as a heading right after "# پیوست شماره N"
             if ":" not in ch_label and not title_.startswith("موضوع"):
                 ch_label = f"{ch_label}: {re.split(r'\s+موضوع\s', title_)[0]}"
@@ -232,6 +232,17 @@ def parse_markdown(source: str, doc_id: str, title: str) -> Document:
     if in_code:
         issue("unclosed_code", code_line, "بلوک ``` بسته نشده است")
     close_article()
+
+    # Sections inside an appendix are of two kinds: separate sub-regulations that restart at
+    # ماده 1 (kept in the uid), or mere groupings of one continuous numbering (dropped from it).
+    by_chapter = {}
+    for a in doc.articles:
+        by_chapter.setdefault((a.chapter_kind, a.chapter_no), []).append(a)
+    for arts in by_chapter.values():
+        nums = [a.number for a in arts if a.number]
+        if len(nums) == len(set(nums)):
+            for a in arts:
+                a.section_no = 0
 
     seen = {}
     for a in doc.articles:                    # duplicate numbers must not share a uid

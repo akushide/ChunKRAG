@@ -76,7 +76,13 @@ class ParserTest(unittest.TestCase):
 
     def test_articles_and_ids(self):
         self.assertEqual([a.uid.split("#")[0] for a in self.doc.articles if a.number],
-                         ["T/F1/M1", "T/F1/M2", "T/P4.1/M1", "T/P4.2/M6"])
+                         ["T/F1/M1", "T/F1/M2", "T/P4/M1", "T/P4/M6"])
+
+    def test_sub_regulations_keep_their_own_numbering(self):
+        md = "# پیوست شماره هفت: پایه تشویقی\n\n## دستورالعمل بند الف\n\n## ماده ۱ —\nالف یک.\n\n## دستورالعمل بند ب\n\n## ماده ۱ —\nب یک.\n"
+        doc = parse_markdown("# فصل اول: کلیات\n\n## ماده ۱ —\nمتن.\n\n" + md, "T", "سند")
+        self.assertEqual([a.uid for a in doc.articles if a.number], ["T/F1/M1", "T/P7.1/M1", "T/P7.2/M1"])
+        self.assertFalse([i for i in doc.issues if i["kind"] == "duplicate_article"])
 
     def test_toc_is_not_content(self):
         self.assertFalse(any("فهرست" in b.text for a in self.doc.articles for b in a.blocks))
@@ -85,7 +91,7 @@ class ParserTest(unittest.TestCase):
         kinds = {i["kind"] for i in self.doc.issues}
         self.assertIn("article_level", kinds)        # ### ماده 2
         self.assertIn("h1_not_chapter", kinds)       # # 2 — انتقالات
-        a = self.by_uid["T/P4.2/M6"]
+        a = self.by_uid["T/P4/M6"]
         self.assertTrue(a.chapter.startswith("پیوست شماره چهار: دستورالعمل نحوه نگهداری اموال"))
         self.assertEqual(a.section, "2 — انتقالات")
 
@@ -93,7 +99,7 @@ class ParserTest(unittest.TestCase):
         a = self.by_uid["T/F1/M1"]
         self.assertEqual([b.label for b in a.blocks], ["", "1-1- وزارت", "تبصره 1"])
         self.assertEqual(a.blocks[1].text, "1-1- وزارت: منظور وزارت علوم است.")
-        t = self.by_uid["T/P4.2/M6"].blocks[-1]
+        t = self.by_uid["T/P4/M6"].blocks[-1]
         self.assertEqual(t.kind, "table")
         self.assertEqual(t.text.split("\n"), ["ردیف: 1 | بازه: کمتر از «100»", "ردیف: 2"])
 

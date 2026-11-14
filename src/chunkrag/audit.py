@@ -166,7 +166,8 @@ def audit(doc, source: str) -> dict:
         if re.match(r"^(تبصره|ماده)\s*\d*\s*[-–—:.]", nl):
             add("هشدار", "ساختار", f"خط با «{nl[:25]}…» شروع می‌شود ولی علامت عنوان (#) ندارد", no)
         for m in REPEAT_RE.finditer(nl):
-            if not re.fullmatch(r"[\d\s/.-]+", m.group(1)):
+            single_word_list = " " not in m.group(1) and "،" in m.group(0)     # "منظور از وزارت، وزارت علوم"
+            if not re.fullmatch(r"[\d\s/.-]+", m.group(1)) and not single_word_list:
                 add("هشدار", "تکرار", f"تکرار پشت‌سرهم «{m.group(1)}»", no)
     return res
 
