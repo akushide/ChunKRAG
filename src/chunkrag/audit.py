@@ -97,7 +97,7 @@ def audit(doc, source: str) -> dict:
                 notes.append(int(m.group(1)) if m.group(1) else 0)
             elif b.kind == "text" and b.label and b.text.startswith(b.label + ":"):
                 m = ITEM_RE.match(b.label)
-                if m:
+                if m and not re.match(r"^\d+\s*-\s*\d+\s*-\s*\d+", b.label):     # 1-4-1 is a sub-item, not an item
                     items.append((int(m.group(1)), int(m.group(2))))
         numbered = [n for n in notes if n]
         if numbered and 0 in notes:
