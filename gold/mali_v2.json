@@ -10,7 +10,6 @@
   "type": "عددی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -24,7 +23,6 @@
   "type": "عددی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -38,7 +36,6 @@
   "type": "عددی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -52,7 +49,6 @@
   "type": "عددی",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -66,7 +62,6 @@
   "type": "عددی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -80,7 +75,6 @@
   "type": "عددی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -94,7 +88,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -103,23 +96,13 @@
   "question": "سقف مبلغ معاملات جزئی چقدر است؟",
   "answer": "طبق بند «الف» مادهٔ ۴۲ آیین‌نامه (مصوب ۱۳۹۷): ۲۵۰٬۰۰۰٬۰۰۰ ریال. تبصرهٔ ۱ همین ماده اجازه می‌دهد دانشگاه از نصاب سالانهٔ هیأت وزیران پیروی کند؛ این نصاب‌ها هر سال متناسب با تورم بازنگری می‌شوند و سقف معاملات کوچک در سال ۱۴۰۵، ۴٬۲۳۰٬۰۰۰٬۰۰۰ ریال است.",
   "refs": [
-   "Mali/F5/M42"
+   "Mali/F5/M42",
+   "Nesab1405/X0/M1"
   ],
-  "type": "عددی",
+  "type": "چندماده‌ای",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [
-   {
-    "title": "تصویب‌نامهٔ هیأت وزیران دربارهٔ نصاب معاملات سال ۱۴۰۵",
-    "date": "1405/03/11",
-    "values_rial": {
-     "کوچک": "تا 4,230,000,000",
-     "متوسط": "بیش از 4,230,000,000 تا 42,300,000,000",
-     "بزرگ": "بیش از 42,300,000,000"
-    }
-   }
-  ],
-  "review_note": "اصلاح‌شده طبق نظر بازبین: سقف معاملات، معیار مالی و الزام‌آور تفکیک معاملات سازمانی به سه سطح «کوچک یا جزئی»، «متوسط» و «بزرگ (کلان)» بر مبنای تبصره (۱) ماده (۳) قانون برگزاری مناقصات است. این سقف‌ها هرساله متناسب با تورم عمومی بازنگری می‌شوند. در سال 1397 این عدد، 250.000.000 ریال بود. اما در سال 1405، این عدد معادل 4.230.000.000 ریال می باشد."
+  "review_note": "اصلاح‌شده طبق نظر بازبین: سقف معاملات، معیار مالی و الزام‌آور تفکیک معاملات سازمانی به سه سطح «کوچک یا جزئی»، «متوسط» و «بزرگ (کلان)» بر مبنای تبصره (۱) ماده (۳) قانون برگزاری مناقصات است. این سقف‌ها هرساله متناسب با تورم عمومی بازنگری می‌شوند. در سال 1397 این عدد، 250.000.000 ریال بود. اما در سال 1405، این عدد معادل 4.230.000.000 ریال می باشد. | چندسندی: آیین‌نامه + مصوبهٔ نصاب ۱۴۰۵"
  },
  {
   "id": "Mali-Q09",
@@ -127,23 +110,13 @@
   "question": "معامله‌ای به مبلغ یک میلیارد ریال در کدام دستهٔ معاملات قرار می‌گیرد؟",
   "answer": "طبق نصاب متن آیین‌نامه (۱۳۹۷) معاملهٔ متوسط است، چون از ۲۵۰ میلیون ریال بیشتر و از ده برابر آن (۲٫۵ میلیارد ریال) کمتر است. اما با نصاب سال ۱۴۰۵ هیأت وزیران، که تبصرهٔ ۱ مادهٔ ۴۲ پیروی از آن را مجاز می‌داند، معاملهٔ جزئی (کوچک) است، چون از ۴٫۲۳ میلیارد ریال کمتر است.",
   "refs": [
-   "Mali/F5/M42"
+   "Mali/F5/M42",
+   "Nesab1405/X0/M1"
   ],
-  "type": "عددی",
+  "type": "چندماده‌ای",
   "difficulty": "دشوار",
   "status": "approved",
-  "external": [
-   {
-    "title": "تصویب‌نامهٔ هیأت وزیران دربارهٔ نصاب معاملات سال ۱۴۰۵",
-    "date": "1405/03/11",
-    "values_rial": {
-     "کوچک": "تا 4,230,000,000",
-     "متوسط": "بیش از 4,230,000,000 تا 42,300,000,000",
-     "بزرگ": "بیش از 42,300,000,000"
-    }
-   }
-  ],
-  "review_note": "اصلاح‌شده طبق نظر بازبین: با توجه به سقف معاملات در سال 1397، این معاملاه در مقیاس متوسط است. اما با توجه به سقف معاملات در سال 1405، این معامله در زمره معاملات جزئی و یا کوچک است."
+  "review_note": "اصلاح‌شده طبق نظر بازبین: با توجه به سقف معاملات در سال 1397، این معاملاه در مقیاس متوسط است. اما با توجه به سقف معاملات در سال 1405، این معامله در زمره معاملات جزئی و یا کوچک است. | چندسندی: آیین‌نامه + مصوبهٔ نصاب ۱۴۰۵"
  },
  {
   "id": "Mali-Q10",
@@ -156,7 +129,6 @@
   "type": "عددی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -170,7 +142,6 @@
   "type": "عددی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -184,7 +155,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -198,7 +168,6 @@
   "type": "عددی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -212,7 +181,6 @@
   "type": "عددی",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -226,7 +194,6 @@
   "type": "عددی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -241,7 +208,6 @@
   "type": "چندماده‌ای",
   "difficulty": "دشوار",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -255,7 +221,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -269,7 +234,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -283,7 +247,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -297,7 +260,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -311,7 +273,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "دشوار",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -325,7 +286,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -339,7 +299,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -353,7 +312,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -367,7 +325,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -381,7 +338,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -396,7 +352,6 @@
   "type": "چندماده‌ای",
   "difficulty": "دشوار",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -411,7 +366,6 @@
   "type": "چندماده‌ای",
   "difficulty": "دشوار",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -426,7 +380,6 @@
   "type": "چندماده‌ای",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -442,7 +395,6 @@
   "type": "چندماده‌ای",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -457,7 +409,6 @@
   "type": "چندماده‌ای",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -472,7 +423,6 @@
   "type": "چندماده‌ای",
   "difficulty": "دشوار",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -486,7 +436,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -500,7 +449,6 @@
   "type": "جدولی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -514,7 +462,6 @@
   "type": "جدولی",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -528,7 +475,6 @@
   "type": "جدولی",
   "difficulty": "آسان",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -542,7 +488,6 @@
   "type": "شرطی و استثنا",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -556,7 +501,6 @@
   "type": "بی‌پاسخ در متن",
   "difficulty": "دشوار",
   "status": "approved",
-  "external": [],
   "review_note": null
  },
  {
@@ -570,7 +514,6 @@
   "type": "بی‌پاسخ در متن",
   "difficulty": "دشوار",
   "status": "approved",
-  "external": [],
   "review_note": "اصلاح‌شده طبق نظر بازبین: در متن نیامده است؛ آیین‌نامه نصاب ۲۵۰ میلیون ریال را در سال 1397 تعیین کرده و اجازه داده تا طرح مجدد در هیأت امنا از نصاب سالانهٔ هیأت وزیران پیروی شود."
  },
  {
@@ -582,7 +525,6 @@
   "type": "بی‌پاسخ در متن",
   "difficulty": "متوسط",
   "status": "approved",
-  "external": [],
   "review_note": null
  }
 ]
