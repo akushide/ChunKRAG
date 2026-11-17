@@ -161,3 +161,14 @@ class ChunkInvariantTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRetrievalEval(unittest.TestCase):
+    def test_bm25_ranks_matching_doc_first(self):
+        from chunkrag.retrieval_eval import BM25
+        bm = BM25(["سال مالی دانشگاه از فروردین شروع می‌شود", "نصاب معاملات جزئی", "مرخصی استحقاقی کارکنان"])
+        self.assertEqual(bm.search("نصاب معاملات", 1), [1])
+
+    def test_article_uid_strips_part(self):
+        from chunkrag.retrieval_eval import art
+        self.assertEqual(art("FM/X0/M0#2"), "FM/X0/M0")

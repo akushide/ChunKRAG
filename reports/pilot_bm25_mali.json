@@ -1,0 +1,8468 @@
+{
+ "n_answerable": 37,
+ "summary": {
+  "fixed_w100_o20": {
+   "3": {
+    "Hit": 0.972972972972973,
+    "Recall": 0.918918918918919,
+    "MRR": 0.9459459459459459,
+    "ctx_words": 299.8378378378378
+   },
+   "5": {
+    "Hit": 1.0,
+    "Recall": 1.0,
+    "MRR": 0.9527027027027027,
+    "ctx_words": 499.7837837837838
+   },
+   "7": {
+    "Hit": 1.0,
+    "Recall": 1.0,
+    "MRR": 0.9527027027027027,
+    "ctx_words": 699.7297297297297
+   }
+  },
+  "fixed_w200_o40": {
+   "3": {
+    "Hit": 0.972972972972973,
+    "Recall": 0.9459459459459459,
+    "MRR": 0.9594594594594594,
+    "ctx_words": 597.081081081081
+   },
+   "5": {
+    "Hit": 1.0,
+    "Recall": 0.9864864864864865,
+    "MRR": 0.9648648648648649,
+    "ctx_words": 996.4864864864865
+   },
+   "7": {
+    "Hit": 1.0,
+    "Recall": 1.0,
+    "MRR": 0.9648648648648649,
+    "ctx_words": 1395.8918918918919
+   }
+  },
+  "fixed_w400_o80": {
+   "3": {
+    "Hit": 0.972972972972973,
+    "Recall": 0.9324324324324325,
+    "MRR": 0.9459459459459459,
+    "ctx_words": 1183.5675675675675
+   },
+   "5": {
+    "Hit": 1.0,
+    "Recall": 1.0,
+    "MRR": 0.9513513513513514,
+    "ctx_words": 1969.3513513513512
+   },
+   "7": {
+    "Hit": 1.0,
+    "Recall": 1.0,
+    "MRR": 0.9513513513513514,
+    "ctx_words": 2765.135135135135
+   }
+  },
+  "heading": {
+   "3": {
+    "Hit": 1.0,
+    "Recall": 0.9504504504504506,
+    "MRR": 0.972972972972973,
+    "ctx_words": 404.2972972972973
+   },
+   "5": {
+    "Hit": 1.0,
+    "Recall": 0.9774774774774776,
+    "MRR": 0.972972972972973,
+    "ctx_words": 649.2432432432432
+   },
+   "7": {
+    "Hit": 1.0,
+    "Recall": 0.9864864864864865,
+    "MRR": 0.972972972972973,
+    "ctx_words": 954.8378378378378
+   }
+  },
+  "parent_child": {
+   "3": {
+    "Hit": 1.0,
+    "Recall": 0.9639639639639641,
+    "MRR": 0.972972972972973,
+    "ctx_words": 464.5945945945946
+   },
+   "5": {
+    "Hit": 1.0,
+    "Recall": 0.9774774774774776,
+    "MRR": 0.972972972972973,
+    "ctx_words": 737.2972972972973
+   },
+   "7": {
+    "Hit": 1.0,
+    "Recall": 0.9864864864864865,
+    "MRR": 0.972972972972973,
+    "ctx_words": 1043.5675675675675
+   }
+  }
+ },
+ "groups": {
+  "fixed_w100_o20": {
+   "type": {
+    "جدولی": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 298.6666666666667
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 498.6666666666667
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 698.0
+     }
+    },
+    "شرطی و استثنا": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9642857142857143,
+      "ctx_words": 300.0
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9642857142857143,
+      "ctx_words": 500.0
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9642857142857143,
+      "ctx_words": 700.0
+     }
+    },
+    "عددی": {
+     "3": {
+      "Hit": 0.9090909090909091,
+      "Recall": 0.9090909090909091,
+      "MRR": 0.8636363636363636,
+      "ctx_words": 300.0
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.8863636363636364,
+      "ctx_words": 500.0
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.8863636363636364,
+      "ctx_words": 700.0
+     }
+    },
+    "چندماده‌ای": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.7777777777777778,
+      "MRR": 1.0,
+      "ctx_words": 299.77777777777777
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 499.55555555555554
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 699.5555555555555
+     }
+    }
+   },
+   "difficulty": {
+    "آسان": {
+     "3": {
+      "Hit": 0.9333333333333333,
+      "Recall": 0.9333333333333333,
+      "MRR": 0.8666666666666667,
+      "ctx_words": 299.8666666666667
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.8833333333333333,
+      "ctx_words": 499.8666666666667
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.8833333333333333,
+      "ctx_words": 699.7333333333333
+     }
+    },
+    "دشوار": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.9166666666666666,
+      "MRR": 1.0,
+      "ctx_words": 299.6666666666667
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 499.6666666666667
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 699.6666666666666
+     }
+    },
+    "متوسط": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.90625,
+      "MRR": 1.0,
+      "ctx_words": 299.875
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 499.75
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 699.75
+     }
+    }
+   }
+  },
+  "fixed_w200_o40": {
+   "type": {
+    "جدولی": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 585.3333333333334
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 985.3333333333334
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1378.0
+     }
+    },
+    "شرطی و استثنا": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 600.0
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1000.0
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1400.0
+     }
+    },
+    "عددی": {
+     "3": {
+      "Hit": 0.9090909090909091,
+      "Recall": 0.9090909090909091,
+      "MRR": 0.8636363636363636,
+      "ctx_words": 596.1818181818181
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.8818181818181817,
+      "ctx_words": 996.1818181818181
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.8818181818181817,
+      "ctx_words": 1396.1818181818182
+     }
+    },
+    "چندماده‌ای": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.8888888888888888,
+      "MRR": 1.0,
+      "ctx_words": 597.5555555555555
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 0.9444444444444444,
+      "MRR": 1.0,
+      "ctx_words": 995.1111111111111
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1395.111111111111
+     }
+    }
+   },
+   "difficulty": {
+    "آسان": {
+     "3": {
+      "Hit": 0.9333333333333333,
+      "Recall": 0.9333333333333333,
+      "MRR": 0.9,
+      "ctx_words": 595.7333333333333
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9133333333333333,
+      "ctx_words": 995.7333333333333
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9133333333333333,
+      "ctx_words": 1394.2666666666667
+     }
+    },
+    "دشوار": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 596.3333333333334
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 996.3333333333334
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1396.3333333333333
+     }
+    },
+    "متوسط": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.9375,
+      "MRR": 1.0,
+      "ctx_words": 598.625
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 0.96875,
+      "MRR": 1.0,
+      "ctx_words": 997.25
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1397.25
+     }
+    }
+   }
+  },
+  "fixed_w400_o80": {
+   "type": {
+    "جدولی": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1126.0
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1852.0
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 2652.0
+     }
+    },
+    "شرطی و استثنا": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1200.0
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 2000.0
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 2794.4285714285716
+     }
+    },
+    "عددی": {
+     "3": {
+      "Hit": 0.9090909090909091,
+      "Recall": 0.9090909090909091,
+      "MRR": 0.8181818181818182,
+      "ctx_words": 1185.090909090909
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.8363636363636363,
+      "ctx_words": 1977.6363636363637
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.8363636363636363,
+      "ctx_words": 2770.5454545454545
+     }
+    },
+    "چندماده‌ای": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.8333333333333334,
+      "MRR": 1.0,
+      "ctx_words": 1175.3333333333333
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1950.6666666666667
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 2750.6666666666665
+     }
+    }
+   },
+   "difficulty": {
+    "آسان": {
+     "3": {
+      "Hit": 0.9333333333333333,
+      "Recall": 0.9333333333333333,
+      "MRR": 0.8666666666666667,
+      "ctx_words": 1174.2666666666667
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.88,
+      "ctx_words": 1974.2666666666667
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.88,
+      "ctx_words": 2763.866666666667
+     }
+    },
+    "دشوار": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.9166666666666666,
+      "MRR": 1.0,
+      "ctx_words": 1163.0
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1963.0
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 2763.0
+     }
+    },
+    "متوسط": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.9375,
+      "MRR": 1.0,
+      "ctx_words": 1200.0
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1967.125
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 2767.125
+     }
+    }
+   }
+  },
+  "heading": {
+   "type": {
+    "جدولی": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 570.3333333333334
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 719.6666666666666
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1052.6666666666667
+     }
+    },
+    "شرطی و استثنا": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9642857142857143,
+      "ctx_words": 395.57142857142856
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9642857142857143,
+      "ctx_words": 649.4285714285714
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9642857142857143,
+      "ctx_words": 1018.9285714285714
+     }
+    },
+    "عددی": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9545454545454546,
+      "ctx_words": 410.45454545454544
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9545454545454546,
+      "ctx_words": 639.7272727272727
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9545454545454546,
+      "ctx_words": 920.0
+     }
+    },
+    "چندماده‌ای": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.7962962962962963,
+      "MRR": 1.0,
+      "ctx_words": 355.0
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 0.9074074074074076,
+      "MRR": 1.0,
+      "ctx_words": 637.1111111111111
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 0.9444444444444444,
+      "MRR": 1.0,
+      "ctx_words": 865.1111111111111
+     }
+    }
+   },
+   "difficulty": {
+    "آسان": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9666666666666667,
+      "ctx_words": 421.8666666666667
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9666666666666667,
+      "ctx_words": 661.0666666666667
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9666666666666667,
+      "ctx_words": 957.2666666666667
+     }
+    },
+    "دشوار": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.9166666666666666,
+      "MRR": 1.0,
+      "ctx_words": 417.1666666666667
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 698.1666666666666
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 947.8333333333334
+     }
+    },
+    "متوسط": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.9166666666666666,
+      "MRR": 0.96875,
+      "ctx_words": 383.0
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 0.9479166666666666,
+      "MRR": 0.96875,
+      "ctx_words": 619.8125
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 0.96875,
+      "MRR": 0.96875,
+      "ctx_words": 955.1875
+     }
+    }
+   }
+  },
+  "parent_child": {
+   "type": {
+    "جدولی": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 478.6666666666667
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 675.6666666666666
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1050.6666666666667
+     }
+    },
+    "شرطی و استثنا": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 470.7857142857143
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 785.2857142857143
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1078.4285714285713
+     }
+    },
+    "عددی": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9090909090909091,
+      "ctx_words": 460.8181818181818
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9090909090909091,
+      "ctx_words": 716.7272727272727
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9090909090909091,
+      "ctx_words": 1111.7272727272727
+     }
+    },
+    "چندماده‌ای": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.8518518518518519,
+      "MRR": 1.0,
+      "ctx_words": 454.8888888888889
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 0.9074074074074076,
+      "MRR": 1.0,
+      "ctx_words": 708.3333333333334
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 0.9444444444444444,
+      "MRR": 1.0,
+      "ctx_words": 903.6666666666666
+     }
+    }
+   },
+   "difficulty": {
+    "آسان": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9333333333333333,
+      "ctx_words": 506.6666666666667
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9333333333333333,
+      "ctx_words": 777.2666666666667
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 0.9333333333333333,
+      "ctx_words": 1081.2
+     }
+    },
+    "دشوار": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.9166666666666666,
+      "MRR": 1.0,
+      "ctx_words": 499.3333333333333
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 798.8333333333334
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 1.0,
+      "MRR": 1.0,
+      "ctx_words": 1015.8333333333334
+     }
+    },
+    "متوسط": {
+     "3": {
+      "Hit": 1.0,
+      "Recall": 0.9479166666666666,
+      "MRR": 1.0,
+      "ctx_words": 412.125
+     },
+     "5": {
+      "Hit": 1.0,
+      "Recall": 0.9479166666666666,
+      "MRR": 1.0,
+      "ctx_words": 676.75
+     },
+     "7": {
+      "Hit": 1.0,
+      "Recall": 0.96875,
+      "MRR": 1.0,
+      "ctx_words": 1018.6875
+     }
+    }
+   }
+  }
+ },
+ "per_question": {
+  "fixed_w100_o20": {
+   "Mali-Q01": {
+    "first_rank": 2,
+    "covered": [
+     "Mali/F1/M2"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "FM/F8/M87",
+      "FM/F8/M88"
+     ],
+     [
+      "Mali/F1/M3",
+      "Mali/F1/M1",
+      "Mali/F1/M2"
+     ],
+     [
+      "FM/F3/M14"
+     ],
+     [
+      "NoFM/F6/M53"
+     ],
+     [
+      "NoFM/F8/M70"
+     ],
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M53"
+     ],
+     [
+      "NoFM/F7/M60",
+      "NoFM/F7/M61"
+     ]
+    ]
+   },
+   "Mali-Q02": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M5",
+      "Mali/F1/M6",
+      "Mali/F1/M7"
+     ],
+     [
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66"
+     ],
+     [
+      "NoFM/P15/M7",
+      "NoFM/P15/M6",
+      "NoFM/P15/M8"
+     ],
+     [
+      "NoFM/P15/M5",
+      "NoFM/P15/M6",
+      "NoFM/P15/M7"
+     ],
+     [
+      "FM/P4/M5",
+      "FM/P4/M6",
+      "FM/P4/M7"
+     ]
+    ]
+   },
+   "Mali-Q03": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "NoFM/P15/M9",
+      "NoFM/P15/M8",
+      "NoFM/P15/M7",
+      "NoFM/P15/M10"
+     ],
+     [
+      "FM/P4/M7",
+      "FM/P4/M8",
+      "FM/P4/M6"
+     ],
+     [
+      "NoFM/P15/M5",
+      "NoFM/P15/M6",
+      "NoFM/P15/M7"
+     ],
+     [
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66"
+     ],
+     [
+      "FM/P4/M5",
+      "FM/P4/M6",
+      "FM/P4/M7"
+     ],
+     [
+      "NoFM/P15/M7",
+      "NoFM/P15/M6",
+      "NoFM/P15/M8"
+     ]
+    ]
+   },
+   "Mali-Q04": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "NoFM/P15/M7",
+      "NoFM/P15/M6",
+      "NoFM/P15/M8"
+     ],
+     [
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66"
+     ],
+     [
+      "FM/P4/M7",
+      "FM/P4/M8",
+      "FM/P4/M6"
+     ],
+     [
+      "NoFM/P15/M5",
+      "NoFM/P15/M6",
+      "NoFM/P15/M7"
+     ],
+     [
+      "FM/P4/M5",
+      "FM/P4/M6",
+      "FM/P4/M7"
+     ]
+    ]
+   },
+   "Mali-Q05": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F3/M29"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F3/M28",
+      "Mali/F3/M29"
+     ],
+     [
+      "Mali/F3/M29",
+      "Mali/F4/M30"
+     ],
+     [
+      "Mali/F1/M10",
+      "Mali/F1/M11",
+      "Mali/F1/M12",
+      "Mali/F1/M9"
+     ],
+     [
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M14",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/P3/M3"
+     ],
+     [
+      "Mali/P2/M5",
+      "Mali/P2/M4",
+      "Mali/P2/M6"
+     ],
+     [
+      "FM/P5/M4",
+      "FM/P5/M3"
+     ]
+    ]
+   },
+   "Mali-Q06": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M34"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M34",
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F4/M34",
+      "Mali/F4/M35"
+     ],
+     [
+      "FM/P3/M10",
+      "FM/P3/M9",
+      "FM/P3/M8"
+     ],
+     [
+      "NoFM/P13/M8",
+      "NoFM/P13/M9"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "FM/F5/M52"
+     ],
+     [
+      "Mali/P3/M30"
+     ]
+    ]
+   },
+   "Mali-Q07": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M33"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F4/M34",
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F3/M27",
+      "Mali/F3/M28"
+     ],
+     [
+      "Mali/F4/M34",
+      "Mali/F4/M35"
+     ],
+     [
+      "NoFM/F5/M29",
+      "NoFM/F5/M30",
+      "NoFM/F5/M28"
+     ]
+    ]
+   },
+   "Mali-Q08": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M42",
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/F5/M42",
+      "Mali/F5/M43"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/P3/M21",
+      "Mali/P3/M20"
+     ],
+     [
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/P3/M24",
+      "Mali/P3/M25",
+      "Mali/P3/M26"
+     ]
+    ]
+   },
+   "Mali-Q09": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/F5/M42",
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M5"
+     ],
+     [
+      "Mali/F5/M42"
+     ]
+    ]
+   },
+   "Mali-Q10": {
+    "first_rank": 4,
+    "covered": [
+     "Mali/P3/M23"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M18"
+     ],
+     [
+      "Mali/P3/M5"
+     ],
+     [
+      "Mali/P3/M7"
+     ],
+     [
+      "Mali/P3/M23",
+      "Mali/P3/M24",
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F9/M64"
+     ]
+    ]
+   },
+   "Mali-Q11": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M23",
+      "Mali/P3/M24",
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/P3/M24",
+      "Mali/P3/M25",
+      "Mali/P3/M26"
+     ],
+     [
+      "Mali/P3/M26",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M29"
+     ],
+     [
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M18"
+     ],
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M32"
+     ]
+    ]
+   },
+   "Mali-Q12": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M26",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M24",
+      "Mali/P3/M25",
+      "Mali/P3/M26"
+     ],
+     [
+      "Mali/P3/M23",
+      "Mali/P3/M24",
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/P3/M30"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M34"
+     ],
+     [
+      "Mali/P3/M26",
+      "Mali/P3/M27"
+     ]
+    ]
+   },
+   "Mali-Q13": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M61"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M60",
+      "Mali/F8/M63"
+     ],
+     [
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F8/M57",
+      "Mali/F7/M56",
+      "Mali/F8/M58"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57"
+     ],
+     [
+      "FM/F8/M90",
+      "FM/F8/M91",
+      "FM/F8/M92"
+     ]
+    ]
+   },
+   "Mali-Q14": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P1/M5"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M19"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P1/M2",
+      "Mali/P1/M3",
+      "Mali/P1/M4"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F1/M22"
+     ],
+     [
+      "Mali/F4/M38",
+      "Mali/F4/M37",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F8/M59"
+     ]
+    ]
+   },
+   "Mali-Q15": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M15"
+     ],
+     [
+      "Mali/F1/M15",
+      "Mali/F1/M16"
+     ],
+     [
+      "FM/F7/M73",
+      "FM/F7/M74",
+      "FM/F7/M75"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F8/M63",
+      "Mali/F8/M62"
+     ],
+     [
+      "FM/F7/M73"
+     ]
+    ]
+   },
+   "Mali-Q16": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M45",
+     "Mali/P3/M21"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M21",
+      "Mali/P3/M20"
+     ],
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/P3/M9",
+      "Mali/P3/M8",
+      "Mali/P3/M10"
+     ],
+     [
+      "Mali/F5/M46",
+      "Mali/F5/M47",
+      "Mali/F5/M48"
+     ],
+     [
+      "Mali/F5/M45",
+      "Mali/F5/M46",
+      "Mali/F5/M44"
+     ],
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M23",
+      "Mali/P3/M24",
+      "Mali/P3/M22"
+     ]
+    ]
+   },
+   "Mali-Q17": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M9"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M9",
+      "Mali/P3/M8",
+      "Mali/P3/M10"
+     ],
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M2"
+     ],
+     [
+      "Mali/P3/M2"
+     ],
+     [
+      "Mali/P3/M4"
+     ],
+     [
+      "Mali/P3/M7"
+     ],
+     [
+      "FM/F4/M23"
+     ]
+    ]
+   },
+   "Mali-Q18": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M16"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M34"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M18"
+     ],
+     [
+      "Mali/P3/M9",
+      "Mali/P3/M8",
+      "Mali/P3/M10"
+     ],
+     [
+      "Mali/P3/M4",
+      "Mali/P3/M5"
+     ],
+     [
+      "Mali/P3/M4"
+     ],
+     [
+      "Mali/P3/M13",
+      "Mali/P3/M14",
+      "Mali/P3/M12"
+     ]
+    ]
+   },
+   "Mali-Q19": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M34"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M18"
+     ],
+     [
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M27",
+      "Mali/P3/M30"
+     ],
+     [
+      "Mali/P3/M34",
+      "Mali/P3/M33",
+      "Mali/P3/M35"
+     ],
+     [
+      "Mali/P3/M6",
+      "Mali/P3/M7",
+      "Mali/P3/M5"
+     ],
+     [
+      "Mali/P3/M15",
+      "Mali/P3/M14",
+      "Mali/P3/M16"
+     ]
+    ]
+   },
+   "Mali-Q20": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M65"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M65",
+      "Mali/F9/M66",
+      "Mali/F9/M67"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F4/M38",
+      "Mali/F4/M37",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F4/M34",
+      "Mali/F4/M33"
+     ],
+     [
+      "NoFM/F5/M28",
+      "NoFM/F5/M27",
+      "NoFM/F5/M29"
+     ],
+     [
+      "Mali/F4/M37",
+      "Mali/F4/M36",
+      "Mali/F4/M38"
+     ],
+     [
+      "Mali/P3/M6",
+      "Mali/P3/M7",
+      "Mali/P3/M5"
+     ]
+    ]
+   },
+   "Mali-Q21": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F6/M50"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F6/M50"
+     ],
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/P3/M26",
+      "Mali/P3/M27"
+     ],
+     [
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F6/M49",
+      "Mali/F5/M47",
+      "Mali/F5/M48"
+     ]
+    ]
+   },
+   "Mali-Q22": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F6/M50"
+     ],
+     [
+      "Mali/F1/M20",
+      "Mali/F1/M19"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M19"
+     ]
+    ]
+   },
+   "Mali-Q23": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M4"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M3"
+     ],
+     [
+      "NoFM/F1/M1"
+     ],
+     [
+      "FM/F1/M1"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F1/M15",
+      "Mali/F1/M16"
+     ],
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49"
+     ],
+     [
+      "FM/F1/M1"
+     ]
+    ]
+   },
+   "Mali-Q24": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M43"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/F5/M44",
+      "Mali/F5/M43",
+      "Mali/F5/M45"
+     ],
+     [
+      "Mali/F5/M45",
+      "Mali/F5/M46",
+      "Mali/F5/M44"
+     ],
+     [
+      "Mali/P3/M7"
+     ],
+     [
+      "Mali/P3/M3"
+     ],
+     [
+      "Mali/P3/M3",
+      "Mali/P3/M4"
+     ],
+     [
+      "Mali/P2/M7",
+      "Mali/P3/M0",
+      "Mali/P3/M1",
+      "Mali/P2/M6"
+     ]
+    ]
+   },
+   "Mali-Q25": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M58"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/P4/M2",
+      "Mali/P4/M1",
+      "Mali/P4/M3"
+     ],
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M60",
+      "Mali/F8/M63"
+     ],
+     [
+      "FM/F3/M19",
+      "FM/F3/M18",
+      "FM/F3/M17"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7"
+     ]
+    ]
+   },
+   "Mali-Q26": {
+    "first_rank": 2,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F3/M27",
+      "Mali/F3/M28"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F8/M63",
+      "Mali/F8/M62"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "FM/F2/M7"
+     ],
+     [
+      "NoFM/F5/M29",
+      "NoFM/F5/M30",
+      "NoFM/F5/M28"
+     ]
+    ]
+   },
+   "Mali-Q27": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M31",
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M30",
+      "Mali/F4/M31"
+     ],
+     [
+      "NoFM/P13/M5",
+      "NoFM/P13/M6"
+     ],
+     [
+      "FM/P3/M7",
+      "FM/P3/M6"
+     ],
+     [
+      "NoFM/F7/M62",
+      "NoFM/F7/M61",
+      "NoFM/F7/M63",
+      "NoFM/F7/M60"
+     ],
+     [
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M14",
+      "Mali/F1/M11"
+     ]
+    ]
+   },
+   "Mali-Q28": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M41",
+     "Mali/F5/M42"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/F5/M42",
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F5/M42",
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F8/M59"
+     ],
+     [
+      "Mali/P1/M1"
+     ]
+    ]
+   },
+   "Mali-Q29": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M59",
+     "Mali/P1/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M59",
+      "Mali/F8/M58"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F8/M59"
+     ],
+     [
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M9",
+      "Mali/P4/M6"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M3"
+     ],
+     [
+      "Mali/P4/M16",
+      "Mali/P4/M18",
+      "Mali/P4/M17",
+      "Mali/P4/M15"
+     ]
+    ]
+   },
+   "Mali-Q30": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M22",
+     "Mali/F1/M23",
+     "Mali/F1/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M24",
+      "Mali/F2/M25",
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F1/M23",
+      "Mali/F1/M22",
+      "Mali/F1/M24"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F1/M22"
+     ],
+     [
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M9",
+      "Mali/P4/M6"
+     ],
+     [
+      "Mali/F4/M34",
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M5"
+     ]
+    ]
+   },
+   "Mali-Q31": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P1/M5",
+     "Mali/P2/M5"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P2/M5",
+      "Mali/P2/M4",
+      "Mali/P2/M6"
+     ],
+     [
+      "Mali/P2/M3",
+      "Mali/P2/M4",
+      "Mali/P2/M2"
+     ],
+     [
+      "Mali/F3/M27"
+     ],
+     [
+      "Mali/P1/M6",
+      "Mali/P2/M0",
+      "Mali/P1/M5",
+      "Mali/P2/M1"
+     ],
+     [
+      "Mali/P2/M6",
+      "Mali/P2/M5",
+      "Mali/P2/M7"
+     ],
+     [
+      "Mali/P2/M1",
+      "Mali/P2/M0"
+     ],
+     [
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F4/M40"
+     ]
+    ]
+   },
+   "Mali-Q32": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F7/M54",
+     "Mali/F7/M55"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F7/M56",
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/F9/M65",
+      "Mali/F9/M66",
+      "Mali/F9/M67"
+     ],
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M53"
+     ],
+     [
+      "Mali/F1/M17",
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/F1/M16",
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F2/M26",
+      "Mali/F3/M27"
+     ]
+    ]
+   },
+   "Mali-Q33": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M17",
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/F1/M16",
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F7/M56",
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M53"
+     ],
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M55"
+     ],
+     [
+      "FM/F4/M21"
+     ],
+     [
+      "FM/F4/M20",
+      "FM/F4/M21"
+     ]
+    ]
+   },
+   "Mali-Q34": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "NoFM/P15/M5"
+     ],
+     [
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M60",
+      "Mali/F8/M63"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M2"
+     ]
+    ]
+   },
+   "Mali-Q35": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M9",
+      "Mali/P4/M6"
+     ],
+     [
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M60",
+      "Mali/F8/M63"
+     ]
+    ]
+   },
+   "Mali-Q36": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/F9/M69",
+      "Mali/P1/M0",
+      "Mali/F9/M68",
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/P1/M2",
+      "Mali/P1/M3",
+      "Mali/P1/M4"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/P1/M2"
+     ]
+    ]
+   },
+   "Mali-Q37": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "FM/X0/M0",
+      "FM/F1/M1"
+     ],
+     [
+      "NoFM/F1/M1"
+     ],
+     [
+      "NoFM/P2/M0",
+      "NoFM/P1/M3",
+      "NoFM/P1/M2"
+     ],
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M3"
+     ],
+     [
+      "Mali/P2/M1",
+      "Mali/P2/M0"
+     ]
+    ]
+   }
+  },
+  "fixed_w200_o40": {
+   "Mali-Q01": {
+    "first_rank": 2,
+    "covered": [
+     "Mali/F1/M2"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "FM/F8/M88",
+      "FM/F8/M87"
+     ],
+     [
+      "Mali/F1/M1",
+      "Mali/F1/M3",
+      "Mali/F1/M2",
+      "Mali/F1/M4"
+     ],
+     [
+      "NoFM/F8/M70",
+      "NoFM/F7/M69",
+      "NoFM/F7/M68"
+     ],
+     [
+      "FM/F3/M14"
+     ],
+     [
+      "FM/F8/M86",
+      "FM/F8/M87",
+      "FM/F8/M85"
+     ],
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M55",
+      "Mali/F7/M53"
+     ],
+     [
+      "FM/F3/M12",
+      "FM/F3/M13"
+     ]
+    ]
+   },
+   "Mali-Q02": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M7",
+      "Mali/F1/M5",
+      "Mali/F1/M3",
+      "Mali/F1/M6",
+      "Mali/F1/M8"
+     ],
+     [
+      "NoFM/P15/M7",
+      "NoFM/P15/M5",
+      "NoFM/P15/M6",
+      "NoFM/P15/M8"
+     ],
+     [
+      "FM/P4/M5",
+      "FM/P4/M6",
+      "FM/P4/M7"
+     ],
+     [
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/F9/M69"
+     ],
+     [
+      "Mali/F4/M35",
+      "Mali/F4/M36",
+      "Mali/F4/M34"
+     ],
+     [
+      "Mali/F1/M1",
+      "Mali/F1/M3",
+      "Mali/F1/M2",
+      "Mali/F1/M4"
+     ]
+    ]
+   },
+   "Mali-Q03": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "NoFM/P15/M7",
+      "NoFM/P15/M5",
+      "NoFM/P15/M6",
+      "NoFM/P15/M8"
+     ],
+     [
+      "NoFM/P15/M9",
+      "NoFM/P15/M10",
+      "NoFM/P15/M11",
+      "NoFM/P15/M8",
+      "NoFM/P15/M7"
+     ],
+     [
+      "FM/P4/M7",
+      "FM/P4/M10",
+      "FM/P4/M9",
+      "FM/P4/M8",
+      "FM/P4/M11",
+      "FM/P4/M6"
+     ],
+     [
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/F9/M69"
+     ],
+     [
+      "FM/P4/M5",
+      "FM/P4/M6",
+      "FM/P4/M7"
+     ],
+     [
+      "Mali/F4/M35",
+      "Mali/F4/M36",
+      "Mali/F4/M34"
+     ]
+    ]
+   },
+   "Mali-Q04": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "NoFM/P15/M7",
+      "NoFM/P15/M5",
+      "NoFM/P15/M6",
+      "NoFM/P15/M8"
+     ],
+     [
+      "Mali/F4/M35",
+      "Mali/F4/M36",
+      "Mali/F4/M34"
+     ],
+     [
+      "NoFM/P15/M5",
+      "NoFM/P15/M4"
+     ],
+     [
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/F9/M69"
+     ],
+     [
+      "NoFM/P15/M4",
+      "NoFM/P15/M2",
+      "NoFM/P15/M3"
+     ],
+     [
+      "Mali/F1/M1",
+      "Mali/F1/M3",
+      "Mali/F1/M2",
+      "Mali/F1/M4"
+     ]
+    ]
+   },
+   "Mali-Q05": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F3/M29"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F3/M29",
+      "Mali/F3/M28",
+      "Mali/F4/M30"
+     ],
+     [
+      "Mali/F1/M10",
+      "Mali/F1/M7",
+      "Mali/F1/M8",
+      "Mali/F1/M12",
+      "Mali/F1/M9",
+      "Mali/F1/M11",
+      "Mali/F1/M6"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F4/M40",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/P2/M5",
+      "Mali/P2/M3",
+      "Mali/P2/M4",
+      "Mali/P2/M6",
+      "Mali/P2/M2"
+     ],
+     [
+      "Mali/P3/M3",
+      "Mali/P3/M2"
+     ],
+     [
+      "FM/F1/M1"
+     ]
+    ]
+   },
+   "Mali-Q06": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M34"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M35",
+      "Mali/F4/M36",
+      "Mali/F4/M34"
+     ],
+     [
+      "FM/P3/M10",
+      "FM/P3/M9",
+      "FM/P3/M12",
+      "FM/P4/M1",
+      "FM/P3/M8",
+      "FM/P4/M0",
+      "FM/P3/M11"
+     ],
+     [
+      "NoFM/P13/M9",
+      "NoFM/P13/M8"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F4/M30"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P3/M24",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M26",
+      "Mali/P3/M22"
+     ]
+    ]
+   },
+   "Mali-Q07": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M33"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M31"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "FM/P6/M1",
+      "FM/P6/M2"
+     ],
+     [
+      "Mali/F4/M35",
+      "Mali/F4/M36",
+      "Mali/F4/M34"
+     ]
+    ]
+   },
+   "Mali-Q08": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M42",
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M23"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M20",
+      "Mali/P3/M18",
+      "Mali/P3/M19",
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/P3/M24",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M26",
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/F5/M45",
+      "Mali/F5/M44",
+      "Mali/F5/M46",
+      "Mali/F5/M43"
+     ]
+    ]
+   },
+   "Mali-Q09": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/F5/M42",
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M31"
+     ],
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M23"
+     ]
+    ]
+   },
+   "Mali-Q10": {
+    "first_rank": 5,
+    "covered": [
+     "Mali/P3/M23"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M7",
+      "Mali/P3/M8",
+      "Mali/P3/M9"
+     ],
+     [
+      "Mali/P3/M5"
+     ],
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17",
+      "Mali/P3/M15",
+      "Mali/P3/M14"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M20",
+      "Mali/P3/M18",
+      "Mali/P3/M19",
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/P3/M24",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M26",
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M23"
+     ],
+     [
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M25"
+     ]
+    ]
+   },
+   "Mali-Q11": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M24",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M26",
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M27"
+     ],
+     [
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M15"
+     ],
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M32"
+     ],
+     [
+      "NoFM/P15/M1",
+      "NoFM/P15/M2"
+     ]
+    ]
+   },
+   "Mali-Q12": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M24",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M26",
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M31"
+     ],
+     [
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M15"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M27"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M34",
+      "Mali/P3/M33",
+      "Mali/P3/M36"
+     ]
+    ]
+   },
+   "Mali-Q13": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M61"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M63",
+      "Mali/F8/M60"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F8/M61",
+      "Mali/F8/M59"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M59",
+      "Mali/F8/M60",
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/F8/M57",
+      "Mali/F7/M56",
+      "Mali/F7/M55",
+      "Mali/F8/M58"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F1/M22",
+      "Mali/F1/M20",
+      "Mali/F1/M23"
+     ]
+    ]
+   },
+   "Mali-Q14": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P1/M5"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M20",
+      "Mali/F1/M19",
+      "Mali/F1/M21"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/P1/M2",
+      "Mali/P1/M3",
+      "Mali/P1/M4",
+      "Mali/P1/M5"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F1/M22",
+      "Mali/F1/M20",
+      "Mali/F1/M23"
+     ],
+     [
+      "NoFM/P7/M1",
+      "NoFM/P7/M0",
+      "NoFM/P7/M2"
+     ],
+     [
+      "NoFM/F5/M30",
+      "NoFM/F5/M31",
+      "NoFM/F5/M32",
+      "NoFM/F5/M33"
+     ]
+    ]
+   },
+   "Mali-Q15": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M63",
+      "Mali/F8/M60"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M15"
+     ],
+     [
+      "Mali/F1/M15",
+      "Mali/F1/M16",
+      "Mali/F1/M17"
+     ],
+     [
+      "FM/F7/M73",
+      "FM/F7/M74",
+      "FM/F7/M75"
+     ],
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M23"
+     ],
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17",
+      "Mali/P3/M15",
+      "Mali/P3/M14"
+     ]
+    ]
+   },
+   "Mali-Q16": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M45",
+     "Mali/P3/M21"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M23"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M20",
+      "Mali/P3/M18",
+      "Mali/P3/M19",
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/F5/M45",
+      "Mali/F5/M44",
+      "Mali/F5/M46",
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/P3/M9",
+      "Mali/P3/M10",
+      "Mali/P3/M11",
+      "Mali/P3/M8"
+     ],
+     [
+      "Mali/F6/M49",
+      "Mali/F5/M46",
+      "Mali/F5/M47",
+      "Mali/F5/M48",
+      "Mali/F6/M50"
+     ],
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M31"
+     ]
+    ]
+   },
+   "Mali-Q17": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M9"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M9",
+      "Mali/P3/M10",
+      "Mali/P3/M11",
+      "Mali/P3/M8"
+     ],
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17",
+      "Mali/P3/M15",
+      "Mali/P3/M14"
+     ],
+     [
+      "Mali/P3/M2"
+     ],
+     [
+      "Mali/P3/M7",
+      "Mali/P3/M8",
+      "Mali/P3/M9"
+     ],
+     [
+      "Mali/P3/M4",
+      "Mali/P3/M3"
+     ],
+     [
+      "FM/F4/M23"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M34",
+      "Mali/P3/M33",
+      "Mali/P3/M36"
+     ]
+    ]
+   },
+   "Mali-Q18": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M16"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17",
+      "Mali/P3/M15",
+      "Mali/P3/M14"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M34",
+      "Mali/P3/M33",
+      "Mali/P3/M36"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M20",
+      "Mali/P3/M18",
+      "Mali/P3/M19",
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/P3/M12",
+      "Mali/P3/M13",
+      "Mali/P3/M14",
+      "Mali/P3/M15"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M27"
+     ],
+     [
+      "Mali/P3/M9",
+      "Mali/P3/M10",
+      "Mali/P3/M11",
+      "Mali/P3/M8"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M4"
+     ]
+    ]
+   },
+   "Mali-Q19": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M16",
+      "Mali/P3/M17",
+      "Mali/P3/M15",
+      "Mali/P3/M14"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M34",
+      "Mali/P3/M33",
+      "Mali/P3/M36"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M20",
+      "Mali/P3/M18",
+      "Mali/P3/M19",
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M27"
+     ],
+     [
+      "Mali/P3/M12",
+      "Mali/P3/M13",
+      "Mali/P3/M14",
+      "Mali/P3/M15"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M7",
+      "Mali/P3/M6"
+     ],
+     [
+      "NoFM/F9/M82",
+      "NoFM/F9/M83",
+      "NoFM/F9/M81"
+     ]
+    ]
+   },
+   "Mali-Q20": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M65"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/F9/M69"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M37",
+      "Mali/F4/M36",
+      "Mali/F4/M38"
+     ],
+     [
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F4/M40",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/P3/M38",
+      "Mali/P3/M36",
+      "Mali/P3/M39",
+      "Mali/P3/M37",
+      "Mali/P3/M35"
+     ],
+     [
+      "FM/F8/M93",
+      "FM/F8/M90",
+      "FM/F8/M91",
+      "FM/F8/M94",
+      "FM/F8/M92"
+     ]
+    ]
+   },
+   "Mali-Q21": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F6/M50"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49",
+      "Mali/F7/M51"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F4/M30"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M31",
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F1/M22",
+      "Mali/F1/M20",
+      "Mali/F1/M23"
+     ],
+     [
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M25"
+     ]
+    ]
+   },
+   "Mali-Q22": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M31",
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F4/M30"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M20",
+      "Mali/F1/M19",
+      "Mali/F1/M21"
+     ],
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49",
+      "Mali/F7/M51"
+     ],
+     [
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/F7/M53",
+      "Mali/F7/M51",
+      "Mali/F7/M52",
+      "Mali/F6/M50",
+      "Mali/F7/M54"
+     ]
+    ]
+   },
+   "Mali-Q23": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M4"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M7",
+      "Mali/F1/M5",
+      "Mali/F1/M3",
+      "Mali/F1/M6",
+      "Mali/F1/M8"
+     ],
+     [
+      "NoFM/F1/M1"
+     ],
+     [
+      "FM/F1/M1"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M31",
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F1/M22",
+      "Mali/F1/M20",
+      "Mali/F1/M23"
+     ],
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/P3/M2"
+     ]
+    ]
+   },
+   "Mali-Q24": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M43"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/F5/M45",
+      "Mali/F5/M44",
+      "Mali/F5/M46",
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/P3/M7",
+      "Mali/P3/M8",
+      "Mali/P3/M9"
+     ],
+     [
+      "Mali/P3/M3",
+      "Mali/P3/M2"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M7",
+      "Mali/P3/M6"
+     ],
+     [
+      "Mali/P3/M4",
+      "Mali/P3/M3"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M4"
+     ]
+    ]
+   },
+   "Mali-Q25": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M58"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M59",
+      "Mali/F8/M60",
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M2",
+      "Mali/P4/M1",
+      "Mali/P4/M3"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F8/M61",
+      "Mali/F8/M59"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M63",
+      "Mali/F8/M60"
+     ],
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7"
+     ]
+    ]
+   },
+   "Mali-Q26": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F3/M27",
+      "Mali/F3/M28"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F5/M42"
+     ],
+     [
+      "FM/F2/M7",
+      "FM/F2/M8",
+      "FM/F3/M9"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/P3/M24",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M26",
+      "Mali/P3/M22"
+     ]
+    ]
+   },
+   "Mali-Q27": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M31",
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M31",
+      "Mali/F4/M30"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M31",
+      "Mali/F4/M33"
+     ],
+     [
+      "FM/P3/M7",
+      "FM/P3/M8",
+      "FM/P3/M6",
+      "FM/P3/M9"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/F1/M10",
+      "Mali/F1/M7",
+      "Mali/F1/M8",
+      "Mali/F1/M12",
+      "Mali/F1/M9",
+      "Mali/F1/M11",
+      "Mali/F1/M6"
+     ],
+     [
+      "NoFM/P13/M4",
+      "NoFM/P13/M6",
+      "NoFM/P13/M5",
+      "NoFM/P13/M3"
+     ],
+     [
+      "NoFM/F4/M19"
+     ]
+    ]
+   },
+   "Mali-Q28": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M41",
+     "Mali/F5/M42"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F5/M42",
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M63",
+      "Mali/F8/M60"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F8/M61",
+      "Mali/F8/M59"
+     ],
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M59",
+      "Mali/F8/M60",
+      "Mali/F8/M57"
+     ]
+    ]
+   },
+   "Mali-Q29": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M59",
+     "Mali/P1/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M60",
+      "Mali/F8/M61",
+      "Mali/F8/M59"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M59",
+      "Mali/F8/M60",
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/P4/M9",
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M10",
+      "Mali/P4/M6"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M63",
+      "Mali/F8/M60"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M2",
+      "Mali/P4/M1",
+      "Mali/P4/M3"
+     ]
+    ]
+   },
+   "Mali-Q30": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M22",
+     "Mali/F1/M23",
+     "Mali/F1/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F2/M25"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F1/M22",
+      "Mali/F1/M20",
+      "Mali/F1/M23"
+     ],
+     [
+      "Mali/P4/M9",
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M10",
+      "Mali/P4/M6"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7"
+     ],
+     [
+      "FM/F1/M1"
+     ],
+     [
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M20",
+      "Mali/F1/M19",
+      "Mali/F1/M21"
+     ]
+    ]
+   },
+   "Mali-Q31": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P1/M5",
+     "Mali/P2/M5"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P2/M5",
+      "Mali/P2/M3",
+      "Mali/P2/M4",
+      "Mali/P2/M6",
+      "Mali/P2/M2"
+     ],
+     [
+      "Mali/P2/M1",
+      "Mali/P2/M2",
+      "Mali/P2/M3",
+      "Mali/P2/M0"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M6",
+      "Mali/P2/M0",
+      "Mali/P2/M1"
+     ],
+     [
+      "Mali/F3/M27",
+      "Mali/F3/M28"
+     ],
+     [
+      "Mali/P2/M6",
+      "Mali/P2/M7",
+      "Mali/P3/M1",
+      "Mali/P3/M0",
+      "Mali/P2/M5",
+      "Mali/P3/M2"
+     ],
+     [
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F4/M40",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/F7/M53",
+      "Mali/F7/M51",
+      "Mali/F7/M52",
+      "Mali/F6/M50",
+      "Mali/F7/M54"
+     ]
+    ]
+   },
+   "Mali-Q32": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F7/M54",
+     "Mali/F7/M55"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M55",
+      "Mali/F7/M53"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F8/M57",
+      "Mali/F7/M56",
+      "Mali/F7/M55",
+      "Mali/F8/M58"
+     ],
+     [
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/F9/M69"
+     ],
+     [
+      "Mali/F1/M15",
+      "Mali/F1/M16",
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49",
+      "Mali/F7/M51"
+     ],
+     [
+      "Mali/F3/M29",
+      "Mali/F3/M28",
+      "Mali/F4/M30"
+     ]
+    ]
+   },
+   "Mali-Q33": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F1/M15",
+      "Mali/F1/M16",
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M55",
+      "Mali/F7/M53"
+     ],
+     [
+      "Mali/F8/M57",
+      "Mali/F7/M56",
+      "Mali/F7/M55",
+      "Mali/F8/M58"
+     ],
+     [
+      "FM/P5/M0",
+      "FM/P4/M11",
+      "FM/P4/M10",
+      "FM/P5/M1"
+     ],
+     [
+      "NoFM/P13/M4",
+      "NoFM/P13/M6",
+      "NoFM/P13/M5",
+      "NoFM/P13/M3"
+     ],
+     [
+      "FM/F4/M21",
+      "FM/F4/M20"
+     ]
+    ]
+   },
+   "Mali-Q34": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/F9/M69"
+     ],
+     [
+      "NoFM/P15/M5",
+      "NoFM/P15/M4"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M6",
+      "Mali/P2/M0",
+      "Mali/P2/M1"
+     ]
+    ]
+   },
+   "Mali-Q35": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M6",
+      "Mali/P2/M0",
+      "Mali/P2/M1"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/P1/M2",
+      "Mali/P1/M3",
+      "Mali/P1/M4",
+      "Mali/P1/M5"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M63",
+      "Mali/F8/M60"
+     ]
+    ]
+   },
+   "Mali-Q36": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/F9/M69",
+      "Mali/P1/M0",
+      "Mali/F9/M68"
+     ],
+     [
+      "FM/P7.2/M4",
+      "FM/P7.2/M5"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/P1/M2",
+      "Mali/P1/M3",
+      "Mali/P1/M4",
+      "Mali/P1/M5"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ]
+    ]
+   },
+   "Mali-Q37": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M31",
+      "Mali/F4/M33"
+     ],
+     [
+      "FM/F1/M1",
+      "FM/X0/M0"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/F9/M69"
+     ],
+     [
+      "Mali/P2/M1",
+      "Mali/P2/M2",
+      "Mali/P2/M3",
+      "Mali/P2/M0"
+     ],
+     [
+      "NoFM/F1/M1"
+     ]
+    ]
+   }
+  },
+  "fixed_w400_o80": {
+   "Mali-Q01": {
+    "first_rank": 2,
+    "covered": [
+     "Mali/F1/M2"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "FM/F8/M88",
+      "FM/F8/M89",
+      "FM/F8/M87",
+      "FM/F8/M90"
+     ],
+     [
+      "Mali/F1/M1",
+      "Mali/X0/M0",
+      "Mali/F1/M3",
+      "Mali/F1/M4",
+      "Mali/F1/M2"
+     ],
+     [
+      "FM/F8/M87",
+      "FM/F8/M86",
+      "FM/F8/M83",
+      "FM/F8/M85",
+      "FM/F8/M84",
+      "FM/F8/M82",
+      "FM/F8/M88"
+     ],
+     [
+      "NoFM/F8/M70",
+      "NoFM/F8/M71",
+      "NoFM/F7/M69",
+      "NoFM/F7/M68",
+      "NoFM/F8/M72"
+     ],
+     [
+      "FM/F3/M12",
+      "FM/F3/M11"
+     ],
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M53",
+      "Mali/F7/M55",
+      "Mali/F7/M51",
+      "Mali/F7/M52",
+      "Mali/F7/M56",
+      "Mali/F6/M50"
+     ],
+     [
+      "FM/F3/M14",
+      "FM/F3/M15"
+     ]
+    ]
+   },
+   "Mali-Q02": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26",
+      "Mali/F3/M27"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ],
+     [
+      "NoFM/P15/M7",
+      "NoFM/P15/M5",
+      "NoFM/P15/M6",
+      "NoFM/P15/M9",
+      "NoFM/P15/M10",
+      "NoFM/P15/M11",
+      "NoFM/P15/M8"
+     ],
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M10",
+      "Mali/F1/M12",
+      "Mali/F1/M7",
+      "Mali/F1/M5",
+      "Mali/F1/M8",
+      "Mali/F1/M3",
+      "Mali/F1/M13",
+      "Mali/F1/M6",
+      "Mali/F1/M9",
+      "Mali/F1/M11",
+      "Mali/F1/M14"
+     ],
+     [
+      "NoFM/P15/M5",
+      "NoFM/P15/M4",
+      "NoFM/P15/M2",
+      "NoFM/P15/M3",
+      "NoFM/P15/M6"
+     ],
+     [
+      "FM/P4/M5",
+      "FM/P4/M7",
+      "FM/P4/M6",
+      "FM/P4/M10",
+      "FM/P4/M9",
+      "FM/P4/M11",
+      "FM/P4/M8",
+      "FM/P5/M0"
+     ],
+     [
+      "Mali/F4/M36",
+      "Mali/F4/M37",
+      "Mali/F4/M35",
+      "Mali/F4/M38",
+      "Mali/F4/M34"
+     ]
+    ]
+   },
+   "Mali-Q03": {
+    "first_rank": 2,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "NoFM/P15/M7",
+      "NoFM/P15/M5",
+      "NoFM/P15/M6",
+      "NoFM/P15/M9",
+      "NoFM/P15/M10",
+      "NoFM/P15/M11",
+      "NoFM/P15/M8"
+     ],
+     [
+      "Mali/F2/M26",
+      "Mali/F3/M27"
+     ],
+     [
+      "FM/P4/M5",
+      "FM/P4/M7",
+      "FM/P4/M6",
+      "FM/P4/M10",
+      "FM/P4/M9",
+      "FM/P4/M11",
+      "FM/P4/M8",
+      "FM/P5/M0"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ],
+     [
+      "NoFM/P15/M1",
+      "NoFM/P15/M2",
+      "NoFM/P15/M0",
+      "NoFM/P15/M3"
+     ],
+     [
+      "Mali/F4/M36",
+      "Mali/F4/M37",
+      "Mali/F4/M35",
+      "Mali/F4/M38",
+      "Mali/F4/M34"
+     ],
+     [
+      "NoFM/P15/M5",
+      "NoFM/P15/M4",
+      "NoFM/P15/M2",
+      "NoFM/P15/M3",
+      "NoFM/P15/M6"
+     ]
+    ]
+   },
+   "Mali-Q04": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26",
+      "Mali/F3/M27"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ],
+     [
+      "NoFM/P15/M5",
+      "NoFM/P15/M4",
+      "NoFM/P15/M2",
+      "NoFM/P15/M3",
+      "NoFM/P15/M6"
+     ],
+     [
+      "NoFM/P15/M7",
+      "NoFM/P15/M5",
+      "NoFM/P15/M6",
+      "NoFM/P15/M9",
+      "NoFM/P15/M10",
+      "NoFM/P15/M11",
+      "NoFM/P15/M8"
+     ],
+     [
+      "Mali/F4/M36",
+      "Mali/F4/M37",
+      "Mali/F4/M35",
+      "Mali/F4/M38",
+      "Mali/F4/M34"
+     ],
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M10",
+      "Mali/F1/M12",
+      "Mali/F1/M7",
+      "Mali/F1/M5",
+      "Mali/F1/M8",
+      "Mali/F1/M3",
+      "Mali/F1/M13",
+      "Mali/F1/M6",
+      "Mali/F1/M9",
+      "Mali/F1/M11",
+      "Mali/F1/M14"
+     ],
+     [
+      "NoFM/P15/M1",
+      "NoFM/P15/M2",
+      "NoFM/P15/M0",
+      "NoFM/P15/M3"
+     ]
+    ]
+   },
+   "Mali-Q05": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F3/M29"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M31",
+      "Mali/F3/M29",
+      "Mali/F4/M30",
+      "Mali/F3/M28",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F3/M28",
+      "Mali/F3/M27",
+      "Mali/F3/M29"
+     ],
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M10",
+      "Mali/F1/M12",
+      "Mali/F1/M7",
+      "Mali/F1/M5",
+      "Mali/F1/M8",
+      "Mali/F1/M3",
+      "Mali/F1/M13",
+      "Mali/F1/M6",
+      "Mali/F1/M9",
+      "Mali/F1/M11",
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/P2/M1",
+      "Mali/P2/M5",
+      "Mali/P2/M6",
+      "Mali/P2/M3",
+      "Mali/P2/M4",
+      "Mali/P2/M2",
+      "Mali/P2/M0"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F5/M41",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/F4/M36",
+      "Mali/F4/M37",
+      "Mali/F4/M35",
+      "Mali/F4/M38",
+      "Mali/F4/M34"
+     ]
+    ]
+   },
+   "Mali-Q06": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M34"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "Mali/F4/M36",
+      "Mali/F4/M37",
+      "Mali/F4/M35",
+      "Mali/F4/M38",
+      "Mali/F4/M34"
+     ],
+     [
+      "FM/P3/M7",
+      "FM/P4/M1",
+      "FM/P3/M8",
+      "FM/P3/M6",
+      "FM/P3/M10",
+      "FM/P3/M9",
+      "FM/P3/M12",
+      "FM/P4/M0",
+      "FM/P3/M11"
+     ],
+     [
+      "NoFM/P13/M8",
+      "NoFM/P13/M9",
+      "NoFM/P13/M6",
+      "NoFM/P13/M7",
+      "NoFM/P13/M10"
+     ],
+     [
+      "NoFM/F5/M30",
+      "NoFM/F5/M27",
+      "NoFM/F5/M29",
+      "NoFM/F5/M28"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F3/M29",
+      "Mali/F4/M30",
+      "Mali/F3/M28",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42",
+      "Mali/F5/M46",
+      "Mali/F5/M45",
+      "Mali/F5/M44",
+      "Mali/F5/M47"
+     ]
+    ]
+   },
+   "Mali-Q07": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M33"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M69",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/P1/M0"
+     ],
+     [
+      "Mali/P3/M31",
+      "Mali/P3/M30",
+      "Mali/P3/M32",
+      "Mali/P3/M33"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F5/M42",
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M4",
+      "Mali/P3/M3"
+     ]
+    ]
+   },
+   "Mali-Q08": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M41",
+      "Mali/F5/M42",
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42",
+      "Mali/F5/M46",
+      "Mali/F5/M45",
+      "Mali/F5/M44",
+      "Mali/F5/M47"
+     ],
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M24",
+      "Mali/P3/M21",
+      "Mali/P3/M26",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M20"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M16",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M15",
+      "Mali/P3/M14",
+      "Mali/P3/M18",
+      "Mali/P3/M19"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "NoFM/P7/M1",
+      "NoFM/P7/M3",
+      "NoFM/P7/M2",
+      "NoFM/P7/M0",
+      "NoFM/P7/M4"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M69",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/P1/M0"
+     ]
+    ]
+   },
+   "Mali-Q09": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F5/M41",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F5/M42",
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P3/M41",
+      "Mali/P4/M1",
+      "Mali/P4/M2",
+      "Mali/P3/M42",
+      "Mali/P4/M3",
+      "Mali/P4/M0",
+      "Mali/P4/M5"
+     ],
+     [
+      "Mali/P4/M9",
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M11",
+      "Mali/P4/M10"
+     ],
+     [
+      "Mali/P3/M41",
+      "Mali/P3/M38",
+      "Mali/P3/M36",
+      "Mali/P3/M39",
+      "Mali/P3/M40",
+      "Mali/P3/M37",
+      "Mali/P3/M35"
+     ]
+    ]
+   },
+   "Mali-Q10": {
+    "first_rank": 5,
+    "covered": [
+     "Mali/P3/M23"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M7",
+      "Mali/P3/M6"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M16",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M15",
+      "Mali/P3/M14",
+      "Mali/P3/M18",
+      "Mali/P3/M19"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M4",
+      "Mali/P3/M3"
+     ],
+     [
+      "Mali/P3/M7",
+      "Mali/P3/M8",
+      "Mali/P3/M9",
+      "Mali/P3/M10",
+      "Mali/P3/M11",
+      "Mali/P3/M12"
+     ],
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M24",
+      "Mali/P3/M21",
+      "Mali/P3/M26",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M20"
+     ],
+     [
+      "Mali/P3/M31",
+      "Mali/P3/M30",
+      "Mali/P3/M32",
+      "Mali/P3/M33"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M25"
+     ]
+    ]
+   },
+   "Mali-Q11": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M24",
+      "Mali/P3/M21",
+      "Mali/P3/M26",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M20"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M17",
+      "Mali/F1/M15",
+      "Mali/F1/M16",
+      "Mali/F1/M18"
+     ],
+     [
+      "NoFM/P15/M1",
+      "NoFM/P15/M2",
+      "NoFM/P15/M0",
+      "NoFM/P15/M3"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M69",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/P1/M0"
+     ]
+    ]
+   },
+   "Mali-Q12": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M24",
+      "Mali/P3/M21",
+      "Mali/P3/M26",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M20"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M31",
+      "Mali/P3/M30",
+      "Mali/P3/M32",
+      "Mali/P3/M33"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/P3/M41",
+      "Mali/P3/M38",
+      "Mali/P3/M36",
+      "Mali/P3/M39",
+      "Mali/P3/M40",
+      "Mali/P3/M37",
+      "Mali/P3/M35"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M17",
+      "Mali/F1/M15",
+      "Mali/F1/M16",
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M33",
+      "Mali/P3/M34",
+      "Mali/P3/M36",
+      "Mali/P3/M31",
+      "Mali/P3/M32",
+      "Mali/P3/M37"
+     ]
+    ]
+   },
+   "Mali-Q13": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M61"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M60",
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M59",
+      "Mali/F8/M63"
+     ],
+     [
+      "Mali/P4/M9",
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M11",
+      "Mali/P4/M10"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/F9/M69",
+      "Mali/P1/M0",
+      "Mali/F9/M68"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57",
+      "Mali/F8/M59",
+      "Mali/F7/M56",
+      "Mali/F8/M60",
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P3/M41",
+      "Mali/P4/M1",
+      "Mali/P4/M2",
+      "Mali/P3/M42",
+      "Mali/P4/M3",
+      "Mali/P4/M0",
+      "Mali/P4/M5"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ],
+     [
+      "Mali/P4/M15",
+      "Mali/P4/M16",
+      "Mali/P4/M19",
+      "Mali/P4/M18",
+      "Mali/P4/M14",
+      "Mali/P4/M17"
+     ]
+    ]
+   },
+   "Mali-Q14": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P1/M5"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P1/M5",
+      "Mali/P2/M1",
+      "Mali/P1/M6",
+      "Mali/P2/M0",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M17",
+      "Mali/F1/M20",
+      "Mali/F1/M19",
+      "Mali/F1/M21"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/P1/M2",
+      "Mali/P1/M5",
+      "Mali/P1/M3",
+      "Mali/P1/M4"
+     ],
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F5/M41",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ],
+     [
+      "NoFM/P7/M1",
+      "NoFM/P7/M3",
+      "NoFM/P7/M2",
+      "NoFM/P7/M0",
+      "NoFM/P7/M4"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57",
+      "Mali/F8/M59",
+      "Mali/F7/M56",
+      "Mali/F8/M60",
+      "Mali/F7/M55"
+     ]
+    ]
+   },
+   "Mali-Q15": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M69",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/P1/M0"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M59",
+      "Mali/F8/M63"
+     ],
+     [
+      "FM/F7/M75",
+      "FM/F7/M73",
+      "FM/F7/M74"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M17",
+      "Mali/F1/M15",
+      "Mali/F1/M16",
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M24",
+      "Mali/P3/M21",
+      "Mali/P3/M26",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M20"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M16",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M15",
+      "Mali/P3/M14",
+      "Mali/P3/M18",
+      "Mali/P3/M19"
+     ],
+     [
+      "Mali/P4/M9",
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M11",
+      "Mali/P4/M10"
+     ]
+    ]
+   },
+   "Mali-Q16": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M45",
+     "Mali/P3/M21"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M24",
+      "Mali/P3/M21",
+      "Mali/P3/M26",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M20"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M16",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M15",
+      "Mali/P3/M14",
+      "Mali/P3/M18",
+      "Mali/P3/M19"
+     ],
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42",
+      "Mali/F5/M46",
+      "Mali/F5/M45",
+      "Mali/F5/M44",
+      "Mali/F5/M47"
+     ],
+     [
+      "Mali/P3/M7",
+      "Mali/P3/M8",
+      "Mali/P3/M9",
+      "Mali/P3/M10",
+      "Mali/P3/M11",
+      "Mali/P3/M12"
+     ],
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49",
+      "Mali/F5/M46",
+      "Mali/F7/M51",
+      "Mali/F5/M47",
+      "Mali/F5/M48"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M4",
+      "Mali/P3/M3"
+     ]
+    ]
+   },
+   "Mali-Q17": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M9"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M7",
+      "Mali/P3/M8",
+      "Mali/P3/M9",
+      "Mali/P3/M10",
+      "Mali/P3/M11",
+      "Mali/P3/M12"
+     ],
+     [
+      "Mali/P3/M2",
+      "Mali/P3/M3",
+      "Mali/P3/M4"
+     ],
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M16",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M15",
+      "Mali/P3/M14",
+      "Mali/P3/M18",
+      "Mali/P3/M19"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M4",
+      "Mali/P3/M3"
+     ],
+     [
+      "Mali/P3/M2",
+      "Mali/P2/M6",
+      "Mali/P2/M7",
+      "Mali/P3/M1",
+      "Mali/P3/M0",
+      "Mali/P2/M5"
+     ],
+     [
+      "FM/F4/M23"
+     ],
+     [
+      "Mali/P3/M12",
+      "Mali/P3/M13",
+      "Mali/P3/M14",
+      "Mali/P3/M15",
+      "Mali/P3/M11",
+      "Mali/P3/M16"
+     ]
+    ]
+   },
+   "Mali-Q18": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M16"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M16",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M15",
+      "Mali/P3/M14",
+      "Mali/P3/M18",
+      "Mali/P3/M19"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M33",
+      "Mali/P3/M34",
+      "Mali/P3/M36",
+      "Mali/P3/M31",
+      "Mali/P3/M32",
+      "Mali/P3/M37"
+     ],
+     [
+      "Mali/P3/M7",
+      "Mali/P3/M8",
+      "Mali/P3/M9",
+      "Mali/P3/M10",
+      "Mali/P3/M11",
+      "Mali/P3/M12"
+     ],
+     [
+      "Mali/P3/M12",
+      "Mali/P3/M13",
+      "Mali/P3/M14",
+      "Mali/P3/M15",
+      "Mali/P3/M11",
+      "Mali/P3/M16"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M7",
+      "Mali/P3/M6"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M4",
+      "Mali/P3/M3"
+     ]
+    ]
+   },
+   "Mali-Q19": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M17",
+      "Mali/P3/M16",
+      "Mali/P3/M21",
+      "Mali/P3/M20",
+      "Mali/P3/M15",
+      "Mali/P3/M14",
+      "Mali/P3/M18",
+      "Mali/P3/M19"
+     ],
+     [
+      "Mali/P3/M35",
+      "Mali/P3/M33",
+      "Mali/P3/M34",
+      "Mali/P3/M36",
+      "Mali/P3/M31",
+      "Mali/P3/M32",
+      "Mali/P3/M37"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M12",
+      "Mali/P3/M13",
+      "Mali/P3/M14",
+      "Mali/P3/M15",
+      "Mali/P3/M11",
+      "Mali/P3/M16"
+     ],
+     [
+      "Mali/P3/M41",
+      "Mali/P3/M38",
+      "Mali/P3/M36",
+      "Mali/P3/M39",
+      "Mali/P3/M40",
+      "Mali/P3/M37",
+      "Mali/P3/M35"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M7",
+      "Mali/P3/M6"
+     ],
+     [
+      "Mali/P3/M22",
+      "Mali/P3/M24",
+      "Mali/P3/M21",
+      "Mali/P3/M26",
+      "Mali/P3/M23",
+      "Mali/P3/M25",
+      "Mali/P3/M20"
+     ]
+    ]
+   },
+   "Mali-Q20": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M65"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M69",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/P1/M0"
+     ],
+     [
+      "Mali/F4/M36",
+      "Mali/F4/M37",
+      "Mali/F4/M35",
+      "Mali/F4/M38",
+      "Mali/F4/M34"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "Mali/P3/M30",
+      "Mali/P3/M26",
+      "Mali/P3/M27",
+      "Mali/P3/M28",
+      "Mali/P3/M29",
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/P1/M2",
+      "Mali/P1/M5",
+      "Mali/P1/M3",
+      "Mali/P1/M4"
+     ],
+     [
+      "NoFM/F7/M68",
+      "NoFM/F7/M67",
+      "NoFM/F7/M64",
+      "NoFM/F7/M69",
+      "NoFM/F7/M65",
+      "NoFM/F7/M66",
+      "NoFM/F8/M70"
+     ]
+    ]
+   },
+   "Mali-Q21": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F6/M50"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49",
+      "Mali/F5/M46",
+      "Mali/F7/M51",
+      "Mali/F5/M47",
+      "Mali/F5/M48"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/P4/M11",
+      "Mali/P4/M12",
+      "Mali/P4/M14",
+      "Mali/P4/M15",
+      "Mali/P4/M13",
+      "Mali/P4/M10",
+      "Mali/P4/M9"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F3/M29",
+      "Mali/F4/M30",
+      "Mali/F3/M28",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M17",
+      "Mali/F1/M20",
+      "Mali/F1/M19",
+      "Mali/F1/M21"
+     ]
+    ]
+   },
+   "Mali-Q22": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F3/M29",
+      "Mali/F4/M30",
+      "Mali/F3/M28",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M10",
+      "Mali/F1/M12",
+      "Mali/F1/M7",
+      "Mali/F1/M5",
+      "Mali/F1/M8",
+      "Mali/F1/M3",
+      "Mali/F1/M13",
+      "Mali/F1/M6",
+      "Mali/F1/M9",
+      "Mali/F1/M11",
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M17",
+      "Mali/F1/M20",
+      "Mali/F1/M19",
+      "Mali/F1/M21"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ],
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49",
+      "Mali/F5/M46",
+      "Mali/F7/M51",
+      "Mali/F5/M47",
+      "Mali/F5/M48"
+     ]
+    ]
+   },
+   "Mali-Q23": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M4"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M10",
+      "Mali/F1/M12",
+      "Mali/F1/M7",
+      "Mali/F1/M5",
+      "Mali/F1/M8",
+      "Mali/F1/M3",
+      "Mali/F1/M13",
+      "Mali/F1/M6",
+      "Mali/F1/M9",
+      "Mali/F1/M11",
+      "Mali/F1/M14"
+     ],
+     [
+      "NoFM/F1/M1"
+     ],
+     [
+      "FM/F1/M1"
+     ],
+     [
+      "Mali/F1/M1",
+      "Mali/X0/M0",
+      "Mali/F1/M3",
+      "Mali/F1/M4",
+      "Mali/F1/M2"
+     ],
+     [
+      "NoFM/F1/M1"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ]
+    ]
+   },
+   "Mali-Q24": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M43"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42",
+      "Mali/F5/M46",
+      "Mali/F5/M45",
+      "Mali/F5/M44",
+      "Mali/F5/M47"
+     ],
+     [
+      "Mali/P3/M7",
+      "Mali/P3/M8",
+      "Mali/P3/M9",
+      "Mali/P3/M10",
+      "Mali/P3/M11",
+      "Mali/P3/M12"
+     ],
+     [
+      "Mali/P3/M31",
+      "Mali/P3/M30",
+      "Mali/P3/M32",
+      "Mali/P3/M33"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M7",
+      "Mali/P3/M6"
+     ],
+     [
+      "Mali/P3/M2",
+      "Mali/P3/M3",
+      "Mali/P3/M4"
+     ],
+     [
+      "Mali/P3/M5",
+      "Mali/P3/M4",
+      "Mali/P3/M3"
+     ],
+     [
+      "Mali/P3/M2",
+      "Mali/P2/M6",
+      "Mali/P2/M7",
+      "Mali/P3/M1",
+      "Mali/P3/M0",
+      "Mali/P2/M5"
+     ]
+    ]
+   },
+   "Mali-Q25": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M58"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57",
+      "Mali/F8/M59",
+      "Mali/F7/M56",
+      "Mali/F8/M60",
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P3/M41",
+      "Mali/P4/M1",
+      "Mali/P4/M2",
+      "Mali/P3/M42",
+      "Mali/P4/M3",
+      "Mali/P4/M0",
+      "Mali/P4/M5"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M59",
+      "Mali/F8/M63"
+     ],
+     [
+      "NoFM/F2/M14",
+      "NoFM/F2/M13"
+     ],
+     [
+      "Mali/P4/M15",
+      "Mali/P4/M16",
+      "Mali/P4/M19",
+      "Mali/P4/M18",
+      "Mali/P4/M14",
+      "Mali/P4/M17"
+     ],
+     [
+      "Mali/P4/M9",
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M11",
+      "Mali/P4/M10"
+     ]
+    ]
+   },
+   "Mali-Q26": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M69",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/P1/M0"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "FM/P6/M2",
+      "FM/P6/M1",
+      "FM/P6/M3",
+      "FM/P6/M4"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F5/M42",
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M17",
+      "Mali/F1/M15",
+      "Mali/F1/M16",
+      "Mali/F1/M18"
+     ],
+     [
+      "FM/F2/M7",
+      "FM/F2/M8",
+      "FM/F3/M9"
+     ]
+    ]
+   },
+   "Mali-Q27": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M31",
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M31",
+      "Mali/F3/M29",
+      "Mali/F4/M30",
+      "Mali/F3/M28",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "FM/P3/M7",
+      "FM/P4/M1",
+      "FM/P3/M8",
+      "FM/P3/M6",
+      "FM/P3/M10",
+      "FM/P3/M9",
+      "FM/P3/M12",
+      "FM/P4/M0",
+      "FM/P3/M11"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M12",
+      "Mali/F1/M13",
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M10",
+      "Mali/F1/M12",
+      "Mali/F1/M7",
+      "Mali/F1/M5",
+      "Mali/F1/M8",
+      "Mali/F1/M3",
+      "Mali/F1/M13",
+      "Mali/F1/M6",
+      "Mali/F1/M9",
+      "Mali/F1/M11",
+      "Mali/F1/M14"
+     ],
+     [
+      "NoFM/P13/M2",
+      "NoFM/P13/M6",
+      "NoFM/P13/M4",
+      "NoFM/P13/M5",
+      "NoFM/P13/M3",
+      "NoFM/P13/M7",
+      "NoFM/P13/M1",
+      "NoFM/P13/M0"
+     ],
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49",
+      "Mali/F5/M46",
+      "Mali/F7/M51",
+      "Mali/F5/M47",
+      "Mali/F5/M48"
+     ]
+    ]
+   },
+   "Mali-Q28": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M41",
+     "Mali/F5/M42"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M59",
+      "Mali/F8/M63"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/F9/M69",
+      "Mali/P1/M0",
+      "Mali/F9/M68"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F5/M42",
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57",
+      "Mali/F8/M59",
+      "Mali/F7/M56",
+      "Mali/F8/M60",
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42",
+      "Mali/F5/M46",
+      "Mali/F5/M45",
+      "Mali/F5/M44",
+      "Mali/F5/M47"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/P1/M2",
+      "Mali/P1/M5",
+      "Mali/P1/M3",
+      "Mali/P1/M4"
+     ]
+    ]
+   },
+   "Mali-Q29": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M59",
+     "Mali/P1/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M60",
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M59",
+      "Mali/F8/M63"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57",
+      "Mali/F8/M59",
+      "Mali/F7/M56",
+      "Mali/F8/M60",
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/P4/M9",
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M11",
+      "Mali/P4/M10"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/F9/M69",
+      "Mali/P1/M0",
+      "Mali/F9/M68"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/P1/M2",
+      "Mali/P1/M5",
+      "Mali/P1/M3",
+      "Mali/P1/M4"
+     ],
+     [
+      "Mali/P4/M4",
+      "Mali/P3/M41",
+      "Mali/P4/M1",
+      "Mali/P4/M2",
+      "Mali/P3/M42",
+      "Mali/P4/M3",
+      "Mali/P4/M0",
+      "Mali/P4/M5"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ]
+    ]
+   },
+   "Mali-Q30": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M22",
+     "Mali/F1/M23",
+     "Mali/F1/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M21",
+      "Mali/F2/M26",
+      "Mali/F1/M22",
+      "Mali/F1/M24",
+      "Mali/F1/M23",
+      "Mali/F1/M20",
+      "Mali/F2/M25"
+     ],
+     [
+      "Mali/P4/M9",
+      "Mali/P4/M4",
+      "Mali/P4/M6",
+      "Mali/P4/M5",
+      "Mali/P4/M7",
+      "Mali/P4/M8",
+      "Mali/P4/M11",
+      "Mali/P4/M10"
+     ],
+     [
+      "Mali/F5/M43",
+      "Mali/F5/M42",
+      "Mali/F5/M46",
+      "Mali/F5/M45",
+      "Mali/F5/M44",
+      "Mali/F5/M47"
+     ],
+     [
+      "FM/F1/M1"
+     ],
+     [
+      "NoFM/P1/M2",
+      "NoFM/P1/M1"
+     ],
+     [
+      "Mali/P4/M11",
+      "Mali/P4/M12",
+      "Mali/P4/M14",
+      "Mali/P4/M15",
+      "Mali/P4/M13",
+      "Mali/P4/M10",
+      "Mali/P4/M9"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57",
+      "Mali/F8/M59",
+      "Mali/F7/M56",
+      "Mali/F8/M60",
+      "Mali/F7/M55"
+     ]
+    ]
+   },
+   "Mali-Q31": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P1/M5",
+     "Mali/P2/M5"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P2/M1",
+      "Mali/P2/M5",
+      "Mali/P2/M6",
+      "Mali/P2/M3",
+      "Mali/P2/M4",
+      "Mali/P2/M2",
+      "Mali/P2/M0"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P2/M1",
+      "Mali/P1/M6",
+      "Mali/P2/M0",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/F2/M26",
+      "Mali/F3/M27"
+     ],
+     [
+      "Mali/F3/M28",
+      "Mali/F3/M27",
+      "Mali/F3/M29"
+     ],
+     [
+      "Mali/P3/M2",
+      "Mali/P2/M6",
+      "Mali/P2/M7",
+      "Mali/P3/M1",
+      "Mali/P3/M0",
+      "Mali/P2/M5"
+     ],
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F5/M41",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M59",
+      "Mali/F8/M63"
+     ]
+    ]
+   },
+   "Mali-Q32": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F7/M54",
+     "Mali/F7/M55"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M53",
+      "Mali/F7/M55",
+      "Mali/F7/M51",
+      "Mali/F7/M52",
+      "Mali/F7/M56",
+      "Mali/F6/M50"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57",
+      "Mali/F8/M59",
+      "Mali/F7/M56",
+      "Mali/F8/M60",
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M17",
+      "Mali/F1/M20",
+      "Mali/F1/M19",
+      "Mali/F1/M21"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M69",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/P1/M0"
+     ],
+     [
+      "Mali/F6/M50",
+      "Mali/F6/M49",
+      "Mali/F5/M46",
+      "Mali/F7/M51",
+      "Mali/F5/M47",
+      "Mali/F5/M48"
+     ],
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M17",
+      "Mali/F1/M15",
+      "Mali/F1/M16",
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/F2/M26",
+      "Mali/F3/M27"
+     ]
+    ]
+   },
+   "Mali-Q33": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M14",
+      "Mali/F1/M17",
+      "Mali/F1/M15",
+      "Mali/F1/M16",
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/F1/M18",
+      "Mali/F1/M17",
+      "Mali/F1/M20",
+      "Mali/F1/M19",
+      "Mali/F1/M21"
+     ],
+     [
+      "Mali/F7/M54",
+      "Mali/F7/M53",
+      "Mali/F7/M55",
+      "Mali/F7/M51",
+      "Mali/F7/M52",
+      "Mali/F7/M56",
+      "Mali/F6/M50"
+     ],
+     [
+      "FM/P5/M1",
+      "FM/P5/M0",
+      "FM/P4/M11",
+      "FM/P4/M10"
+     ],
+     [
+      "Mali/F8/M58",
+      "Mali/F8/M57",
+      "Mali/F8/M59",
+      "Mali/F7/M56",
+      "Mali/F8/M60",
+      "Mali/F7/M55"
+     ],
+     [
+      "NoFM/P13/M2",
+      "NoFM/P13/M6",
+      "NoFM/P13/M4",
+      "NoFM/P13/M5",
+      "NoFM/P13/M3",
+      "NoFM/P13/M7",
+      "NoFM/P13/M1",
+      "NoFM/P13/M0"
+     ],
+     [
+      "FM/F4/M21",
+      "FM/F4/M23",
+      "FM/F4/M20",
+      "FM/F4/M22"
+     ]
+    ]
+   },
+   "Mali-Q34": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F5/M41",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P2/M1",
+      "Mali/P1/M6",
+      "Mali/P2/M0",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F9/M64",
+      "Mali/F9/M65",
+      "Mali/F9/M68",
+      "Mali/F9/M69",
+      "Mali/F9/M67",
+      "Mali/F9/M66",
+      "Mali/P1/M0"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F3/M29",
+      "Mali/F4/M30",
+      "Mali/F3/M28",
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F2/M26",
+      "Mali/F3/M27"
+     ],
+     [
+      "NoFM/P15/M5",
+      "NoFM/P15/M4",
+      "NoFM/P15/M2",
+      "NoFM/P15/M3",
+      "NoFM/P15/M6"
+     ]
+    ]
+   },
+   "Mali-Q35": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F5/M41",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P2/M1",
+      "Mali/P1/M6",
+      "Mali/P2/M0",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/P1/M2",
+      "Mali/P1/M5",
+      "Mali/P1/M3",
+      "Mali/P1/M4"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/F9/M69",
+      "Mali/P1/M0",
+      "Mali/F9/M68"
+     ],
+     [
+      "Mali/F8/M60",
+      "Mali/F9/M64",
+      "Mali/F8/M61",
+      "Mali/F8/M62",
+      "Mali/F8/M59",
+      "Mali/F8/M63"
+     ]
+    ]
+   },
+   "Mali-Q36": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F5/M41",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Nesab1405/X0/M1",
+      "Nesab1405/X0/M0",
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/P1/M5",
+      "Mali/P2/M1",
+      "Mali/P1/M6",
+      "Mali/P2/M0",
+      "Mali/P1/M4",
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P1/M1",
+      "Mali/F9/M69",
+      "Mali/P1/M0",
+      "Mali/F9/M68"
+     ],
+     [
+      "FM/P7.2/M4",
+      "FM/P7.2/M5"
+     ],
+     [
+      "FM/P7.2/M5",
+      "FM/P7.2/M6"
+     ]
+    ]
+   },
+   "Mali-Q37": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40",
+      "Mali/F4/M39",
+      "Mali/F4/M38",
+      "Mali/F5/M41",
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/F1/M4",
+      "Mali/F1/M10",
+      "Mali/F1/M12",
+      "Mali/F1/M7",
+      "Mali/F1/M5",
+      "Mali/F1/M8",
+      "Mali/F1/M3",
+      "Mali/F1/M13",
+      "Mali/F1/M6",
+      "Mali/F1/M9",
+      "Mali/F1/M11",
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/F4/M32",
+      "Mali/F4/M33",
+      "Mali/F4/M34",
+      "Mali/F4/M31",
+      "Mali/F4/M35"
+     ],
+     [
+      "Mali/F5/M41",
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F4/M31",
+      "Mali/F3/M29",
+      "Mali/F4/M30",
+      "Mali/F3/M28",
+      "Mali/F4/M32"
+     ],
+     [
+      "NoFM/F1/M1"
+     ],
+     [
+      "FM/F1/M1",
+      "FM/X0/M0"
+     ]
+    ]
+   }
+  },
+  "heading": {
+   "Mali-Q01": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M2"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M2"
+     ],
+     [
+      "FM/F8/M87"
+     ],
+     [
+      "NoFM/F8/M70"
+     ],
+     [
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "NoFM/F7/M60"
+     ],
+     [
+      "Mali/F7/M55"
+     ],
+     [
+      "NoFM/F2/M14"
+     ]
+    ]
+   },
+   "Mali-Q02": {
+    "first_rank": 2,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M5"
+     ],
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F4/M36"
+     ],
+     [
+      "Mali/F7/M54"
+     ],
+     [
+      "Mali/F9/M68"
+     ],
+     [
+      "FM/P4/M7"
+     ],
+     [
+      "NoFM/P15/M7"
+     ]
+    ]
+   },
+   "Mali-Q03": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F4/M36"
+     ],
+     [
+      "Mali/F9/M68"
+     ],
+     [
+      "FM/P4/M7"
+     ],
+     [
+      "FM/P4/M4"
+     ],
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "NoFM/P15/M7"
+     ]
+    ]
+   },
+   "Mali-Q04": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F4/M36"
+     ],
+     [
+      "FM/P4/M7"
+     ],
+     [
+      "Mali/F1/M5"
+     ],
+     [
+      "NoFM/P15/M7"
+     ],
+     [
+      "NoFM/P15/M5"
+     ],
+     [
+      "Mali/F4/M40"
+     ]
+    ]
+   },
+   "Mali-Q05": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F3/M29"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F3/M29"
+     ],
+     [
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/F4/M38"
+     ],
+     [
+      "FM/P5/M4"
+     ],
+     [
+      "Mali/P3/M3"
+     ],
+     [
+      "FM/F8/M89"
+     ],
+     [
+      "Mali/F1/M15"
+     ]
+    ]
+   },
+   "Mali-Q06": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M34"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M34"
+     ],
+     [
+      "FM/P3/M9"
+     ],
+     [
+      "NoFM/P13/M8"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "NoFM/P7/M1"
+     ],
+     [
+      "Mali/P3/M22"
+     ]
+    ]
+   },
+   "Mali-Q07": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M33"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/P3/M30"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "NoFM/F5/M29"
+     ],
+     [
+      "FM/P6/M1"
+     ],
+     [
+      "Mali/F5/M41"
+     ]
+    ]
+   },
+   "Mali-Q08": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M42"
+     ],
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/P3/M24"
+     ],
+     [
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/F5/M44"
+     ],
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F5/M43"
+     ]
+    ]
+   },
+   "Mali-Q09": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F5/M42"
+     ],
+     [
+      "NoFM/F4/M20"
+     ],
+     [
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/P4/M4"
+     ],
+     [
+      "Mali/P3/M30"
+     ]
+    ]
+   },
+   "Mali-Q10": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M23"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M23"
+     ],
+     [
+      "Mali/P3/M37"
+     ],
+     [
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M7"
+     ],
+     [
+      "Mali/P3/M5"
+     ],
+     [
+      "Mali/P3/M33"
+     ],
+     [
+      "Mali/P3/M35"
+     ]
+    ]
+   },
+   "Mali-Q11": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M24"
+     ],
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/P3/M26"
+     ],
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/P3/M25"
+     ],
+     [
+      "NoFM/P15/M2"
+     ],
+     [
+      "Mali/P3/M30"
+     ]
+    ]
+   },
+   "Mali-Q12": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M26"
+     ],
+     [
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M24"
+     ],
+     [
+      "Mali/P3/M23"
+     ],
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/P3/M30"
+     ],
+     [
+      "Mali/F1/M14"
+     ]
+    ]
+   },
+   "Mali-Q13": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M61"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/P4/M6"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/P4/M4"
+     ],
+     [
+      "FM/F8/M90"
+     ],
+     [
+      "NoFM/P12/M1"
+     ]
+    ]
+   },
+   "Mali-Q14": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P1/M5"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/P1/M4"
+     ],
+     [
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/P1/M3"
+     ],
+     [
+      "NoFM/P7/M1"
+     ],
+     [
+      "Mali/P1/M2"
+     ]
+    ]
+   },
+   "Mali-Q15": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/F1/M15"
+     ],
+     [
+      "FM/F7/M73"
+     ],
+     [
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/P4/M4"
+     ],
+     [
+      "Mali/P3/M16"
+     ],
+     [
+      "Mali/P3/M17"
+     ]
+    ]
+   },
+   "Mali-Q16": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M45",
+     "Mali/P3/M21"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/P3/M9"
+     ],
+     [
+      "Mali/F5/M46"
+     ],
+     [
+      "Mali/F5/M45"
+     ],
+     [
+      "Mali/P3/M30"
+     ],
+     [
+      "Mali/P3/M37"
+     ],
+     [
+      "Mali/P3/M16"
+     ]
+    ]
+   },
+   "Mali-Q17": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M9"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M9"
+     ],
+     [
+      "Mali/P3/M2"
+     ],
+     [
+      "Mali/P3/M16"
+     ],
+     [
+      "Mali/P3/M7"
+     ],
+     [
+      "Mali/P3/M37"
+     ],
+     [
+      "Mali/P3/M11"
+     ],
+     [
+      "Mali/P3/M35"
+     ]
+    ]
+   },
+   "Mali-Q18": {
+    "first_rank": 2,
+    "covered": [
+     "Mali/P3/M16"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M35"
+     ],
+     [
+      "Mali/P3/M16"
+     ],
+     [
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M13"
+     ],
+     [
+      "Mali/P3/M4"
+     ],
+     [
+      "Mali/P3/M9"
+     ],
+     [
+      "Mali/P3/M6"
+     ]
+    ]
+   },
+   "Mali-Q19": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M35"
+     ],
+     [
+      "Mali/P3/M16"
+     ],
+     [
+      "Mali/P3/M29"
+     ],
+     [
+      "Mali/P3/M6"
+     ],
+     [
+      "Mali/P3/M28"
+     ],
+     [
+      "Mali/P3/M30"
+     ]
+    ]
+   },
+   "Mali-Q20": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M65"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F4/M34"
+     ],
+     [
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/F4/M38"
+     ],
+     [
+      "Mali/P2/M3"
+     ],
+     [
+      "Mali/P3/M36"
+     ],
+     [
+      "NoFM/P15/M1"
+     ]
+    ]
+   },
+   "Mali-Q21": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F6/M50"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F6/M50"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F1/M12"
+     ],
+     [
+      "Mali/P4/M13"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M39"
+     ],
+     [
+      "Mali/F1/M14"
+     ]
+    ]
+   },
+   "Mali-Q22": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F6/M50"
+     ],
+     [
+      "Mali/F1/M19"
+     ],
+     [
+      "Mali/F1/M12"
+     ],
+     [
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/F1/M14"
+     ]
+    ]
+   },
+   "Mali-Q23": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M4"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M4"
+     ],
+     [
+      "NoFM/F1/M1"
+     ],
+     [
+      "Mali/F8/M61"
+     ],
+     [
+      "FM/F1/M1"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F1/M12"
+     ],
+     [
+      "Mali/P3/M2"
+     ]
+    ]
+   },
+   "Mali-Q24": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M43"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/P3/M7"
+     ],
+     [
+      "Mali/P3/M3"
+     ],
+     [
+      "Mali/P3/M33"
+     ],
+     [
+      "Mali/P3/M5"
+     ],
+     [
+      "Mali/P3/M31"
+     ],
+     [
+      "Mali/P3/M30"
+     ]
+    ]
+   },
+   "Mali-Q25": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M58"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M58"
+     ],
+     [
+      "Mali/P4/M2"
+     ],
+     [
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/P4/M17"
+     ],
+     [
+      "Mali/P4/M6"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/P4/M16"
+     ]
+    ]
+   },
+   "Mali-Q26": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F3/M27"
+     ],
+     [
+      "NoFM/F5/M29"
+     ],
+     [
+      "FM/P6/M1"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "FM/F6/M65"
+     ]
+    ]
+   },
+   "Mali-Q27": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M31",
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "FM/P3/M7"
+     ],
+     [
+      "Mali/P3/M1"
+     ],
+     [
+      "FM/P3/M6"
+     ],
+     [
+      "NoFM/P13/M5"
+     ],
+     [
+      "FM/P4/M3"
+     ]
+    ]
+   },
+   "Mali-Q28": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M41",
+     "Mali/F5/M42"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F8/M60"
+     ],
+     [
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/P1/M1"
+     ]
+    ]
+   },
+   "Mali-Q29": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M59",
+     "Mali/P1/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M59"
+     ],
+     [
+      "Mali/F8/M60"
+     ],
+     [
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/P4/M4"
+     ],
+     [
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/F8/M61"
+     ]
+    ]
+   },
+   "Mali-Q30": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M22",
+     "Mali/F1/M23",
+     "Mali/F1/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M24"
+     ],
+     [
+      "Mali/F1/M22"
+     ],
+     [
+      "Mali/P4/M5"
+     ],
+     [
+      "Mali/P4/M8"
+     ],
+     [
+      "Mali/F4/M34"
+     ],
+     [
+      "Mali/F1/M23"
+     ],
+     [
+      "FM/F1/M1"
+     ]
+    ]
+   },
+   "Mali-Q31": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P2/M5"
+    ],
+    "missing": [
+     "Mali/P1/M5"
+    ],
+    "top_refs": [
+     [
+      "Mali/P2/M5"
+     ],
+     [
+      "Mali/P2/M4"
+     ],
+     [
+      "Mali/P2/M3"
+     ],
+     [
+      "Mali/P2/M2"
+     ],
+     [
+      "Mali/P2/M6"
+     ],
+     [
+      "Mali/F3/M27"
+     ],
+     [
+      "Mali/P2/M0"
+     ]
+    ]
+   },
+   "Mali-Q32": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F7/M54",
+     "Mali/F7/M55"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/F7/M54"
+     ],
+     [
+      "Mali/F9/M66"
+     ],
+     [
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F7/M56"
+     ],
+     [
+      "Mali/F3/M29"
+     ]
+    ]
+   },
+   "Mali-Q33": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F7/M55"
+     ],
+     [
+      "FM/P5/M0"
+     ],
+     [
+      "Mali/F7/M54"
+     ],
+     [
+      "NoFM/P13/M6"
+     ],
+     [
+      "Mali/F7/M52"
+     ],
+     [
+      "Mali/F7/M53"
+     ]
+    ]
+   },
+   "Mali-Q34": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "NoFM/P15/M5"
+     ],
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/F4/M36"
+     ],
+     [
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/F8/M61"
+     ]
+    ]
+   },
+   "Mali-Q35": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F8/M61"
+     ]
+    ]
+   },
+   "Mali-Q36": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P1/M6"
+     ],
+     [
+      "FM/P7.2/M5"
+     ],
+     [
+      "Mali/P1/M2"
+     ]
+    ]
+   },
+   "Mali-Q37": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/P2/M1"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F1/M4"
+     ],
+     [
+      "Mali/F9/M67"
+     ],
+     [
+      "FM/F7/M75"
+     ]
+    ]
+   }
+  },
+  "parent_child": {
+   "Mali-Q01": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M2"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M2"
+     ],
+     [
+      "NoFM/F8/M70"
+     ],
+     [
+      "FM/F8/M87"
+     ],
+     [
+      "NoFM/F6/M53"
+     ],
+     [
+      "NoFM/F7/M60"
+     ],
+     [
+      "Nesab1405/X0/M2"
+     ],
+     [
+      "Mali/F7/M55"
+     ]
+    ]
+   },
+   "Mali-Q02": {
+    "first_rank": 2,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M5"
+     ],
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F4/M36"
+     ],
+     [
+      "Mali/F7/M54"
+     ],
+     [
+      "Mali/F9/M68"
+     ],
+     [
+      "Mali/F1/M1"
+     ],
+     [
+      "NoFM/P15/M5"
+     ]
+    ]
+   },
+   "Mali-Q03": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F4/M36"
+     ],
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F9/M68"
+     ],
+     [
+      "FM/P4/M7"
+     ],
+     [
+      "FM/P4/M4"
+     ],
+     [
+      "NoFM/P15/M7"
+     ]
+    ]
+   },
+   "Mali-Q04": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F2/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F2/M26"
+     ],
+     [
+      "Mali/F4/M36"
+     ],
+     [
+      "Mali/F1/M5"
+     ],
+     [
+      "FM/P4/M7"
+     ],
+     [
+      "NoFM/P15/M7"
+     ],
+     [
+      "NoFM/P1/M2"
+     ],
+     [
+      "Mali/F4/M40"
+     ]
+    ]
+   },
+   "Mali-Q05": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F3/M29"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F3/M29"
+     ],
+     [
+      "Mali/F1/M11"
+     ],
+     [
+      "Mali/P3/M3"
+     ],
+     [
+      "FM/P5/M4"
+     ],
+     [
+      "Mali/F4/M38"
+     ],
+     [
+      "FM/F8/M89"
+     ],
+     [
+      "Mali/F4/M30"
+     ]
+    ]
+   },
+   "Mali-Q06": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M34"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M34"
+     ],
+     [
+      "FM/P3/M9"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "Mali/P3/M30"
+     ],
+     [
+      "NoFM/P7/M1"
+     ]
+    ]
+   },
+   "Mali-Q07": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M33"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F3/M27"
+     ],
+     [
+      "NoFM/F5/M29"
+     ],
+     [
+      "Mali/P3/M3"
+     ],
+     [
+      "FM/P6/M1"
+     ]
+    ]
+   },
+   "Mali-Q08": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M42"
+     ],
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/P3/M24"
+     ],
+     [
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F5/M44"
+     ],
+     [
+      "Mali/F5/M43"
+     ]
+    ]
+   },
+   "Mali-Q09": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M42",
+     "Nesab1405/X0/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/P3/M41"
+     ],
+     [
+      "Mali/P2/M1"
+     ],
+     [
+      "NoFM/F4/M20"
+     ],
+     [
+      "Mali/P4/M4"
+     ]
+    ]
+   },
+   "Mali-Q10": {
+    "first_rank": 2,
+    "covered": [
+     "Mali/P3/M23"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M5"
+     ],
+     [
+      "Mali/P3/M23"
+     ],
+     [
+      "Mali/P3/M37"
+     ],
+     [
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M7"
+     ],
+     [
+      "Mali/P3/M31"
+     ],
+     [
+      "Mali/P3/M33"
+     ]
+    ]
+   },
+   "Mali-Q11": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M24"
+     ],
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/P3/M26"
+     ],
+     [
+      "Mali/P3/M30"
+     ],
+     [
+      "Mali/P3/M29"
+     ]
+    ]
+   },
+   "Mali-Q12": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M26"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M26"
+     ],
+     [
+      "Mali/P3/M25"
+     ],
+     [
+      "Mali/P3/M30"
+     ],
+     [
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/P3/M23"
+     ],
+     [
+      "Mali/P3/M24"
+     ],
+     [
+      "Mali/F9/M64"
+     ]
+    ]
+   },
+   "Mali-Q13": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M61"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/P4/M6"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/P4/M4"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "NoFM/F7/M64"
+     ]
+    ]
+   },
+   "Mali-Q14": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P1/M5"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "Mali/P1/M4"
+     ],
+     [
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/P1/M2"
+     ],
+     [
+      "NoFM/P7/M1"
+     ]
+    ]
+   },
+   "Mali-Q15": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/F1/M15"
+     ],
+     [
+      "FM/F7/M73"
+     ],
+     [
+      "Mali/P3/M22"
+     ],
+     [
+      "Mali/P4/M4"
+     ],
+     [
+      "Mali/F3/M28"
+     ],
+     [
+      "Mali/P3/M5"
+     ]
+    ]
+   },
+   "Mali-Q16": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M45",
+     "Mali/P3/M21"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M21"
+     ],
+     [
+      "Mali/P3/M9"
+     ],
+     [
+      "Mali/F5/M46"
+     ],
+     [
+      "Mali/F5/M45"
+     ],
+     [
+      "Mali/P3/M30"
+     ],
+     [
+      "Mali/P3/M37"
+     ],
+     [
+      "Mali/F5/M42"
+     ]
+    ]
+   },
+   "Mali-Q17": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M9"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M9"
+     ],
+     [
+      "Mali/P3/M2"
+     ],
+     [
+      "Mali/P3/M16"
+     ],
+     [
+      "Mali/P3/M7"
+     ],
+     [
+      "Mali/P3/M37"
+     ],
+     [
+      "Mali/P3/M11"
+     ],
+     [
+      "Mali/P3/M4"
+     ]
+    ]
+   },
+   "Mali-Q18": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M16"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M16"
+     ],
+     [
+      "Mali/P3/M35"
+     ],
+     [
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M4"
+     ],
+     [
+      "Mali/P3/M9"
+     ],
+     [
+      "Mali/P3/M6"
+     ],
+     [
+      "Mali/P3/M7"
+     ]
+    ]
+   },
+   "Mali-Q19": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P3/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/P3/M17"
+     ],
+     [
+      "Mali/P3/M35"
+     ],
+     [
+      "Mali/P3/M16"
+     ],
+     [
+      "Mali/P3/M29"
+     ],
+     [
+      "Mali/P3/M6"
+     ],
+     [
+      "Mali/P3/M28"
+     ],
+     [
+      "Mali/P3/M40"
+     ]
+    ]
+   },
+   "Mali-Q20": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M65"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M65"
+     ],
+     [
+      "Mali/F4/M34"
+     ],
+     [
+      "Mali/F4/M38"
+     ],
+     [
+      "Mali/F4/M37"
+     ],
+     [
+      "Mali/P2/M3"
+     ],
+     [
+      "Mali/F4/M35"
+     ],
+     [
+      "Mali/P3/M36"
+     ]
+    ]
+   },
+   "Mali-Q21": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F6/M50"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F6/M50"
+     ],
+     [
+      "Mali/F1/M12"
+     ],
+     [
+      "Mali/P4/M13"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F1/M18"
+     ],
+     [
+      "Mali/P1/M4"
+     ]
+    ]
+   },
+   "Mali-Q22": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F6/M50"
+     ],
+     [
+      "Mali/F1/M19"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F1/M12"
+     ],
+     [
+      "Mali/F1/M14"
+     ],
+     [
+      "Mali/F1/M21"
+     ]
+    ]
+   },
+   "Mali-Q23": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M4"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M4"
+     ],
+     [
+      "NoFM/F1/M1"
+     ],
+     [
+      "FM/F1/M1"
+     ],
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F5/M41"
+     ]
+    ]
+   },
+   "Mali-Q24": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M43"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M43"
+     ],
+     [
+      "Mali/P3/M7"
+     ],
+     [
+      "Mali/P3/M33"
+     ],
+     [
+      "Mali/P3/M3"
+     ],
+     [
+      "Mali/P3/M5"
+     ],
+     [
+      "Mali/P3/M31"
+     ],
+     [
+      "Mali/P3/M30"
+     ]
+    ]
+   },
+   "Mali-Q25": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M58"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M58"
+     ],
+     [
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/P4/M2"
+     ],
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F1/M4"
+     ],
+     [
+      "Mali/P4/M17"
+     ],
+     [
+      "Mali/P4/M6"
+     ]
+    ]
+   },
+   "Mali-Q26": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F9/M64"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F9/M64"
+     ],
+     [
+      "Mali/F4/M33"
+     ],
+     [
+      "Mali/F3/M27"
+     ],
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "NoFM/F5/M29"
+     ],
+     [
+      "FM/F4/M34"
+     ],
+     [
+      "FM/F6/M65"
+     ]
+    ]
+   },
+   "Mali-Q27": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M31",
+     "Mali/F4/M32"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "NoFM/F4/M19"
+     ],
+     [
+      "Mali/P3/M1"
+     ],
+     [
+      "FM/P3/M7"
+     ],
+     [
+      "FM/P4/M3"
+     ],
+     [
+      "Mali/F1/M12"
+     ]
+    ]
+   },
+   "Mali-Q28": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F5/M41",
+     "Mali/F5/M42"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F5/M41"
+     ],
+     [
+      "Mali/F8/M60"
+     ],
+     [
+      "Mali/F5/M42"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/P3/M23"
+     ]
+    ]
+   },
+   "Mali-Q29": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F8/M59",
+     "Mali/P1/M1"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F8/M59"
+     ],
+     [
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F8/M60"
+     ],
+     [
+      "Mali/P4/M4"
+     ],
+     [
+      "Mali/F8/M57"
+     ],
+     [
+      "Mali/F8/M61"
+     ]
+    ]
+   },
+   "Mali-Q30": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M22",
+     "Mali/F1/M23",
+     "Mali/F1/M24"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M24"
+     ],
+     [
+      "Mali/F1/M22"
+     ],
+     [
+      "Mali/P4/M5"
+     ],
+     [
+      "Mali/P4/M8"
+     ],
+     [
+      "Mali/F4/M34"
+     ],
+     [
+      "Mali/F1/M23"
+     ],
+     [
+      "Mali/F8/M59"
+     ]
+    ]
+   },
+   "Mali-Q31": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/P2/M5"
+    ],
+    "missing": [
+     "Mali/P1/M5"
+    ],
+    "top_refs": [
+     [
+      "Mali/P2/M5"
+     ],
+     [
+      "Mali/P2/M4"
+     ],
+     [
+      "Mali/P2/M0"
+     ],
+     [
+      "Mali/P2/M2"
+     ],
+     [
+      "Mali/P2/M3"
+     ],
+     [
+      "Mali/P2/M6"
+     ],
+     [
+      "Mali/F7/M53"
+     ]
+    ]
+   },
+   "Mali-Q32": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F7/M54",
+     "Mali/F7/M55"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F7/M55"
+     ],
+     [
+      "Mali/F9/M66"
+     ],
+     [
+      "Mali/F7/M54"
+     ],
+     [
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F7/M56"
+     ],
+     [
+      "Mali/F3/M29"
+     ],
+     [
+      "Mali/F6/M50"
+     ]
+    ]
+   },
+   "Mali-Q33": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F1/M17"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F1/M17"
+     ],
+     [
+      "Mali/F7/M55"
+     ],
+     [
+      "FM/P5/M0"
+     ],
+     [
+      "Mali/F7/M54"
+     ],
+     [
+      "FM/P5/M1"
+     ],
+     [
+      "Mali/F7/M52"
+     ],
+     [
+      "NoFM/P13/M6"
+     ]
+    ]
+   },
+   "Mali-Q34": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F4/M36"
+     ],
+     [
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/F8/M61"
+     ],
+     [
+      "Mali/F9/M67"
+     ]
+    ]
+   },
+   "Mali-Q35": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/P4/M7"
+     ],
+     [
+      "Mali/P1/M1"
+     ],
+     [
+      "Mali/F1/M14"
+     ]
+    ]
+   },
+   "Mali-Q36": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Nesab1405/X0/M1"
+     ],
+     [
+      "Mali/P1/M5"
+     ],
+     [
+      "Mali/P1/M3"
+     ],
+     [
+      "Mali/P1/M0"
+     ],
+     [
+      "Mali/P1/M2"
+     ],
+     [
+      "Mali/P1/M6"
+     ]
+    ]
+   },
+   "Mali-Q37": {
+    "first_rank": 1,
+    "covered": [
+     "Mali/F4/M40"
+    ],
+    "missing": [],
+    "top_refs": [
+     [
+      "Mali/F4/M40"
+     ],
+     [
+      "Mali/F4/M32"
+     ],
+     [
+      "Mali/F4/M31"
+     ],
+     [
+      "Mali/F1/M4"
+     ],
+     [
+      "Mali/P2/M1"
+     ],
+     [
+      "FM/X0/M0"
+     ],
+     [
+      "Mali/F9/M67"
+     ]
+    ]
+   }
+  }
+ }
+}
