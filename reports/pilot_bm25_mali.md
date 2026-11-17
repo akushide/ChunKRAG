@@ -1,4 +1,4 @@
-# Pilot retrieval evaluation (BM25) — mali_v2.json
+# Pilot retrieval evaluation (BM25) — mali_v2.json — field: question
 
 Answerable questions: 37 of 40 (unanswerable excluded). Corpus: all documents.
 

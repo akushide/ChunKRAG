@@ -88,7 +88,7 @@ def load(path):
         return [json.loads(l) for l in f]
 
 
-def retrieve(strategy, chunks_dir, questions, kmax):
+def retrieve(strategy, chunks_dir, questions, kmax, field="question"):
     """-> {qid: [chunk, ...]} top-kmax chunks (parents for parent_child)."""
     if strategy == "parent_child":
         children = load(os.path.join(chunks_dir, "pc_children.jsonl"))
@@ -97,7 +97,7 @@ def retrieve(strategy, chunks_dir, questions, kmax):
         res = {}
         for q in questions:
             seen, out = set(), []
-            for i in bm.search(q["question"], 200):
+            for i in bm.search(q[field], 200):
                 pid = children[i]["parent_id"]
                 if pid not in seen:
                     seen.add(pid)
@@ -108,7 +108,7 @@ def retrieve(strategy, chunks_dir, questions, kmax):
         return res
     chunks = load(os.path.join(chunks_dir, strategy + ".jsonl"))
     bm = BM25([c["text"] for c in chunks])
-    return {q["id"]: [chunks[i] for i in bm.search(q["question"], kmax)] for q in questions}
+    return {q["id"]: [chunks[i] for i in bm.search(q[field], kmax)] for q in questions}
 
 
 def evaluate(questions, results):
@@ -150,13 +150,14 @@ def main(argv=None):
     ap.add_argument("--gold", default="gold/mali_v2.json")
     ap.add_argument("--chunks", default="out/chunks")
     ap.add_argument("--out", default="reports/pilot_bm25_mali")
+    ap.add_argument("--field", default="question", help="question | question_user")
     a = ap.parse_args(argv)
     with open(a.gold, encoding="utf-8") as f:
         qs = json.load(f)
 
     summary, details, groups = {}, {}, {}
     for s in STRATEGIES:
-        res = retrieve(s, a.chunks, qs, max(KS))
+        res = retrieve(s, a.chunks, qs, max(KS), a.field)
         summary[s], details[s], n = evaluate(qs, res)
         groups[s] = {"type": by_group(qs, res, "type"), "difficulty": by_group(qs, res, "difficulty")}
 
@@ -165,7 +166,7 @@ def main(argv=None):
         json.dump({"n_answerable": n, "summary": summary, "groups": groups, "per_question": details},
                   f, ensure_ascii=False, indent=1)
 
-    L = [f"# Pilot retrieval evaluation (BM25) — {os.path.basename(a.gold)}", "",
+    L = [f"# Pilot retrieval evaluation (BM25) — {os.path.basename(a.gold)} — field: {a.field}", "",
          f"Answerable questions: {n} of {len(qs)} (unanswerable excluded). Corpus: all documents.", ""]
     for k in KS:
         L += [f"## k = {k}", "", "| strategy | Hit@k | Recall@k | MRR@k | context words |", "|---|---|---|---|---|"]
@@ -183,7 +184,7 @@ def main(argv=None):
     for qid in details[STRATEGIES[0]]:
         if all(details[s][qid]["missing"] for s in STRATEGIES):
             q = next(x for x in qs if x["id"] == qid)
-            L.append(f"- {qid} ({q['type']}): missing {', '.join(details['heading'][qid]['missing'])} — {q['question']}")
+            L.append(f"- {qid} ({q['type']}): missing {', '.join(details['heading'][qid]['missing'])} — {q[a.field]}")
     with open(a.out + ".md", "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
     print("\n".join(L))
