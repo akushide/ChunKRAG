@@ -9,7 +9,8 @@ from chunkrag.chunkers import atoms_of, chunk_fixed, chunk_heading, chunk_parent
 from chunkrag.normalize import ZWNJ, match_key, n_words, normalize
 from chunkrag.parser import parse_markdown
 
-DATA = os.path.join(os.path.dirname(__file__), "..", "data")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DATA = os.path.join(ROOT, "data")
 
 SAMPLE = """<!-- table_000 -->
 ```json
@@ -172,3 +173,49 @@ class TestRetrievalEval(unittest.TestCase):
     def test_article_uid_strips_part(self):
         from chunkrag.retrieval_eval import art
         self.assertEqual(art("FM/X0/M0#2"), "FM/X0/M0")
+
+
+class FakeEncoder:
+    """Deterministic hashed bag-of-words vectors: lets the dense path run without torch."""
+    name = "fake"
+
+    def encode(self, texts):
+        import numpy as np, zlib
+        from chunkrag.retrieval_eval import tokens
+        v = np.zeros((len(texts), 256), dtype=np.float32)
+        for i, t in enumerate(texts):
+            for tok in tokens(t.split(": ", 1)[-1]):
+                v[i, zlib.crc32(tok.encode()) % 256] += 1
+        n = np.linalg.norm(v, axis=1, keepdims=True)
+        return v / np.where(n == 0, 1, n)
+
+
+class TestDenseRetrieval(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        from chunkrag import embed
+        cls.tmp = tempfile.mkdtemp()
+        cls.gold = os.path.join(ROOT, "gold", "gold_v1.json")
+        embed.run(FakeEncoder(), os.path.join(ROOT, "out", "chunks"), cls.gold, cls.tmp)
+
+    def test_resumable_skip(self):
+        from chunkrag import embed
+        mtime = os.path.getmtime(os.path.join(self.tmp, "heading.npy"))
+        embed.run(FakeEncoder(), os.path.join(ROOT, "out", "chunks"), self.gold, self.tmp)
+        self.assertEqual(mtime, os.path.getmtime(os.path.join(self.tmp, "heading.npy")))
+
+    def test_dense_and_hybrid_find_obvious_article(self):
+        import json
+        from chunkrag.retrieval_eval import retrieve, art
+        qs = [q for q in json.load(open(self.gold, encoding="utf-8")) if q["id"] == "Mali-Q08"]
+        for retriever in ("e5", "hybrid"):
+            for s in ("heading", "parent_child", "fixed_w200_o40"):
+                res = retrieve(s, os.path.join(ROOT, "out", "chunks"), qs, 7, "question", retriever, self.tmp)
+                self.assertEqual(len(res["Mali-Q08"]), 7)
+                got = {art(r["uid"]) for c in res["Mali-Q08"] for r in c["refs"]}
+                self.assertIn("Mali/F5/M42", got, (retriever, s))
+
+    def test_rrf(self):
+        from chunkrag.retrieval_eval import rrf
+        self.assertEqual(rrf([[1, 2, 3], [2, 1, 4]], 2), [1, 2])

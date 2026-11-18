@@ -49,3 +49,25 @@ python -m unittest discover -s tests
 - غلط‌های تبدیل با فرهنگ جایگزینی در کد وصله نمی‌شوند؛ ممیزی گزارش می‌دهد و منبع اصلاح می‌شود.
 - جدول‌های JSON به ردیف‌های خودتوضیح «ستون: مقدار» تبدیل می‌شوند و هیچ ردیفی وسط چانک بریده نمی‌شود.
 - فهرست مطالب محتوای قابل بازیابی نیست و حذف می‌شود.
+
+## Retrieval evaluation with E5 (stage 1)
+
+Same embedding model as the M19 platform
+([M19-RAG-Judge-Benchmark](https://github.com/akushide/M19-RAG-Judge-Benchmark), commit `8090931`),
+used read-only: nothing is added to that repository.
+
+```bash
+pip install -r requirements-rag.txt
+# 1) embed all chunk sets + the 240 questions (CPU: roughly 20-40 min, resumable)
+PYTHONPATH=src python -m chunkrag.embed --model "C:/models/multilingual-e5-large" --out out/emb
+# 2) evaluate bm25 / e5 / hybrid for both question wordings, k = 3, 5, 7
+for r in bm25 e5 hybrid; do for f in question question_user; do
+  PYTHONPATH=src python -m chunkrag.retrieval_eval --gold gold/gold_v1.json --retriever $r --field $f \
+      --out reports/ret_${r}_${f} --dump out/retrieval/${r}_${f}.jsonl
+done; done
+```
+On Windows (cmd) use `set PYTHONPATH=src` once and run the same `python -m ...` lines.
+Chunks are embedded with the prefix `passage: ` and questions with `query: ` (E5 convention).
+Search is exact cosine over normalised vectors (no vector database needed at this size).
+`out/retrieval/*.jsonl` holds the top-7 chunks per question and strategy; the answer-generation
+stage reads it, so every strategy, k and wording is answered from a fixed, logged context.

@@ -2,7 +2,8 @@
 
     PYTHONPATH=src python3 -m chunkrag.retrieval_eval --gold gold/mali_v2.json --out reports/pilot_bm25_mali
 
-Retriever: BM25 (pure Python, no dependencies) over the WHOLE corpus (all documents),
+Retrievers: bm25 (pure Python), e5 (exact cosine over vectors from chunkrag.embed) and hybrid
+(reciprocal-rank fusion of both), always over the WHOLE corpus (all documents),
 so a question can be answered by the wrong bylaw — exactly as in the deployed system.
 
 Strategies:
@@ -88,16 +89,62 @@ def load(path):
         return [json.loads(l) for l in f]
 
 
-def retrieve(strategy, chunks_dir, questions, kmax, field="question"):
+class Dense:
+    """Exact cosine search over vectors written by chunkrag.embed (L2-normalised, so dot product)."""
+
+    def __init__(self, emb_dir, name, ids_expected):
+        import numpy as np
+        self.np = np
+        self.vecs = np.load(os.path.join(emb_dir, name + ".npy"))
+        with open(os.path.join(emb_dir, name + ".ids.json"), encoding="utf-8") as f:
+            ids = json.load(f)
+        if ids != ids_expected:
+            raise SystemExit(f"{name}: embeddings are stale (chunk ids differ); re-run chunkrag.embed")
+        qv = np.load(os.path.join(emb_dir, "questions.npy"))
+        with open(os.path.join(emb_dir, "questions.ids.json"), encoding="utf-8") as f:
+            self.qpos = {k: i for i, k in enumerate(json.load(f))}
+        self.qv = qv
+
+    def search(self, qid, field, n):
+        sims = self.vecs @ self.qv[self.qpos[f"{qid}|{field}"]]
+        top = self.np.argsort(-sims, kind="stable")[:n]
+        return [int(i) for i in top]
+
+
+def rrf(rankings, n, k=60):
+    """Reciprocal-rank fusion of several ranked index lists."""
+    score = defaultdict(float)
+    for r in rankings:
+        for rank, i in enumerate(r, 1):
+            score[i] += 1.0 / (k + rank)
+    return sorted(score, key=lambda i: (-score[i], i))[:n]
+
+
+def make_ranker(docs, retriever, emb_dir, emb_name, field):
+    """-> function(question_dict, n) returning ranked indices into docs."""
+    if retriever in ("bm25", "hybrid"):
+        bm = BM25([d["text"] for d in docs])
+    if retriever in ("e5", "hybrid"):
+        dn = Dense(emb_dir, emb_name, [d["id"] for d in docs])
+    if retriever == "bm25":
+        return lambda q, n: bm.search(q[field], n)
+    if retriever == "e5":
+        return lambda q, n: dn.search(q["id"], field, n)
+    if retriever == "hybrid":
+        return lambda q, n: rrf([bm.search(q[field], 200), dn.search(q["id"], field, 200)], n)
+    raise ValueError(retriever)
+
+
+def retrieve(strategy, chunks_dir, questions, kmax, field="question", retriever="bm25", emb_dir="out/emb"):
     """-> {qid: [chunk, ...]} top-kmax chunks (parents for parent_child)."""
     if strategy == "parent_child":
         children = load(os.path.join(chunks_dir, "pc_children.jsonl"))
         parents = {p["id"]: p for p in load(os.path.join(chunks_dir, "pc_parents.jsonl"))}
-        bm = BM25([c["text"] for c in children])
+        rank = make_ranker(children, retriever, emb_dir, "pc_children", field)
         res = {}
         for q in questions:
             seen, out = set(), []
-            for i in bm.search(q[field], 200):
+            for i in rank(q, 200):
                 pid = children[i]["parent_id"]
                 if pid not in seen:
                     seen.add(pid)
@@ -107,8 +154,18 @@ def retrieve(strategy, chunks_dir, questions, kmax, field="question"):
             res[q["id"]] = out
         return res
     chunks = load(os.path.join(chunks_dir, strategy + ".jsonl"))
-    bm = BM25([c["text"] for c in chunks])
-    return {q["id"]: [chunks[i] for i in bm.search(q[field], kmax)] for q in questions}
+    rank = make_ranker(chunks, retriever, emb_dir, strategy, field)
+    return {q["id"]: [chunks[i] for i in rank(q, kmax)] for q in questions}
+
+
+def dump(path, strategy, field, retriever, results):
+    """Append the top-kmax chunks per question; the generation stage reads this file."""
+    with open(path, "a", encoding="utf-8") as f:
+        for qid, chunks in results.items():
+            f.write(json.dumps({"qid": qid, "strategy": strategy, "field": field, "retriever": retriever,
+                                "chunks": [{"id": c["id"], "text": c["text"], "n_words": c["n_words"],
+                                            "refs": [r["uid"] for r in c["refs"]]} for c in chunks]},
+                               ensure_ascii=False) + "\n")
 
 
 def evaluate(questions, results):
@@ -151,13 +208,20 @@ def main(argv=None):
     ap.add_argument("--chunks", default="out/chunks")
     ap.add_argument("--out", default="reports/pilot_bm25_mali")
     ap.add_argument("--field", default="question", help="question | question_user")
+    ap.add_argument("--retriever", default="bm25", choices=["bm25", "e5", "hybrid"])
+    ap.add_argument("--emb", default="out/emb", help="directory written by chunkrag.embed")
+    ap.add_argument("--dump", help="also write top-7 chunks per question/strategy to this .jsonl (overwritten)")
     a = ap.parse_args(argv)
     with open(a.gold, encoding="utf-8") as f:
         qs = json.load(f)
 
     summary, details, groups = {}, {}, {}
+    if a.dump and os.path.exists(a.dump):
+        os.remove(a.dump)
     for s in STRATEGIES:
-        res = retrieve(s, a.chunks, qs, max(KS), a.field)
+        res = retrieve(s, a.chunks, qs, max(KS), a.field, a.retriever, a.emb)
+        if a.dump:
+            dump(a.dump, s, a.field, a.retriever, res)
         summary[s], details[s], n = evaluate(qs, res)
         groups[s] = {"type": by_group(qs, res, "type"), "difficulty": by_group(qs, res, "difficulty")}
 
@@ -166,7 +230,7 @@ def main(argv=None):
         json.dump({"n_answerable": n, "summary": summary, "groups": groups, "per_question": details},
                   f, ensure_ascii=False, indent=1)
 
-    L = [f"# Pilot retrieval evaluation (BM25) — {os.path.basename(a.gold)} — field: {a.field}", "",
+    L = [f"# Retrieval evaluation ({a.retriever}) — {os.path.basename(a.gold)} — field: {a.field}", "",
          f"Answerable questions: {n} of {len(qs)} (unanswerable excluded). Corpus: all documents.", ""]
     for k in KS:
         L += [f"## k = {k}", "", "| strategy | Hit@k | Recall@k | MRR@k | context words |", "|---|---|---|---|---|"]

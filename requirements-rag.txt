@@ -1,0 +1,4 @@
+# Stage 1 (embedding + retrieval). Same model family as the M19 platform.
+numpy
+sentence-transformers
+torch            # CPU build is enough
