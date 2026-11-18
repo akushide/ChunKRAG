@@ -214,9 +214,9 @@ def run(a, client=None, sleep=time.sleep, log=print):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--retrieval", required=True, help="jsonl from retrieval_eval --dump")
+    ap.add_argument("--retrieval", help="jsonl from retrieval_eval --dump")
     ap.add_argument("--gold", default="gold/gold_v1.json")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
     ap.add_argument("--m19", default=None, help="local clone of M19-RAG-Judge-Benchmark (or env M19_DIR)")
     ap.add_argument("--keys-file", default="Keys.env")
     ap.add_argument("--model", default=MODEL)
@@ -230,6 +230,8 @@ def main(argv=None):
     if a.show_prompt:
         print(v24_system_prompt(a.m19))
         return
+    if not a.retrieval or not a.out:
+        ap.error("--retrieval and --out are required")
     run(a)
 
 
