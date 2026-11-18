@@ -2,3 +2,8 @@
 numpy
 sentence-transformers
 torch            # CPU build is enough
+# Stages 2-3 (generation and judging)
+openai           # Groq is OpenAI-compatible
+pandas           # used by the M19 judges
+python-dotenv
+transformers     # NLI judge only

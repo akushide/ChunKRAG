@@ -71,3 +71,25 @@ Chunks are embedded with the prefix `passage: ` and questions with `query: ` (E5
 Search is exact cosine over normalised vectors (no vector database needed at this size).
 `out/retrieval/*.jsonl` holds the top-7 chunks per question and strategy; the answer-generation
 stage reads it, so every strategy, k and wording is answered from a fixed, logged context.
+
+## Answer generation and judging (stages 2-3)
+
+Generation and judging reuse the M19 code **read-only** from a local clone
+(`git clone https://github.com/akushide/M19-RAG-Judge-Benchmark`, commit `8090931`); point
+`M19_DIR` at it. Nothing is written to that repository.
+
+```bash
+set M19_DIR=C:/path/M19-RAG-Judge-Benchmark            # Windows; export ... on Linux/macOS
+copy Keys.env.example Keys.env                          # add one or more Groq keys
+python -m chunkrag.generate --show-prompt               # inspect the adapted v24 prompt
+python -m chunkrag.generate --retrieval out/retrieval/e5_question_user.jsonl \
+    --out out/answers/e5_question_user.csv --limit 5    # trial; drop --limit for the full run
+python -m chunkrag.judge prepare --answers out/answers/e5_question_user.csv \
+    --retrieval out/retrieval/e5_question_user.jsonl --out out/judge/e5_question_user
+python -m chunkrag.judge numeric --prefix out/judge/e5_question_user
+python -m chunkrag.judge llm --prefix out/judge/e5_question_user
+python -m chunkrag.judge llm --prefix out/judge/e5_question_user --model qwen/qwen3-32b --tag qwen
+python -m chunkrag.judge nli --prefix out/judge/e5_question_user --nli-model C:/models/mdeberta-xnli
+```
+All long runs append to CSV and resume when rerun. Every answer row logs the chunk ids, the
+prompt sha256, the sha256 of the M19 helper code it ran, tokens, latency and the key slot used.

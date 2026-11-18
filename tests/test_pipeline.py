@@ -1,0 +1,126 @@
+"""Stage 2/3 tests with a fake Groq client. They need a local M19 clone: set M19_DIR."""
+import csv
+import json
+import os
+import sys
+import tempfile
+import unittest
+from types import SimpleNamespace
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+M19 = os.environ.get("M19_DIR", "")
+
+
+def resp(text, finish="stop"):
+    return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text), finish_reason=finish)],
+                           usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5, total_tokens=15))
+
+
+class RateLimitError(Exception):
+    pass
+
+
+class FakeClient:
+    def __init__(self, script):
+        self.script, self.seen = list(script), []
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
+
+    def create(self, **kw):
+        self.seen.append(kw)
+        item = self.script.pop(0) if self.script else resp("پاسخ آزمایشی.")
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+@unittest.skipUnless(os.path.isdir(M19), "set M19_DIR to a clone of M19-RAG-Judge-Benchmark")
+class TestPipeline(unittest.TestCase):
+    def setUp(self):
+        from chunkrag.retrieval_eval import retrieve, dump
+        self.tmp = tempfile.mkdtemp()
+        self.dump = os.path.join(self.tmp, "ret.jsonl")
+        gold = json.load(open(os.path.join(ROOT, "gold", "gold_v1.json"), encoding="utf-8"))
+        self.qs = [q for q in gold if q["id"] in ("Mali-Q08", "FM-Q38")]
+        for s in ("heading", "parent_child"):
+            dump(self.dump, s, "question_user", "bm25",
+                 retrieve(s, os.path.join(ROOT, "out", "chunks"), self.qs, 7, "question_user", "bm25"))
+
+    def args(self, **kw):
+        base = dict(retrieval=self.dump, gold=os.path.join(ROOT, "gold", "gold_v1.json"),
+                    out=os.path.join(self.tmp, "ans.csv"), m19=M19, keys_file="", model="openai/gpt-oss-120b",
+                    ks="3,5,7", strategies="", qids="Mali-Q08,FM-Q38", limit=0, delay=0)
+        base.update(kw)
+        return SimpleNamespace(**base)
+
+    def test_prompt_adapted(self):
+        from chunkrag.generate import v24_system_prompt
+        p = v24_system_prompt(M19)
+        self.assertIn("دانشگاه ملی مهارت", p)
+        self.assertNotIn("مبحث نوزدهم", p)
+        self.assertNotIn("بازرسی ساختمان", p)
+        self.assertIn("پاسخ در اطلاعات موجود یافت نشد", p)
+
+    def test_generate_resume_and_depth(self):
+        from chunkrag.generate import run
+        fake = FakeClient([])
+        n = run(self.args(), client=fake, sleep=lambda s: None, log=lambda *x: None)
+        self.assertEqual(n, 2 * 2 * 3)
+        self.assertEqual(sorted({c["max_tokens"] for c in fake.seen}), [1000, 1800, 2800])
+        self.assertEqual(run(self.args(), client=fake, sleep=lambda s: None, log=lambda *x: None), 0)
+        rows = list(csv.DictReader(open(os.path.join(self.tmp, "ans.csv"), encoding="utf-8-sig")))
+        self.assertEqual(len(rows), 12)
+        k3 = [r for r in rows if r["k"] == "3"][0]
+        self.assertEqual(len(json.loads(k3["chunk_ids"])), 3)
+
+    def test_continuation_and_not_found(self):
+        from chunkrag.generate import run
+        fake = FakeClient([resp("بخش اول پاسخ است.", "length"), resp("بخش دوم پاسخ.", "stop"),
+                           resp("پاسخ در اطلاعات موجود یافت نشد.")])
+        run(self.args(ks="3", strategies="heading"), client=fake, sleep=lambda s: None, log=lambda *x: None)
+        rows = list(csv.DictReader(open(os.path.join(self.tmp, "ans.csv"), encoding="utf-8-sig")))
+        self.assertEqual(rows[0]["continuation_calls"], "1")
+        self.assertIn("بخش دوم", rows[0]["answer"])
+        self.assertEqual(rows[1]["status"], "not_found")
+
+    def test_key_rotation(self):
+        from chunkrag.groq_pool import KeyPool
+        a = FakeClient([RateLimitError("Error code: 429 rate limit")])
+        b = FakeClient([resp("ok")])
+        clients = iter([a, b])
+        pool = KeyPool(["k1", "k2"], make_client=lambda k: next(clients), log=lambda *x: None)
+        self.assertEqual(pool.chat.completions.create(model="m").choices[0].message.content, "ok")
+        self.assertEqual(pool.current, 2)
+
+    def test_read_keys(self):
+        from chunkrag.groq_pool import read_keys
+        p = os.path.join(self.tmp, "Keys.env")
+        open(p, "w").write("GROQ_API_KEY=aaa\nGROQ_API_KEY_3=ccc\nGROQ_API_KEY_2='bbb'\n")
+        old = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith("GROQ_API_KEY")}
+        try:
+            self.assertEqual(read_keys(p), ["aaa", "bbb", "ccc"])
+        finally:
+            os.environ.update(old)
+
+    def test_judge_prepare_numeric_llm(self):
+        from chunkrag import generate, judge
+        generate.run(self.args(ks="5", strategies="heading"), client=FakeClient(
+            [resp("سقف ۴٬۲۳۰٬۰۰۰٬۰۰۰ ریال است."), resp("پاسخ در اطلاعات موجود یافت نشد.")]),
+            sleep=lambda s: None, log=lambda *x: None)
+        pre = os.path.join(self.tmp, "j")
+        judge.main(["--m19", M19, "prepare", "--answers", os.path.join(self.tmp, "ans.csv"),
+                    "--retrieval", self.dump, "--out", pre])
+        judge.main(["--m19", M19, "numeric", "--prefix", pre])
+        num = list(csv.DictReader(open(pre + "_numeric.csv", encoding="utf-8-sig")))
+        self.assertEqual(num[1]["answer_status"], "not_found")
+        verdict = resp(json.dumps({"verdict": "correct", "score": 90, "error_type": "none", "reason": "-"}))
+        judge.make_pool = lambda _f: FakeClient([verdict] * 10)
+        judge.main(["--m19", M19, "llm", "--prefix", pre, "--delay", "0"])
+        out = list(csv.DictReader(open(pre + "_llm.csv", encoding="utf-8-sig")))
+        self.assertEqual(len(out), 2)
+        self.assertEqual(out[0]["llm_ref_verdict"], "correct")
+        self.assertIn("tvu-domain", out[0]["prompt_version"])
+
+
+if __name__ == "__main__":
+    unittest.main()
