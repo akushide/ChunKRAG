@@ -5,5 +5,3 @@ Keys.env
 *.env
 !Keys.env.example
 out/emb/
-out/answers/
-out/judge/
