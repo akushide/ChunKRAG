@@ -1,7 +1,8 @@
 """Stage 3: judging generated answers with the validated M19 judges (read-only reuse).
 
     PYTHONPATH=src python -m chunkrag.judge prepare --answers out/answers/e5_question_user.csv \
-        --retrieval out/retrieval/e5_question_user.jsonl --out out/judge/e5_question_user
+        --retrieval out/retrieval/e5_question_user.jsonl --gold gold/gold_v2.json \
+        --out out/judge/e5_question_user
     PYTHONPATH=src python -m chunkrag.judge numeric --prefix out/judge/e5_question_user
     PYTHONPATH=src python -m chunkrag.judge llm --prefix out/judge/e5_question_user --keys-file Keys.env
     PYTHONPATH=src python -m chunkrag.judge llm --prefix out/judge/e5_question_user --keys-file Keys.env \
@@ -41,19 +42,36 @@ def write_csv(path, fields, rows):
 
 
 def prepare(a):
-    contexts = {}
-    with open(a.retrieval, encoding="utf-8") as f:
-        for line in f:
-            r = json.loads(line)
-            contexts[(r["qid"], r["strategy"])] = r["chunks"]
-    rows, ev = [], []
+    """Evidence = the exact chunks each answer was generated from (its chunk_ids column), looked up in
+    one or more retrieval dumps, so a later re-run of retrieval cannot shift the evidence. With --gold
+    the reference answer is taken from that gold version (e.g. gold_v2) instead of the copy frozen
+    into the answers CSV at generation time."""
+    texts = {}
+    for path in a.retrieval:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                for c in json.loads(line)["chunks"]:
+                    texts[c["id"]] = c["text"]
+    gold = {}
+    if a.gold:
+        gold = {q["id"]: q for q in json.load(open(a.gold, encoding="utf-8"))}
+    rows, ev, changed = [], [], set()
     for r in read_csv(a.answers):
-        chunks = contexts[(r["qid"], r["strategy"])][: int(r["k"])]
+        ids = json.loads(r["chunk_ids"])
+        missing = [i for i in ids if i not in texts]
+        if missing:
+            raise SystemExit(f"{r['case_id']}: chunk ids not in the retrieval dumps: {missing}")
+        ref = r["reference_answer"]
+        if gold:
+            ref = gold[r["qid"]]["answer"]
+            if ref != r["reference_answer"]:
+                changed.add(r["qid"])
         rows.append({"case_id": r["case_id"], "benchmark_id": r["case_id"], "question": r["question"],
-                     "reference_answer": r["reference_answer"], "answer": r["answer"],
-                     "gen_status": r["status"]})
+                     "reference_answer": ref, "answer": r["answer"], "gen_status": r["status"]})
         ev.append({"benchmark_id": r["case_id"], "status": "success", "retrieval_json": json.dumps(
-            [{"id": c["id"], "text": c["text"]} for c in chunks], ensure_ascii=False)})
+            [{"id": i, "text": texts[i]} for i in ids], ensure_ascii=False)})
+    if changed:
+        print(f"reference answers taken from {a.gold} for: {', '.join(sorted(changed))}")
     write_csv(a.out + "_input.csv", ["case_id", "benchmark_id", "question", "reference_answer", "answer",
                                      "gen_status"], rows)
     write_csv(a.out + "_evidence.csv", ["benchmark_id", "status", "retrieval_json"], ev)
@@ -106,7 +124,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare")
     p.add_argument("--answers", required=True)
-    p.add_argument("--retrieval", required=True)
+    p.add_argument("--retrieval", required=True, nargs="+", help="one or more retrieval dumps")
+    p.add_argument("--gold", default="gold/gold_v2.json", help="gold version for reference answers ( = keep CSV copy)")
     p.add_argument("--out", required=True, help="output prefix")
     p = sub.add_parser("numeric")
     p.add_argument("--prefix", required=True)

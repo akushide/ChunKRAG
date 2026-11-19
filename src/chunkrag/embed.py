@@ -1,7 +1,7 @@
 """Dense embeddings of all chunk sets and gold questions (multilingual-e5-large, CPU is fine).
 
     PYTHONPATH=src python -m chunkrag.embed --model "C:/models/multilingual-e5-large" \
-        --chunks out/chunks --gold gold/gold_v1.json --out out/emb
+        --chunks out/chunks --gold gold/gold_v2.json --out out/emb
 
 Same model as the M19 platform (github.com/akushide/M19-RAG-Judge-Benchmark), but with the
 prefixes E5 was trained with: "passage: " for chunks and "query: " for questions.
@@ -99,7 +99,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="local path or HF id of multilingual-e5-large")
     ap.add_argument("--chunks", default="out/chunks")
-    ap.add_argument("--gold", default="gold/gold_v1.json")
+    ap.add_argument("--gold", default="gold/gold_v2.json")
     ap.add_argument("--out", default="out/emb")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--batch-size", type=int, default=16)

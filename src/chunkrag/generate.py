@@ -2,7 +2,7 @@
 
     set M19_DIR=C:/path/M19-RAG-Judge-Benchmark
     PYTHONPATH=src python -m chunkrag.generate --retrieval out/retrieval/e5_question_user.jsonl \
-        --gold gold/gold_v1.json --keys-file Keys.env --out out/answers/e5_question_user.csv
+        --gold gold/gold_v2.json --keys-file Keys.env --out out/answers/e5_question_user.csv
 
 Generation follows the M19 platform, script version 24 (`answer_question`): same model
 (openai/gpt-oss-120b on Groq), temperature 0.2, context assembly (<= 10,500 characters),
@@ -215,7 +215,7 @@ def run(a, client=None, sleep=time.sleep, log=print):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--retrieval", help="jsonl from retrieval_eval --dump")
-    ap.add_argument("--gold", default="gold/gold_v1.json")
+    ap.add_argument("--gold", default="gold/gold_v2.json")
     ap.add_argument("--out")
     ap.add_argument("--m19", default=None, help="local clone of M19-RAG-Judge-Benchmark (or env M19_DIR)")
     ap.add_argument("--keys-file", default="Keys.env")

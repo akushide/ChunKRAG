@@ -62,8 +62,8 @@ pip install -r requirements-rag.txt
 PYTHONPATH=src python -m chunkrag.embed --model "C:/models/multilingual-e5-large" --out out/emb
 # 2) evaluate bm25 / e5 / hybrid for both question wordings, k = 3, 5, 7
 for r in bm25 e5 hybrid; do for f in question question_user; do
-  PYTHONPATH=src python -m chunkrag.retrieval_eval --gold gold/gold_v1.json --retriever $r --field $f \
-      --out reports/ret_${r}_${f} --dump out/retrieval/${r}_${f}.jsonl
+  PYTHONPATH=src python -m chunkrag.retrieval_eval --gold gold/gold_v2.json --retriever $r --field $f \
+      --out reports/ret_${r}_${f}_v2 --dump out/retrieval/${r}_${f}_v2.jsonl
 done; done
 ```
 On Windows (cmd) use `set PYTHONPATH=src` once and run the same `python -m ...` lines.
@@ -85,7 +85,8 @@ python -m chunkrag.generate --show-prompt               # inspect the adapted v2
 python -m chunkrag.generate --retrieval out/retrieval/e5_question_user.jsonl \
     --out out/answers/e5_question_user.csv --limit 5    # trial; drop --limit for the full run
 python -m chunkrag.judge prepare --answers out/answers/e5_question_user.csv \
-    --retrieval out/retrieval/e5_question_user.jsonl --out out/judge/e5_question_user
+    --retrieval out/retrieval/e5_question_user.jsonl out/retrieval/e5_question_user_v2.jsonl \
+    --gold gold/gold_v2.json --out out/judge/e5_question_user
 python -m chunkrag.judge numeric --prefix out/judge/e5_question_user
 python -m chunkrag.judge llm --prefix out/judge/e5_question_user
 python -m chunkrag.judge llm --prefix out/judge/e5_question_user --model qwen/qwen3-32b --tag qwen
@@ -93,3 +94,27 @@ python -m chunkrag.judge nli --prefix out/judge/e5_question_user --nli-model C:/
 ```
 All long runs append to CSV and resume when rerun. Every answer row logs the chunk ids, the
 prompt sha256, the sha256 of the M19 helper code it ran, tokens, latency and the key slot used.
+
+## Gold set versions
+
+`gold/gold_v1.json` is the reviewed set the main generation run started from. `gold/gold_v2.json`
+(built by `tools/make_gold_v2.py`) carries two reviewer-approved corrections:
+
+* **Mali-Q01**: the user-wording paraphrase is reworded (v1 was ambiguous).
+* **Mali-Q38**: relabelled from «بی‌پاسخ در متن» to a cross-document question
+  (FM/F6/M62 + Mali/P1/M5); its user wording is unchanged, so its answers stand.
+
+Judging always takes the reference answer from `--gold` (default v2) and the evidence from each
+answer's own `chunk_ids`, so re-running retrieval later cannot change what an answer is judged on.
+After the main generation run has finished, Mali-Q01 is regenerated once:
+
+```bash
+python -m chunkrag.embed --model "C:/models/multilingual-e5-large" --gold gold/gold_v2.json --out out/emb
+python -m chunkrag.retrieval_eval --gold gold/gold_v2.json --retriever e5 --field question_user \
+    --out reports/ret_e5_question_user_v2 --dump out/retrieval/e5_question_user_v2.jsonl
+python -m chunkrag.generate --retrieval out/retrieval/e5_question_user_v2.jsonl --gold gold/gold_v2.json \
+    --qids Mali-Q01 --out out/answers/e5_question_user_q01v2.csv
+python tools/merge_answers.py --main out/answers/e5_question_user.csv \
+    --new out/answers/e5_question_user_q01v2.csv --archive out/answers/archive/e5_question_user_q01v1.csv
+```
+Only the question embeddings are recomputed (the chunk embeddings are unchanged and skipped).

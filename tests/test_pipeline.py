@@ -109,7 +109,16 @@ class TestPipeline(unittest.TestCase):
             sleep=lambda s: None, log=lambda *x: None)
         pre = os.path.join(self.tmp, "j")
         judge.main(["--m19", M19, "prepare", "--answers", os.path.join(self.tmp, "ans.csv"),
-                    "--retrieval", self.dump, "--out", pre])
+                    "--retrieval", self.dump, "--gold", os.path.join(ROOT, "gold", "gold_v2.json"),
+                    "--out", pre])
+        inp = list(csv.DictReader(open(pre + "_input.csv", encoding="utf-8-sig")))
+        ev = list(csv.DictReader(open(pre + "_evidence.csv", encoding="utf-8-sig")))
+        ans = list(csv.DictReader(open(os.path.join(self.tmp, "ans.csv"), encoding="utf-8-sig")))
+        gold2 = {q["id"]: q for q in json.load(open(os.path.join(ROOT, "gold", "gold_v2.json"), encoding="utf-8"))}
+        for i, a in zip(inp, ans):
+            self.assertEqual(i["reference_answer"], gold2[a["qid"]]["answer"])
+        for e, a in zip(ev, ans):   # evidence is exactly the chunks the answer was generated from
+            self.assertEqual([c["id"] for c in json.loads(e["retrieval_json"])], json.loads(a["chunk_ids"]))
         judge.main(["--m19", M19, "numeric", "--prefix", pre])
         num = list(csv.DictReader(open(pre + "_numeric.csv", encoding="utf-8-sig")))
         self.assertEqual(num[1]["answer_status"], "not_found")
