@@ -118,3 +118,19 @@ python tools/merge_answers.py --main out/answers/e5_question_user.csv \
     --new out/answers/e5_question_user_q01v2.csv --archive out/answers/archive/e5_question_user_q01v1.csv
 ```
 Only the question embeddings are recomputed (the chunk embeddings are unchanged and skipped).
+
+## Dataset versions
+
+All experiments (chunks, embeddings, retrieval dumps, generated answers, judging) were run on the
+git tag **`data-v1.0`**. After a colleague's proofreading, `data/` carries eight small corrections
+(v1.1); none changes any gold question or reference answer:
+
+| File | Correction |
+| --- | --- |
+| TVU_No_FM.md | hardship table, row 16 (heavy vehicles), grade 4: 13000 → **12000** km per month (checked against page 71 of the PDF) |
+| TVU_MaliEdari.md | «مالیومعاملاتی» → «مالی و معاملاتی»; «عندالاقضا» → «عندالاقتضا» |
+| TVU_FM.md | «آموزشگاه‌ها» → «آموزشکده‌ها» (article 59 table, two rows); «رئیس گروه یا» → «رئیس گروه و یا» (table header); «خواهد» → «خواهند» (article 78); «هرمقاله» → «هر مقاله»; «کتاب‌ها و یا» → «کتاب‌ها یا» (appendix 7) |
+
+`out/chunks` and `out/emb` are deliberately **not** rebuilt from v1.1 until the experiments are
+finished, so every result stays consistent with `data-v1.0`. To reproduce the paper exactly:
+`git checkout data-v1.0`.
