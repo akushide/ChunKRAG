@@ -1,0 +1,3 @@
+﻿case_id,benchmark_id,ref_entail,ref_neutral,ref_contra,ref_entail_rev,ref_contra_rev,ev_entail_max,ev_contra_max,nli_score,nli_model,prompt_version
+e5|question_user|fixed_w100_o20|k3|Mali-Q01,e5|question_user|fixed_w100_o20|k3|Mali-Q01,0.99805,0.00192,0.00013,0.99805,0.00013,0.99902,0.02864,0.99792,MoritzLaurer/mDeBERTa-v3-base-mnli-xnli,adv-judges-v1+tvu-domain
+e5|question_user|fixed_w100_o20|k5|Mali-Q01,e5|question_user|fixed_w100_o20|k5|Mali-Q01,0.99805,0.00177,0.00011,0.98486,8e-05,0.99902,0.05869,0.99136,MoritzLaurer/mDeBERTa-v3-base-mnli-xnli,adv-judges-v1+tvu-domain
