@@ -22,3 +22,6 @@ e5|question_user|fixed_w200_o40|k5|Mali-Q02,e5|question_user|fixed_w200_o40|k5|M
 e5|question_user|fixed_w200_o40|k7|Mali-Q02,e5|question_user|fixed_w200_o40|k7|Mali-Q02,0.99512,0.0046,0.00012,0.99658,0.00011,0.21143,0.15845,0.99574,MoritzLaurer/mDeBERTa-v3-base-mnli-xnli,adv-judges-v1+tvu-domain
 e5|question_user|fixed_w400_o80|k3|Mali-Q02,e5|question_user|fixed_w400_o80|k3|Mali-Q02,0.99365,0.00605,0.00019,0.99463,0.00013,0.01269,0.01263,0.99398,MoritzLaurer/mDeBERTa-v3-base-mnli-xnli,adv-judges-v1+tvu-domain
 e5|question_user|fixed_w400_o80|k5|Mali-Q02,e5|question_user|fixed_w400_o80|k5|Mali-Q02,0.99609,0.00402,0.00011,0.99365,8e-05,0.01857,0.06775,0.99478,MoritzLaurer/mDeBERTa-v3-base-mnli-xnli,adv-judges-v1+tvu-domain
+e5|question_user|fixed_w400_o80|k7|Mali-Q02,e5|question_user|fixed_w400_o80|k7|Mali-Q02,0.99658,0.00321,0.00016,0.98926,0.00013,0.01366,0.05453,0.99277,MoritzLaurer/mDeBERTa-v3-base-mnli-xnli,adv-judges-v1+tvu-domain
+e5|question_user|heading|k3|Mali-Q02,e5|question_user|heading|k3|Mali-Q02,0.99805,0.00176,0.00012,0.96436,0.00021,0.99561,0.00318,0.98104,MoritzLaurer/mDeBERTa-v3-base-mnli-xnli,adv-judges-v1+tvu-domain
+e5|question_user|heading|k5|Mali-Q02,e5|question_user|heading|k5|Mali-Q02,0.00068,0.99902,0.00015,0.92773,0.00019,0.99756,0.00418,0.46404,MoritzLaurer/mDeBERTa-v3-base-mnli-xnli,adv-judges-v1+tvu-domain
