@@ -41,11 +41,48 @@ def write_csv(path, fields, rows):
         w.writerows(rows)
 
 
+NLI_WINDOW, NLI_STRIDE = 1000, 800   # characters; M19's NLI judge keeps only 1500 chars / 512 tokens
+
+
+def visible_chunks(chunks, compose, max_chars):
+    """The part of each chunk the generator actually saw: the platform's compose_context keeps whole
+    <سند> blocks up to max_chars and cuts the last one. Returns [{id, text}] in the same order."""
+    out, total = [], 0
+    for i, c in enumerate(chunks, 1):
+        head, tail = f"<سند شماره={i}>\n", "\n</سند>\n"
+        block = head + c["text"] + tail
+        if total + len(block) > max_chars:
+            remaining = max_chars - total
+            if remaining > 150:
+                out.append({"id": c["id"], "text": block[:remaining][len(head):]})
+            break
+        out.append(c)
+        total += len(block)
+    return out
+
+
+def windows(text, size=NLI_WINDOW, stride=NLI_STRIDE):
+    if len(text) <= size:
+        return [text]
+    return [text[i:i + size] for i in range(0, max(len(text) - size + stride, 1), stride)]
+
+
 def prepare(a):
     """Evidence = the exact chunks each answer was generated from (its chunk_ids column), looked up in
     one or more retrieval dumps, so a later re-run of retrieval cannot shift the evidence. With --gold
     the reference answer is taken from that gold version (e.g. gold_v2) instead of the copy frozen
-    into the answers CSV at generation time."""
+    into the answers CSV at generation time.
+
+    Two evidence files are written, both holding exactly the text the generator saw (the platform's
+    10,500-character context, verified against each answer's context_chars):
+      _evidence.csv      whole chunks, for the LLM evidence judge (which then must not cut chunks);
+      _evidence_nli.csv  the same text in overlapping 1,000-character windows, because the NLI model
+                         reads at most 512 tokens and M19 keeps only the first 1,500 characters of a
+                         chunk. Without this, evidence scores would penalise the strategies with long
+                         chunks (400-word windows, parents), which is the very comparison under test.
+    """
+    helpers, _ = m19.platform_helpers(a.m19)
+    compose, max_ctx = helpers["compose_context"], helpers["MAX_CONTEXT"]
     texts = {}
     for path in a.retrieval:
         with open(path, encoding="utf-8") as f:
@@ -55,7 +92,7 @@ def prepare(a):
     gold = {}
     if a.gold:
         gold = {q["id"]: q for q in json.load(open(a.gold, encoding="utf-8"))}
-    rows, ev, changed = [], [], set()
+    rows, ev, ev_nli, changed, bad_ctx = [], [], [], set(), []
     for r in read_csv(a.answers):
         ids = json.loads(r["chunk_ids"])
         missing = [i for i in ids if i not in texts]
@@ -68,14 +105,26 @@ def prepare(a):
                 changed.add(r["qid"])
         rows.append({"case_id": r["case_id"], "benchmark_id": r["case_id"], "question": r["question"],
                      "reference_answer": ref, "answer": r["answer"], "gen_status": r["status"]})
-        ev.append({"benchmark_id": r["case_id"], "status": "success", "retrieval_json": json.dumps(
-            [{"id": i, "text": texts[i]} for i in ids], ensure_ascii=False)})
+        chunks = [{"id": i, "text": texts[i]} for i in ids]
+        if len(compose(chunks, max_ctx)) != int(r["context_chars"]):
+            bad_ctx.append(r["case_id"])
+        seen = visible_chunks(chunks, compose, max_ctx)
+        ev.append({"benchmark_id": r["case_id"], "status": "success",
+                   "retrieval_json": json.dumps(seen, ensure_ascii=False)})
+        ev_nli.append({"benchmark_id": r["case_id"], "status": "success", "retrieval_json": json.dumps(
+            [{"id": f"{c['id']}~{j}", "text": w} for c in seen for j, w in enumerate(windows(c["text"]))],
+            ensure_ascii=False)})
+    if bad_ctx:
+        raise SystemExit(f"context length differs from generation for {len(bad_ctx)} cases, e.g. {bad_ctx[:3]}")
     if changed:
         print(f"reference answers taken from {a.gold} for: {', '.join(sorted(changed))}")
     write_csv(a.out + "_input.csv", ["case_id", "benchmark_id", "question", "reference_answer", "answer",
                                      "gen_status"], rows)
     write_csv(a.out + "_evidence.csv", ["benchmark_id", "status", "retrieval_json"], ev)
-    print(f"{len(rows)} cases -> {a.out}_input.csv / _evidence.csv")
+    write_csv(a.out + "_evidence_nli.csv", ["benchmark_id", "status", "retrieval_json"], ev_nli)
+    n_win = sum(len(json.loads(e["retrieval_json"])) for e in ev_nli)
+    print(f"{len(rows)} cases -> {a.out}_input.csv / _evidence.csv / _evidence_nli.csv "
+          f"(context verified; {n_win / len(ev_nli):.1f} NLI windows per case)")
 
 
 def numeric(a):
@@ -101,6 +150,11 @@ def llm(a):
     adv = m19.advanced_judges(a.m19, a.model)
     pool = make_pool(a.keys_file)
     adv.make_client = lambda _keys_file: pool  # rotate keys; the judge code itself is unchanged
+    full = adv.evidence_text
+    # M19 shows the judge at most 900 characters per chunk; here the judge sees the whole text the
+    # generator saw (already capped at the platform's 10,500 characters by prepare).
+    adv.evidence_text = lambda chunks, max_chars=None: full(chunks, max_chars=10 ** 6)
+    adv.PROMPT_VERSION += "+fullev"
     tag = f"_{a.tag}" if a.tag else ""
     ns = SimpleNamespace(input=a.prefix + "_input.csv", evidence=a.prefix + "_evidence.csv",
                          output=a.prefix + f"_llm{tag}.csv", keys_file=a.keys_file, limit=a.limit,
@@ -132,7 +186,8 @@ def _force_fp32_nli():
 def nli(a):
     adv = m19.advanced_judges(a.m19)
     _force_fp32_nli()
-    ns = SimpleNamespace(input=a.prefix + "_input.csv", evidence=a.prefix + "_evidence.csv",
+    adv.PROMPT_VERSION += f"+win{NLI_WINDOW}"
+    ns = SimpleNamespace(input=a.prefix + "_input.csv", evidence=a.prefix + "_evidence_nli.csv",
                          output=a.prefix + "_nli.csv", nli_model=a.nli_model, no_download=a.no_download,
                          batch_size=a.batch_size, limit=a.limit, restart=False)
     adv.run_nli(ns)

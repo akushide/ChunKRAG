@@ -133,3 +133,34 @@ class TestPipeline(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestJudgeEvidence(unittest.TestCase):
+    def test_visible_chunks_match_compose_context(self):
+        from chunkrag.judge import visible_chunks, windows
+        def compose(chunks, max_chars):  # the platform's rule, as extracted from M19 v24
+            blocks, total = [], 0
+            for i, ch in enumerate(chunks, 1):
+                block = f'<سند شماره={i}>\n{ch["text"]}\n</سند>\n'
+                if total + len(block) > max_chars:
+                    remaining = max_chars - total
+                    if remaining > 150:
+                        blocks.append(block[:remaining])
+                    break
+                blocks.append(block)
+                total += len(block)
+            return blocks
+        chunks = [{"id": str(i), "text": "ک" * n} for i, n in enumerate([400, 900, 700, 300])]
+        for cap in (500, 1000, 1500, 2600, 5000):
+            seen = visible_chunks(chunks, None, cap)
+            blocks = compose(chunks, cap)
+            self.assertEqual(len(seen), len(blocks))
+            for s, b in zip(seen, blocks):
+                self.assertIn(s["text"], b)
+                self.assertEqual(len(b) - len(s["text"]), len(f'<سند شماره={1 + seen.index(s)}>\n')
+                                 + (len("\n</سند>\n") if b.endswith("</سند>\n") else 0))
+        text = "".join(chr(0x600 + i % 50) for i in range(2500))
+        w = windows(text)
+        self.assertTrue(all(len(x) <= 1000 for x in w))
+        self.assertTrue(w[-1].endswith(text[-200:]))
+        self.assertEqual(windows("کوتاه"), ["کوتاه"])
