@@ -110,8 +110,28 @@ def llm(a):
     adv.run_llm(ns)
 
 
+def _force_fp32_nli():
+    """transformers >= 5 loads a checkpoint in its stored dtype (dtype="auto"). The mDeBERTa NLI
+    checkpoint is half precision, and half-precision matmuls on CPU are orders of magnitude slower
+    (measured: ~230 s per 512-token pair). M19 calls from_pretrained without a dtype, so we pin float32
+    here, without touching the M19 file; this also matches the float32 run of the ESWA benchmark."""
+    import torch
+    import transformers
+    cls = transformers.AutoModelForSequenceClassification
+    orig = cls.from_pretrained
+
+    def from_pretrained_fp32(*args, **kw):
+        kw.setdefault("dtype", torch.float32)
+        mdl = orig(*args, **kw)
+        print(f"NLI model dtype: {next(mdl.parameters()).dtype}", flush=True)
+        return mdl
+
+    cls.from_pretrained = from_pretrained_fp32
+
+
 def nli(a):
     adv = m19.advanced_judges(a.m19)
+    _force_fp32_nli()
     ns = SimpleNamespace(input=a.prefix + "_input.csv", evidence=a.prefix + "_evidence.csv",
                          output=a.prefix + "_nli.csv", nli_model=a.nli_model, no_download=a.no_download,
                          batch_size=a.batch_size, limit=a.limit, restart=False)

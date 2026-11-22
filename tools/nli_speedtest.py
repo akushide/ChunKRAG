@@ -1,7 +1,6 @@
 """Time the NLI judge's model on this machine (writes nothing).
 
-    python tools/nli_speedtest.py
-    $env:PYTORCH_JIT=0; python tools/nli_speedtest.py; Remove-Item Env:PYTORCH_JIT     # PowerShell
+    python tools/nli_speedtest.py       # times the model in float32 (as chunkrag.judge nli now loads it)
 
 One judged case = 3 forward passes (reference forward/backward + one batch of ~5 evidence chunks),
 so "seconds per case" ~ the three timings below added up.
@@ -20,8 +19,11 @@ print(f"cpu count {os.cpu_count()} | torch threads {torch.get_num_threads()} | P
 
 t = time.time()
 tok = AutoTokenizer.from_pretrained(MODEL)
-mdl = AutoModelForSequenceClassification.from_pretrained(MODEL).eval()
-print(f"load {time.time() - t:.1f}s | fast tokenizer: {tok.is_fast}")
+auto = AutoModelForSequenceClassification.from_pretrained(MODEL)
+print(f"stored/auto dtype: {next(auto.parameters()).dtype}")
+del auto
+mdl = AutoModelForSequenceClassification.from_pretrained(MODEL, dtype=torch.float32).eval()
+print(f"load {time.time() - t:.1f}s | fast tokenizer: {tok.is_fast} | timing dtype: {next(mdl.parameters()).dtype}")
 
 prem = "متن آزمایشی آیین‌نامه دربارهٔ حقوق و مزایای اعضای هیئت علمی دانشگاه. " * 40
 hyp = "پاسخ آزمایشی دربارهٔ حق‌التدریس اعضای هیئت علمی."
