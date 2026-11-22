@@ -149,6 +149,10 @@ def numeric(a):
 def llm(a):
     adv = m19.advanced_judges(a.m19, a.model)
     pool = make_pool(a.keys_file)
+    if a.extra_body:  # provider options, e.g. '{"reasoning_format": "hidden"}' for a reasoning model
+        extra, create = json.loads(a.extra_body), pool._create
+        pool._create = lambda **kw: create(**{**kw, "extra_body": extra})
+        print("extra_body:", extra)
     adv.make_client = lambda _keys_file: pool  # rotate keys; the judge code itself is unchanged
     full = adv.evidence_text
     # M19 shows the judge at most 900 characters per chunk; here the judge sees the whole text the
@@ -209,6 +213,7 @@ def main(argv=None):
     p.add_argument("--keys-file", default="Keys.env")
     p.add_argument("--model", default="openai/gpt-oss-120b")
     p.add_argument("--tag", default="", help="suffix for the output file, e.g. qwen")
+    p.add_argument("--extra-body", default="", help="JSON passed to the API as extra_body")
     p.add_argument("--delay", type=float, default=1.0)
     p.add_argument("--limit", type=int, default=0)
     p = sub.add_parser("nli")

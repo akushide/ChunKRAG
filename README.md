@@ -89,7 +89,7 @@ python -m chunkrag.judge prepare --answers out/answers/e5_question_user.csv \
     --gold gold/gold_v2.json --out out/judge/e5_question_user
 python -m chunkrag.judge numeric --prefix out/judge/e5_question_user
 python -m chunkrag.judge llm --prefix out/judge/e5_question_user
-python -m chunkrag.judge llm --prefix out/judge/e5_question_user --model <second-judge-model-id> --tag j2   # qwen/qwen3-32b was shut down on Groq (2026-07-17)
+python -m chunkrag.judge llm --prefix out/judge/e5_question_user --model qwen/qwen3.8-27b --tag qwen   # second judge, another model family (qwen3-32b was retired 2026-07-17)
 python -m chunkrag.judge nli --prefix out/judge/e5_question_user --nli-model C:/models/mdeberta-xnli
 ```
 All long runs append to CSV and resume when rerun. Every answer row logs the chunk ids, the
