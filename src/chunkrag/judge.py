@@ -148,12 +148,26 @@ def numeric(a):
     print(f"{len(out)} rows -> {a.prefix}_numeric.csv")
 
 
+JUDGE_ERROR = {"verdict": "judge_error", "score": None, "error_type": "judge_error",
+               "reason": "no valid JSON from the judge model, with or without JSON mode"}
+
+
 def json_fallback(create, log_path):
     """Groq's JSON mode rejects a generation that is not valid JSON with HTTP 400
-    (json_validate_failed: "Failed to validate/generate JSON"). At temperature 0 the same prompt fails the same way on every retry, so
-    M19's retry loop cannot get past it. For that one call we ask again without JSON mode and with a
-    larger token budget; M19's own parse_json then extracts the JSON object from the text. Every use
-    is logged (time + the start of the user prompt) so it can be reported."""
+    (json_validate_failed: "Failed to validate/generate JSON"). At temperature 0 the same prompt
+    usually fails the same way on every retry, so M19's retry loop cannot get past it. For that call:
+      1. ask again without JSON mode and with a larger token budget, drop any <think> block, and let
+         M19's own parse_json extract the JSON object from the text;
+      2. if that text still holds no JSON object, return verdict "judge_error" (score empty), so the
+         run goes on; such cases are missing values in the analysis and are counted in the paper.
+    Every use is logged (time, which step, the start of the user prompt)."""
+    def log(step, kw, extra=None):
+        user = next((m["content"] for m in kw.get("messages", []) if m.get("role") == "user"), "")
+        rec = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "step": step, "user_prompt_start": user[:300]}
+        rec.update(extra or {})
+        with open(log_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
     def call(**kw):
         try:
             return create(**kw)
@@ -162,20 +176,24 @@ def json_fallback(create, log_path):
             if not any(t in msg for t in ("Failed to validate JSON", "Failed to generate JSON",
                                           "json_validate_failed")):
                 raise
-            kw2 = {k: v for k, v in kw.items() if k != "response_format"}
-            kw2["max_tokens"] = max(int(kw.get("max_tokens") or 0), 6000)
-            print("  JSON mode rejected the output; retrying this call without JSON mode", flush=True)
-            user = next((m["content"] for m in kw.get("messages", []) if m.get("role") == "user"), "")
-            with open(log_path, "a", encoding="utf-8") as f:
-                f.write(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"),
-                                    "user_prompt_start": user[:300]}, ensure_ascii=False) + "\n")
-            resp = create(**kw2)
-            try:  # a reasoning model may put its thinking before the JSON; keep only the answer
-                m = resp.choices[0].message
-                m.content = re.sub(r"<think>.*?</think>", "", m.content or "", flags=re.S).strip()
-            except AttributeError:
-                pass
+        kw2 = {k: v for k, v in kw.items() if k != "response_format"}
+        kw2["max_tokens"] = max(int(kw.get("max_tokens") or 0), 6000)
+        print("  JSON mode rejected the output; retrying this call without JSON mode", flush=True)
+        resp = create(**kw2)
+        try:
+            choice = resp.choices[0]
+            text = re.sub(r"<think>.*?</think>", "", choice.message.content or "", flags=re.S).strip()
+        except AttributeError:
             return resp
+        if re.search(r"\{.*\}", text, flags=re.S):
+            choice.message.content = text
+            log("plain_text", kw)
+            return resp
+        print("  still no JSON from the judge; recording verdict judge_error for this call", flush=True)
+        log("judge_error", kw, {"finish_reason": getattr(choice, "finish_reason", ""),
+                                "output_chars": len(choice.message.content or "")})
+        choice.message.content = json.dumps(JUDGE_ERROR)
+        return resp
     return call
 
 

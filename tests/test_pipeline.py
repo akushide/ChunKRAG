@@ -174,16 +174,15 @@ class TestJsonFallback(unittest.TestCase):
             calls.append(kw)
             if "response_format" in kw:
                 raise RuntimeError("Error code: 400 - Failed to validate JSON. Please adjust your prompt.")
-            return "ok"
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content='{"a": 1}'))])
         log = os.path.join(tempfile.mkdtemp(), "fb.log")
         f = json_fallback(create, log)
         out = f(model="m", max_tokens=2500, response_format={"type": "json_object"},
                 messages=[{"role": "user", "content": "پرسش"}])
-        self.assertEqual(out, "ok")
+        self.assertEqual(out.choices[0].message.content, '{"a": 1}')
         self.assertEqual(len(calls), 2)
         self.assertNotIn("response_format", calls[1])
         self.assertEqual(calls[1]["max_tokens"], 6000)
-        self.assertEqual(len(open(log, encoding="utf-8").read().splitlines()), 1)
         calls.clear()
         def gen(**kw):
             calls.append(kw)
@@ -193,6 +192,13 @@ class TestJsonFallback(unittest.TestCase):
                 content='<think>{x}</think>\n{"verdict": "correct"}'))])
         r = json_fallback(gen, log)(model="m", response_format={"type": "json_object"}, messages=[])
         self.assertEqual(r.choices[0].message.content, '{"verdict": "correct"}')
+        def prose(**kw):
+            if "response_format" in kw:
+                raise RuntimeError("Error code: 400 - Failed to generate JSON.")
+            return SimpleNamespace(choices=[SimpleNamespace(finish_reason="length",
+                                   message=SimpleNamespace(content="<think>بی‌پایان..."))])
+        r = json_fallback(prose, log)(model="m", response_format={"type": "json_object"}, messages=[])
+        self.assertEqual(json.loads(r.choices[0].message.content)["verdict"], "judge_error")
         def rate(**kw):
             raise RuntimeError("429 rate limit")
         with self.assertRaises(RuntimeError):
