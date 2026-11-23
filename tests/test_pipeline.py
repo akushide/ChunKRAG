@@ -164,3 +164,27 @@ class TestJudgeEvidence(unittest.TestCase):
         self.assertTrue(all(len(x) <= 1000 for x in w))
         self.assertTrue(w[-1].endswith(text[-200:]))
         self.assertEqual(windows("کوتاه"), ["کوتاه"])
+
+
+class TestJsonFallback(unittest.TestCase):
+    def test_retries_once_without_json_mode(self):
+        from chunkrag.judge import json_fallback
+        calls = []
+        def create(**kw):
+            calls.append(kw)
+            if "response_format" in kw:
+                raise RuntimeError("Error code: 400 - Failed to validate JSON. Please adjust your prompt.")
+            return "ok"
+        log = os.path.join(tempfile.mkdtemp(), "fb.log")
+        f = json_fallback(create, log)
+        out = f(model="m", max_tokens=2500, response_format={"type": "json_object"},
+                messages=[{"role": "user", "content": "پرسش"}])
+        self.assertEqual(out, "ok")
+        self.assertEqual(len(calls), 2)
+        self.assertNotIn("response_format", calls[1])
+        self.assertEqual(calls[1]["max_tokens"], 6000)
+        self.assertEqual(len(open(log, encoding="utf-8").read().splitlines()), 1)
+        def rate(**kw):
+            raise RuntimeError("429 rate limit")
+        with self.assertRaises(RuntimeError):
+            json_fallback(rate, log)(model="m")

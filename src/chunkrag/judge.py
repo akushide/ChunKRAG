@@ -21,6 +21,7 @@ nli      M19 bidirectional NLI judge (mDeBERTa-v3-base-mnli-xnli); resumable.
 import argparse
 import csv
 import json
+import time
 import os
 from types import SimpleNamespace
 
@@ -146,6 +147,29 @@ def numeric(a):
     print(f"{len(out)} rows -> {a.prefix}_numeric.csv")
 
 
+def json_fallback(create, log_path):
+    """Groq's JSON mode rejects a generation that is not valid JSON with HTTP 400
+    (json_validate_failed). At temperature 0 the same prompt fails the same way on every retry, so
+    M19's retry loop cannot get past it. For that one call we ask again without JSON mode and with a
+    larger token budget; M19's own parse_json then extracts the JSON object from the text. Every use
+    is logged (time + the start of the user prompt) so it can be reported."""
+    def call(**kw):
+        try:
+            return create(**kw)
+        except Exception as e:
+            if "Failed to validate JSON" not in str(e) and "json_validate_failed" not in str(e):
+                raise
+            kw2 = {k: v for k, v in kw.items() if k != "response_format"}
+            kw2["max_tokens"] = max(int(kw.get("max_tokens") or 0), 6000)
+            print("  JSON mode rejected the output; retrying this call without JSON mode", flush=True)
+            user = next((m["content"] for m in kw.get("messages", []) if m.get("role") == "user"), "")
+            with open(log_path, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                    "user_prompt_start": user[:300]}, ensure_ascii=False) + "\n")
+            return create(**kw2)
+    return call
+
+
 def llm(a):
     adv = m19.advanced_judges(a.m19, a.model)
     pool = make_pool(a.keys_file)
@@ -153,6 +177,8 @@ def llm(a):
         extra, create = json.loads(a.extra_body), pool._create
         pool._create = lambda **kw: create(**{**kw, "extra_body": extra})
         print("extra_body:", extra)
+    comp = pool.chat.completions
+    comp.create = json_fallback(comp.create, a.prefix + f"_llm{f'_{a.tag}' if a.tag else ''}_json_fallback.log")
     adv.make_client = lambda _keys_file: pool  # rotate keys; the judge code itself is unchanged
     full = adv.evidence_text
     # M19 shows the judge at most 900 characters per chunk; here the judge sees the whole text the
