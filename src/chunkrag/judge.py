@@ -21,6 +21,7 @@ nli      M19 bidirectional NLI judge (mDeBERTa-v3-base-mnli-xnli); resumable.
 import argparse
 import csv
 import json
+import re
 import time
 import os
 from types import SimpleNamespace
@@ -149,7 +150,7 @@ def numeric(a):
 
 def json_fallback(create, log_path):
     """Groq's JSON mode rejects a generation that is not valid JSON with HTTP 400
-    (json_validate_failed). At temperature 0 the same prompt fails the same way on every retry, so
+    (json_validate_failed: "Failed to validate/generate JSON"). At temperature 0 the same prompt fails the same way on every retry, so
     M19's retry loop cannot get past it. For that one call we ask again without JSON mode and with a
     larger token budget; M19's own parse_json then extracts the JSON object from the text. Every use
     is logged (time + the start of the user prompt) so it can be reported."""
@@ -157,7 +158,9 @@ def json_fallback(create, log_path):
         try:
             return create(**kw)
         except Exception as e:
-            if "Failed to validate JSON" not in str(e) and "json_validate_failed" not in str(e):
+            msg = str(e)
+            if not any(t in msg for t in ("Failed to validate JSON", "Failed to generate JSON",
+                                          "json_validate_failed")):
                 raise
             kw2 = {k: v for k, v in kw.items() if k != "response_format"}
             kw2["max_tokens"] = max(int(kw.get("max_tokens") or 0), 6000)
@@ -166,7 +169,13 @@ def json_fallback(create, log_path):
             with open(log_path, "a", encoding="utf-8") as f:
                 f.write(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"),
                                     "user_prompt_start": user[:300]}, ensure_ascii=False) + "\n")
-            return create(**kw2)
+            resp = create(**kw2)
+            try:  # a reasoning model may put its thinking before the JSON; keep only the answer
+                m = resp.choices[0].message
+                m.content = re.sub(r"<think>.*?</think>", "", m.content or "", flags=re.S).strip()
+            except AttributeError:
+                pass
+            return resp
     return call
 
 
