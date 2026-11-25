@@ -203,3 +203,24 @@ class TestJsonFallback(unittest.TestCase):
             raise RuntimeError("429 rate limit")
         with self.assertRaises(RuntimeError):
             json_fallback(rate, log)(model="m")
+
+    def test_log_names_case_and_judge(self):
+        from chunkrag.judge import json_fallback
+        def prose(**kw):
+            if "response_format" in kw:
+                raise RuntimeError("Error code: 400 - Failed to generate JSON.")
+            return SimpleNamespace(choices=[SimpleNamespace(finish_reason="length",
+                                   message=SimpleNamespace(content="..."))])
+        log = os.path.join(tempfile.mkdtemp(), "fb.log")
+        current = {"case_id": "e5|question_user|heading|k5|FM-Q09"}
+        f = json_fallback(prose, log, current)
+        f(model="m", response_format={"type": "json_object"},
+          messages=[{"role": "user", "content": "پرسش:\nس\n\nشواهد بازیابی‌شده از متن مقررات:\n..."}])
+        current["case_id"] = "e5|question_user|heading|k7|FM-Q09"
+        f(model="m", response_format={"type": "json_object"},
+          messages=[{"role": "user", "content": "پرسش:\nس\n\nپاسخ مرجع (درست فرض می‌شود):\n..."}])
+        with open(log, encoding="utf-8") as fh:
+            recs = [json.loads(line) for line in fh]
+        self.assertEqual([(r["case_id"], r["judge"], r["step"]) for r in recs],
+                         [("e5|question_user|heading|k5|FM-Q09", "ev", "judge_error"),
+                          ("e5|question_user|heading|k7|FM-Q09", "ref", "judge_error")])

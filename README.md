@@ -9,9 +9,11 @@
 |---|---|
 | ۱. ممیزی ساختاری فایل‌های md | انجام شد (`out/audit.md`) |
 | ۲. سه روش چانکینگ | انجام شد (`out/chunks/`) |
-| ۳. مجموعه پرسش و پاسخ مرجع | انجام نشده |
-| ۴. بازیابی با k=3,5,7 و معیارها | انجام نشده |
-| ۵. تولید پاسخ و ارزیابی آن | انجام نشده |
+| ۳. مجموعه پرسش و پاسخ مرجع | انجام شد: ۱۲۰ پرسش، نسخهٔ فعلی `gold/gold_v2.json` |
+| ۴. بازیابی با k=3,5,7 و معیارها | انجام شد (`reports/stage1_summary.md`) |
+| ۵. تولید پاسخ | انجام شد: ۱۸۰۰ پاسخ (`out/answers/`) |
+| ۶. داوری پاسخ‌ها | numeric و NLI کامل؛ داورهای LLM (gpt-oss-120b و qwen3.8-27b) در حال اجرا (`out/judge/`) |
+| ۷. تحلیل | طرح تحلیل پیش از پایان داوری ثبت شده (`docs/analysis_plan.md`) |
 
 ## اجرا
 
@@ -92,6 +94,12 @@ python -m chunkrag.judge llm --prefix out/judge/e5_question_user
 python -m chunkrag.judge llm --prefix out/judge/e5_question_user --model qwen/qwen3.8-27b --tag qwen   # second judge, another model family (qwen3-32b was retired 2026-07-17)
 python -m chunkrag.judge nli --prefix out/judge/e5_question_user --nli-model C:/models/mdeberta-xnli
 ```
+When Groq's JSON mode rejects a judge output, the call is retried once without JSON mode; each
+such retry is logged in `out/judge/*_json_fallback.log` with its `case_id`, the judge (`ref` or
+`ev`) and the step (`plain_text` = recovered, `judge_error` = no JSON, recorded as missing).
+Entries written before 2026-11-25 have no `case_id`; their `judge_error` cases can still be found
+in the judge CSV (`llm_*_verdict == "judge_error"`).
+
 All long runs append to CSV and resume when rerun. Every answer row logs the chunk ids, the
 prompt sha256, the sha256 of the M19 helper code it ran, tokens, latency and the key slot used.
 

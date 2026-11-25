@@ -6,7 +6,7 @@
     PYTHONPATH=src python -m chunkrag.judge numeric --prefix out/judge/e5_question_user
     PYTHONPATH=src python -m chunkrag.judge llm --prefix out/judge/e5_question_user --keys-file Keys.env
     PYTHONPATH=src python -m chunkrag.judge llm --prefix out/judge/e5_question_user --keys-file Keys.env \
-        --model qwen/qwen3-32b --tag qwen          # second, independent judge family
+        --model qwen/qwen3.8-27b --tag qwen        # second, independent judge family
     PYTHONPATH=src python -m chunkrag.judge nli --prefix out/judge/e5_question_user \
         --nli-model C:/models/mdeberta-xnli
 
@@ -152,7 +152,17 @@ JUDGE_ERROR = {"verdict": "judge_error", "score": None, "error_type": "judge_err
                "reason": "no valid JSON from the judge model, with or without JSON mode"}
 
 
-def json_fallback(create, log_path):
+def judged_part(user):
+    """Which of the two M19 LLM judges a user prompt belongs to: 'ref' (reference-based) or 'ev'
+    (evidence-only). Told apart by the section heading each template has and the other lacks."""
+    if "پاسخ مرجع (درست فرض می‌شود)" in user:
+        return "ref"
+    if "شواهد بازیابی‌شده از متن مقررات" in user:
+        return "ev"
+    return ""
+
+
+def json_fallback(create, log_path, current=None):
     """Groq's JSON mode rejects a generation that is not valid JSON with HTTP 400
     (json_validate_failed: "Failed to validate/generate JSON"). At temperature 0 the same prompt
     usually fails the same way on every retry, so M19's retry loop cannot get past it. For that call:
@@ -160,10 +170,13 @@ def json_fallback(create, log_path):
          M19's own parse_json extract the JSON object from the text;
       2. if that text still holds no JSON object, return verdict "judge_error" (score empty), so the
          run goes on; such cases are missing values in the analysis and are counted in the paper.
-    Every use is logged (time, which step, the start of the user prompt)."""
+    Every use is logged: time, step, case_id (from `current`, a dict the caller keeps pointing at the
+    case being judged), which judge ('ref' or 'ev'), and the start of the user prompt."""
     def log(step, kw, extra=None):
         user = next((m["content"] for m in kw.get("messages", []) if m.get("role") == "user"), "")
-        rec = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "step": step, "user_prompt_start": user[:300]}
+        rec = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "step": step,
+               "case_id": (current or {}).get("case_id", ""), "judge": judged_part(user),
+               "user_prompt_start": user[:300]}
         rec.update(extra or {})
         with open(log_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -205,12 +218,29 @@ def llm(a):
         pool._create = lambda **kw: create(**{**kw, "extra_body": extra})
         print("extra_body:", extra)
     comp = pool.chat.completions
-    comp.create = json_fallback(comp.create, a.prefix + f"_llm{f'_{a.tag}' if a.tag else ''}_json_fallback.log")
+    current = {"case_id": ""}
+    comp.create = json_fallback(comp.create, a.prefix + f"_llm{f'_{a.tag}' if a.tag else ''}_json_fallback.log",
+                                current)
     adv.make_client = lambda _keys_file: pool  # rotate keys; the judge code itself is unchanged
+    # M19's run_llm calls evidence_text(chunks[benchmark_id]) once per case, just before that case's
+    # two judge calls. Each case's chunk list is its own object, so its identity names the case; this
+    # lets the fallback log record the case_id without changing the M19 code.
+    load, owner = adv.load_inputs, {}
+
+    def load_inputs(*args, **kw):
+        df, chunks = load(*args, **kw)
+        case_of = dict(zip(df.benchmark_id, df.case_id))
+        owner.update({id(c): case_of.get(b, b) for b, c in chunks.items()})
+        return df, chunks
+    adv.load_inputs = load_inputs
     full = adv.evidence_text
+
     # M19 shows the judge at most 900 characters per chunk; here the judge sees the whole text the
     # generator saw (already capped at the platform's 10,500 characters by prepare).
-    adv.evidence_text = lambda chunks, max_chars=None: full(chunks, max_chars=10 ** 6)
+    def evidence_text(chunks, max_chars=None):
+        current["case_id"] = owner.get(id(chunks), "")
+        return full(chunks, max_chars=10 ** 6)
+    adv.evidence_text = evidence_text
     adv.PROMPT_VERSION += "+fullev"
     tag = f"_{a.tag}" if a.tag else ""
     ns = SimpleNamespace(input=a.prefix + "_input.csv", evidence=a.prefix + "_evidence.csv",
