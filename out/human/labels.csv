@@ -1,0 +1,149 @@
+﻿sid,qid,bylaw,strategy,k,stratum,grp,human,human_label,human_error,note,gpt,gpt_error,qwen,qwen_error,w
+H001,Mali-Q27,Mali,fixed_w200_o40,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,11.2
+H002,FM-Q01,FM,parent_child,5,B,MaliFM,E,دارای خطا,عدد یا واحد,در آیین نامه دو نوع عضو هیات علمی داریم. آموزشی و پژوهشی. عضو هیات علمی آموزشی برنامه 40 ساعته ارائه می دهد که به معنای حضور نمی باشد. اما وظایف عضو هیات علمی پژوهشی، بین 24 ساعت الی 36 ساعت تحقیق می باشد. مربی: 36 ساعت، استادیار: 32 ساعت، دانشیار: 28 ساعت و استاد :24  ساعت. پاسخ مرجع مربوط به هیات علمی آموزشی است و پاسخ مدل مربوط به هیات علمی پژوهشی. ضمن اینکه، منظور برنامه کاری، حضور فیزیکی در دانشگاه نمی باشد.,incorrect,numerical,incorrect,contradiction,9.2
+H003,FM-Q17,FM,fixed_w400_o80,5,B,MaliFM,I,درست ولی ناقص,سند یا گروه اشتباه,پاسخ مرجع، مربوط به آیین نامه استخدامی هیات علمی است. در حالیکه مدل، از آیین نامه استخدامی غیر هیات علمی آن را استخراج کرده است که پاسخ درست برای عضو غیر هیات علمی هست.,incorrect,numerical,incorrect,numerical,9.2
+H004,Mali-Q27,Mali,fixed_w400_o80,7,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,omission,6.4
+H005,FM-Q03,FM,parent_child,3,B,MaliFM,C,درست و کامل,,,incorrect,numerical,incorrect,numerical,9.2
+H006,Mali-Q23,Mali,fixed_w200_o40,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,11.2
+H007,FM-Q14,FM,heading,3,B,MaliFM,C,درست و کامل,,,incorrect,contradiction,incorrect,contradiction,10.0
+H008,Mali-Q30,Mali,fixed_w400_o80,3,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,12.0
+H009,Mali-Q06,Mali,heading,7,D,MaliFM,C,درست و کامل,,,incorrect,conditional,correct,none,7.0
+H010,FM-Q22,FM,parent_child,3,C,MaliFM,I,درست ولی ناقص,شرط یا تبصره,بانوان متأهل عضو رسمی و یا پیمانی (در مدت قرارداد) دارای فرزند زیر «شش» سال می‌توانند درصورت موافقت واحد سازمانی مربوط و تأیید هیئت رئیسه مؤسسه در چارچوب ضوابط و مقررات این آیین‌نامه، حداکثر به مدت «شش» سال به صورت متوالی یا غیرمتوالی (از زمان تولد فرزند تا ۶ سالگی فرزند) از شیوه خدمت نیمه‌حضوری (پیوست شماره یک) در طول خدمت استفاده نمایند.,incorrect,omission,incorrect,omission,12.8
+H011,FM-Q24,FM,parent_child,5,A,MaliFM,I,درست ولی ناقص,سایر,عضو رسمی که در طول یک‌سال موفق به دریافت یک پایه ترفیع استحقاقی، موضوع ماده «۵۲» این آیین‌نامه نشده باشد، با پیشنهاد کمیته ترفیعات و تأیید هیئت رئیسه مؤسسه سقف تعداد واحد حق‌التدریس یا ساعت حق‌التحقیق وی حسب مورد برای سال بعد نصف و در صورت عدم دریافت پایه در سال «دوم» برای سال «سوم» حق‌التدریس یا ساعت حق‌التحقیق وی حذف خواهد شد و در صورت عدم دریافت پایه در پایان سال «سوم»، پرونده وی جهت بررسی و اخذ تصمیم به کمیسیون رکود علمی (موضوع ماده «۱۰۹» این آیین‌نامه)، ارسال می‌شود.,correct,none,correct,none,13.2
+H012,FM-Q06,FM,parent_child,3,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,omission,8.0
+H013,FM-Q34,FM,fixed_w100_o20,5,C,MaliFM,I,درست ولی ناقص,سایر,به اعضای نیمه‌حضوری و نیمه‌وقت در ازای هر دو سال خدمت قابل قبول با رعایت بند «۵۲-۲» ماده «۵۲» این آیین‌نامه «یک» پایه استحقاقی تعلق می‌گیرد. همچنین مدت توقف لازم برای ارتقا مرتبه آنان دو برابر عضو تمام‌وقت است. میزان مرخصی سالیانه عضو نیمه‌حضوری و نیمه‌وقت نصف عضو تمام‌وقت است. عضو شاغل رسمی نیمه‌وقت و نیمه‌حضوری: به ازای هر دو سال خدمت نیمه‌وقت قابل قبول و نیمه‌حضوری یک پایه استحقاقی؛,incorrect,omission,incorrect,omission,15.4
+H014,FM-Q19,FM,fixed_w100_o20,3,C,MaliFM,E,دارای خطا,سایر,,incorrect,omission,incorrect,omission,15.4
+H015,FM-Q21,FM,fixed_w400_o80,5,B,MaliFM,I,درست ولی ناقص,سند یا گروه اشتباه,پاسخ مرجع، مربوط به آیین نامه استخدامی هیات علمی است. در حالیکه مدل، از آیین نامه استخدامی غیر هیات علمی آن را استخراج کرده است که پاسخ درست برای عضو غیر هیات علمی هست.,incorrect,contradiction,incorrect,contradiction,9.2
+H016,FM-Q37,FM,heading,5,C,MaliFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,11.6
+H017,FM-Q16,FM,fixed_w200_o40,5,C,MaliFM,E,دارای خطا,شرط یا تبصره,حق‌التدریس «یک» ساعت تدریس نظری و «یک‌ونیم» ساعت تدریس عملی و همچنین حق‌التحقیق یک ساعت تحقیق عضو (موضوع ماده «۳۲» این آیین‌نامه) براساس «یک‌چهلم» مجموع حقوق مرتبه و پایه و فوق‌العاده شغل (مخصوص) عضو تعیین می‌شود. حق‌التدریس مقاطع تحصیلات تکمیلی (یعنی کارشناسی ارش و یا دکتری) حداکثر با ضریب «یک و نیم» محاسبه خواهد شد.,incorrect,contradiction,incorrect,omission,12.2
+H018,Mali-Q32,Mali,fixed_w400_o80,5,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,12.0
+H019,Mali-Q12,Mali,fixed_w200_o40,5,D,MaliFM,C,درست و کامل,,,incorrect,conditional,correct,none,6.6
+H020,Mali-Q37,Mali,parent_child,7,B,MaliFM,C,درست و کامل,,,incorrect,contradiction,incorrect,contradiction,9.2
+H021,Mali-Q36,Mali,heading,7,B,MaliFM,E,دارای خطا,عدد یا واحد,,incorrect,numerical,incorrect,numerical,10.0
+H022,FM-Q11,FM,fixed_w200_o40,7,C,MaliFM,E,دارای خطا,شرط یا تبصره,,incorrect,omission,incorrect,omission,12.2
+H023,Mali-Q02,Mali,parent_child,5,D,MaliFM,C,درست و کامل,,,incorrect,conditional,correct,none,8.0
+H024,Mali-Q01,Mali,parent_child,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,13.2
+H025,Mali-Q02,Mali,fixed_w200_o40,3,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,11.2
+H026,FM-Q12,FM,fixed_w100_o20,3,C,MaliFM,I,درست ولی ناقص,سایر,عضو پیمانی و رسمی به ترتیب از یک و دو ماه به ازای هر سال خدمت از مرخصی استحقاقی با استفاده از حقوق، فوق‌العاده‌ها و مزایای مندرج در حکم کارگزینی/ قرارداد استخدامی برخوردار می‌شوند. استفاده از مرخصی با تشخیص مقام مسئول ذی‌ربط و خارج از تقویم آموزشی (الزاماً در تابستان و نیمه اول فروردین‌ماه) و برای مؤسسات غیرآموزشی در طول سال مجاز است. در موارد ضروری و در داخل تقویم آموزشی، با درخواست عضو و تأیید رئیس مؤسسه یا مقام مجاز از طرف وی، استفاده از مرخصی استحقاقی بلامانع است مشروط بر آن که جلسات کلاس‌های درس و امور پژوهشی جبران شود.,incorrect,omission,incorrect,omission,15.4
+H027,Mali-Q10,Mali,heading,3,C,MaliFM,I,درست ولی ناقص,سایر,شرکتی که می‌خواهد در فراخوان خرید دانشگاه قیمت بدهد، باید سپرده‌ای به‌صورت درصدی از مبلغ برآورد معامله ارائه کند. برای پروژه‌های عمرانی این درصد بین ۵ ٪ تا ۱۰ ٪ و برای سایر موارد بین ۵ ٪ تا ۲۰ ٪ مبلغ برآورد معامله تعیین می‌شود. ذکر ضمانت نامه به صورت بانکی، چک تضمین شده و ... در این ماده ذکر نشده است. نوع ضمانت نامه بستگی به سقف معامله دارد. در برخی موارد فقط ضمانت نامه بانکی و در برخی دیگر متفاوت خواهد بود.,incorrect,omission,incorrect,numerical,11.6
+H028,Mali-Q15,Mali,parent_child,3,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,13.2
+H029,FM-Q09,FM,fixed_w200_o40,7,B,MaliFM,E,دارای خطا,شرط یا تبصره,ذکر 3 ماه اضافه خدمت، صحیح می باشد. اما مثال ایراد دارد. چون مربی و استادیار، در 30 سال بازنشسته می شود. به عبارتی مثال عددی، خطا دارد.,incorrect,numerical,incorrect,contradiction,9.8
+H030,Mali-Q08,Mali,fixed_w200_o40,5,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,omission,6.6
+H031,Mali-Q01,Mali,heading,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,13.8
+H032,Mali-Q09,Mali,fixed_w400_o80,3,C,MaliFM,E,دارای خطا,عدد یا واحد,تا سقف ۴٬۲۳۰٬۰۰۰٬۰۰۰ ریال، خریدهای کوچک محسوب می‌شوند. این مقدار بر اساس نصاب معاملات سال ۱۴۰۵ که توسط هیأت وزیران تعیین شده است، تعریف شده است. بنابراین، 100 میلیون تومان، خرید کوچک به حساب می آید.,incorrect,omission,incorrect,omission,13.2
+H033,FM-Q15,FM,fixed_w100_o20,3,C,MaliFM,I,درست ولی ناقص,شرط یا تبصره,۷۰ سال؛ برای عضو نمونهٔ کشوری با مرتبهٔ استادی ۷۳ سال و برای استاد ممتاز ۷۵ سال؛ حداکثر سن خدمت در هر صورت ۷۵ سال است.,incorrect,omission,incorrect,omission,15.4
+H034,Mali-Q10,Mali,fixed_w100_o20,7,D,MaliFM,C,درست و کامل,,,incorrect,conditional,correct,none,4.2
+H035,FM-Q11,FM,parent_child,7,C,MaliFM,E,دارای خطا,شرط یا تبصره,,incorrect,omission,incorrect,omission,12.8
+H036,Mali-Q26,Mali,fixed_w100_o20,7,B,MaliFM,C,درست و کامل,,,incorrect,contradiction,incorrect,contradiction,9.6
+H037,FM-Q32,FM,parent_child,7,B,MaliFM,C,درست و کامل,,,incorrect,contradiction,incorrect,numerical,9.2
+H038,FM-Q05,FM,fixed_w200_o40,7,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,omission,6.6
+H039,FM-Q31,FM,heading,7,C,MaliFM,I,درست ولی ناقص,سایر,به نظرم باید از مستند نصاب معاملاتی افزوده شده به ایین نامه، عدد نهایی محاسبه گردد.,incorrect,omission,incorrect,omission,11.6
+H040,Mali-Q16,Mali,parent_child,5,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,13.2
+H041,FM-Q30,FM,fixed_w100_o20,5,B,MaliFM,I,درست ولی ناقص,سند یا گروه اشتباه,در پرسش کاربر، اینکه متقتضی عضو هیات علمی است یا خیر، مشخص نشده است. بنابراین مدل بایستی از ایین نامه های استخدامی اعضای هیات علمی و غیر هیات علمی، پاسخ ها را استخراج و ارسال کند.,incorrect,conditional,incorrect,irrelevant,9.6
+H042,Mali-Q03,Mali,fixed_w200_o40,7,D,MaliFM,C,درست و کامل,,,incorrect,conditional,correct,none,6.6
+H043,Mali-Q16,Mali,heading,7,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,omission,7.0
+H044,Mali-Q27,Mali,fixed_w100_o20,5,D,MaliFM,C,درست و کامل,,,incorrect,omission,correct,none,4.2
+H045,FM-Q35,FM,fixed_w400_o80,7,C,MaliFM,C,درست و کامل,,,incorrect,conditional,incorrect,omission,13.2
+H046,FM-Q27,FM,fixed_w200_o40,3,C,MaliFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,12.2
+H047,Mali-Q03,Mali,parent_child,5,C,MaliFM,C,درست و کامل,,,incorrect,conditional,incorrect,omission,12.8
+H048,Mali-Q35,Mali,fixed_w400_o80,7,C,MaliFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,13.2
+H049,FM-Q05,FM,fixed_w400_o80,7,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,omission,6.4
+H050,FM-Q08,FM,parent_child,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,13.2
+H051,FM-Q23,FM,fixed_w100_o20,7,D,MaliFM,C,درست و کامل,,,incorrect,contradiction,correct,none,4.2
+H052,Mali-Q05,Mali,fixed_w200_o40,5,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,11.2
+H053,FM-Q11,FM,fixed_w400_o80,3,C,MaliFM,I,درست ولی ناقص,شرط یا تبصره,باید از جدول ذکر می شد که امتیاز شرط عمومی احراز، 4 برابر امتیاز ترفیع سالانه و امتیاز شرط وتویی احراز برای به ترتیب استادیار، دانشیار و استاد،2،  4 و 4 برابرمی باشد.,incorrect,omission,incorrect,omission,13.2
+H054,FM-Q34,FM,fixed_w400_o80,5,C,MaliFM,C,درست و کامل,,به اعضای نیمه‌حضوری و نیمه‌وقت در ازای هر دو سال خدمت قابل قبول با رعایت بند «۵۲-۲» ماده «۵۲» این آیین‌نامه «یک» پایه استحقاقی تعلق می‌گیرد. همچنین مدت توقف لازم برای ارتقا مرتبه آنان دو برابر عضو تمام‌وقت است. میزان مرخصی سالیانه عضو نیمه‌حضوری و نیمه‌وقت نصف عضو تمام‌وقت است. عضو شاغل رسمی نیمه‌وقت و نیمه‌حضوری: به ازای هر دو سال خدمت نیمه‌وقت قابل قبول و نیمه‌حضوری یک پایه استحقاقی؛,incorrect,omission,incorrect,omission,13.2
+H055,FM-Q14,FM,fixed_w100_o20,7,B,MaliFM,C,درست و کامل,,,incorrect,contradiction,incorrect,contradiction,9.6
+H056,Mali-Q05,Mali,fixed_w100_o20,3,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,9.6
+H057,FM-Q36,FM,parent_child,3,D,MaliFM,C,درست و کامل,,,incorrect,conditional,correct,none,8.0
+H058,FM-Q03,FM,fixed_w100_o20,7,B,MaliFM,C,درست و کامل,,,incorrect,numerical,incorrect,numerical,9.6
+H059,Mali-Q26,Mali,fixed_w400_o80,3,D,MaliFM,C,درست و کامل,,,incorrect,contradiction,correct,none,6.4
+H060,Mali-Q02,Mali,heading,5,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,13.8
+H061,FM-Q15,FM,fixed_w200_o40,3,B,MaliFM,I,درست ولی ناقص,شرط یا تبصره,"منظور از ""استاد تمام""، ""استاد"" است. 96-40، می گوید 70 سال. اما با لحاظ تبصره هایی چون نمونه کشوری و ممتاز،  استاد می توان 73 و 75 لحاظ نمود.",incorrect,numerical,incorrect,numerical,9.8
+H062,FM-Q02,FM,fixed_w100_o20,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,9.6
+H063,Mali-Q33,Mali,heading,3,C,MaliFM,I,درست ولی ناقص,شرط یا تبصره,"بایستی عبارت ""از میان از میان اعضای جامعهٔ حسابداران رسمی یا سازمان حسابرسی"" حتماً ذکر شود.",incorrect,omission,incorrect,omission,11.6
+H064,Mali-Q19,Mali,heading,3,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,13.8
+H065,FM-Q34,FM,fixed_w200_o40,5,B,MaliFM,I,درست ولی ناقص,سایر,به اعضای نیمه‌حضوری و نیمه‌وقت در ازای هر دو سال خدمت قابل قبول با رعایت بند «۵۲-۲» ماده «۵۲» این آیین‌نامه «یک» پایه استحقاقی تعلق می‌گیرد. همچنین مدت توقف لازم برای ارتقا مرتبه آنان دو برابر عضو تمام‌وقت است. میزان مرخصی سالیانه عضو نیمه‌حضوری و نیمه‌وقت نصف عضو تمام‌وقت است. عضو شاغل رسمی نیمه‌وقت و نیمه‌حضوری: به ازای هر دو سال خدمت نیمه‌وقت قابل قبول و نیمه‌حضوری یک پایه استحقاقی؛,incorrect,contradiction,incorrect,contradiction,9.8
+H066,Mali-Q11,Mali,fixed_w400_o80,3,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,12.0
+H067,Mali-Q17,Mali,fixed_w200_o40,7,B,MaliFM,C,درست و کامل,,,incorrect,contradiction,incorrect,contradiction,9.8
+H068,Mali-Q31,Mali,heading,3,D,MaliFM,C,درست و کامل,,,incorrect,irrelevant,correct,none,7.0
+H069,FM-Q01,FM,fixed_w400_o80,7,D,MaliFM,I,درست ولی ناقص,تناقض با حکم,ساعت خدمت با ساعت حضور متفاوت است. یعنی خدمت می تواند کمتر از حضور باشد. پاسخ سئوال باید به عدد ساعت خدمت اشاره کند.,correct,none,incorrect,omission,6.4
+H070,Mali-Q30,Mali,parent_child,5,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,contradiction,8.0
+H071,FM-Q26,FM,fixed_w200_o40,3,C,MaliFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,12.2
+H072,FM-Q20,FM,fixed_w100_o20,5,B,MaliFM,I,درست ولی ناقص,سند یا گروه اشتباه,پاسخ مرجع، مربوط به آیین نامه استخدامی هیات علمی است. در حالیکه مدل، از آیین نامه استخدامی غیر هیات علمی آن را استخراج کرده است که پاسخ درست برای عضو غیر هیات علمی هست.,incorrect,contradiction,incorrect,contradiction,9.6
+H073,FM-Q37,FM,parent_child,3,C,MaliFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,12.8
+H074,FM-Q30,FM,heading,5,B,MaliFM,C,درست و کامل,,,incorrect,contradiction,incorrect,irrelevant,10.0
+H075,Mali-Q36,Mali,parent_child,5,B,MaliFM,E,دارای خطا,عدد یا واحد,در پاسخ، عدد مقادیر تومان لحاظ شده است. در حالیکه، واحد اعداد ذکر شده در پاسخ، ریال است و پاسخ مسئله نمی باشد. پاسخ مسئله، 2% از درآمد اختصاصی مطابق ردیف 4 جدول مرتبط با ماده 40 فصل چهارم می باشد. ,incorrect,contradiction,incorrect,numerical,9.2
+H076,Mali-Q30,Mali,heading,3,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,13.8
+H077,Mali-Q32,Mali,heading,3,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,13.8
+H078,Mali-Q18,Mali,fixed_w100_o20,5,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,9.6
+H079,Mali-Q23,Mali,fixed_w100_o20,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,9.6
+H080,Mali-Q37,Mali,fixed_w400_o80,7,B,MaliFM,C,درست و کامل,,,incorrect,conditional,incorrect,contradiction,9.2
+H081,Mali-Q25,Mali,heading,7,D,MaliFM,C,درست و کامل,,,incorrect,conditional,correct,none,7.0
+H082,Mali-Q12,Mali,fixed_w100_o20,3,D,MaliFM,C,درست و کامل,,,incorrect,conditional,correct,none,4.2
+H083,Mali-Q21,Mali,fixed_w400_o80,3,B,MaliFM,E,دارای خطا,تناقض با حکم,در صورتی که مدیر امورمالی یا مقام مجاز از طرف وی پرداخت یا دریافت وجهی را برخلاف مفاد این آیین‌نامه و قوانین و مقررات و مصوبات هیأت امنا تشخیص دهد، مراتب را با ذکر دلایل مربوط کتباً به مقام صادرکننده دستور فوق اعلام می‌کند. مقام صادرکننده دستور پرداخت یا دریافت پس از وصول گزارش مدیرکل امور مالی یا فرد مجاز از طرف وی، چنانچه مسئولیت امر پرداخت یا دریافت را به عهده بگیرد. مراتب را به صورت کتبی به مدیر کل امور مالی اعلام می‌کند. در این صورت مدیرکل امور مالی به استناد دستور مذکور مکلف به پرداخت یا دریافت وجه مزبور است. پرداخت یا دریافت وجه مانع از گزارش مدیرکل امور مالی به هیات امنا و مراجع نظارتی قانونی نخواهد بود.,incorrect,contradiction,incorrect,contradiction,9.2
+H084,FM-Q33,FM,fixed_w200_o40,3,D,MaliFM,C,درست و کامل,,,incorrect,omission,correct,none,6.6
+H085,Mali-Q32,Mali,fixed_w100_o20,5,D,MaliFM,E,دارای خطا,سند یا گروه اشتباه,صورتهای مالی تا پایان شهریور سال بعد به هیات امنا جهت بررسی و تصویب ارسال می گردد. اما گزارش حسابرسی (صورتحساب  نهایی دریافت و پرداخت ) تا پایان آذرماه به هیات امنا تسلیم می شود.,incorrect,irrelevant,correct,none,4.2
+H086,FM-Q10,FM,fixed_w400_o80,7,B,MaliFM,C,درست و کامل,,,incorrect,contradiction,incorrect,numerical,9.2
+H087,Mali-Q25,Mali,fixed_w400_o80,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,12.0
+H088,Mali-Q26,Mali,fixed_w200_o40,5,B,MaliFM,C,درست و کامل,,,incorrect,contradiction,incorrect,contradiction,9.8
+H089,Mali-Q08,Mali,fixed_w400_o80,5,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,omission,6.4
+H090,FM-Q32,FM,heading,7,B,MaliFM,C,درست و کامل,,,incorrect,conditional,incorrect,contradiction,10.0
+H091,FM-Q23,FM,fixed_w400_o80,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,12.0
+H092,FM-Q06,FM,heading,3,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,omission,7.0
+H093,FM-Q21,FM,fixed_w100_o20,3,C,MaliFM,I,درست ولی ناقص,سند یا گروه اشتباه,پاسخ مرجع، مربوط به آیین نامه استخدامی هیات علمی است. در حالیکه مدل، از آیین نامه استخدامی غیر هیات علمی آن را استخراج کرده است که پاسخ درست برای عضو غیر هیات علمی هست.,incorrect,omission,incorrect,omission,15.4
+H094,Mali-Q24,Mali,fixed_w200_o40,3,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,11.2
+H095,FM-Q30,FM,fixed_w200_o40,5,C,MaliFM,I,درست ولی ناقص,سند یا گروه اشتباه,در پرسش کاربر، اینکه متقتضی عضو هیات علمی است یا خیر، مشخص نشده است. بنابراین مدل بایستی از ایین نامه های استخدامی اعضای هیات علمی و غیر هیات علمی، پاسخ ها را استخراج و ارسال کند.,incorrect,conditional,incorrect,omission,12.2
+H096,Mali-Q21,Mali,parent_child,7,C,MaliFM,I,درست ولی ناقص,سایر,در صورتی که مدیر امورمالی یا مقام مجاز از طرف وی پرداخت یا دریافت وجهی را برخلاف مفاد این آیین‌نامه و قوانین و مقررات و مصوبات هیأت امنا تشخیص دهد، مراتب را با ذکر دلایل مربوط کتباً به مقام صادرکننده دستور فوق اعلام می‌کند. مقام صادرکننده دستور پرداخت یا دریافت پس از وصول گزارش مدیرکل امور مالی یا فرد مجاز از طرف وی، چنانچه مسئولیت امر پرداخت یا دریافت را به عهده بگیرد. مراتب را به صورت کتبی به مدیر کل امور مالی اعلام می‌کند. در این صورت مدیرکل امور مالی به استناد دستور مذکور مکلف به پرداخت یا دریافت وجه مزبور است. پرداخت یا دریافت وجه مانع از گزارش مدیرکل امور مالی به هیات امنا و مراجع نظارتی قانونی نخواهد بود.,incorrect,omission,incorrect,contradiction,12.8
+H097,Mali-Q22,Mali,fixed_w100_o20,7,A,MaliFM,C,درست و کامل,,,correct,none,correct,none,9.6
+H098,Mali-Q08,Mali,parent_child,5,D,MaliFM,C,درست و کامل,,,correct,none,incorrect,omission,8.0
+H099,FM-Q34,FM,heading,7,B,MaliFM,I,درست ولی ناقص,سایر,به اعضای نیمه‌حضوری و نیمه‌وقت در ازای هر دو سال خدمت قابل قبول با رعایت بند «۵۲-۲» ماده «۵۲» این آیین‌نامه «یک» پایه استحقاقی تعلق می‌گیرد. همچنین مدت توقف لازم برای ارتقا مرتبه آنان دو برابر عضو تمام‌وقت است. میزان مرخصی سالیانه عضو نیمه‌حضوری و نیمه‌وقت نصف عضو تمام‌وقت است. عضو شاغل رسمی نیمه‌وقت و نیمه‌حضوری: به ازای هر دو سال خدمت نیمه‌وقت قابل قبول و نیمه‌حضوری یک پایه استحقاقی؛,incorrect,contradiction,incorrect,contradiction,10.0
+H100,FM-Q04,FM,heading,7,C,MaliFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,11.6
+H101,NoFM-Q23,NoFM,fixed_w400_o80,3,D,NoFM,C,درست و کامل,,,incorrect,conditional,correct,none,6.0
+H102,NoFM-Q29,NoFM,heading,3,B,NoFM,C,درست و کامل,,,incorrect,contradiction,incorrect,contradiction,7.5
+H103,NoFM-Q03,NoFM,fixed_w100_o20,7,A,NoFM,C,درست و کامل,,,correct,none,correct,none,7.0
+H104,NoFM-Q11,NoFM,fixed_w400_o80,5,A,NoFM,C,درست و کامل,,,correct,none,correct,none,13.5
+H105,NoFM-Q06,NoFM,fixed_w400_o80,7,C,NoFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,16.5
+H106,NoFM-Q02,NoFM,fixed_w200_o40,7,B,NoFM,E,دارای خطا,عدد یا واحد,8100 مطابق ماده 18 فصل چهارم جدول عدد مبنا ,incorrect,numerical,incorrect,numerical,12.0
+H107,NoFM-Q20,NoFM,fixed_w100_o20,5,B,NoFM,C,درست و کامل,,,incorrect,conditional,incorrect,contradiction,15.5
+H108,NoFM-Q01,NoFM,heading,7,D,NoFM,C,درست و کامل,,,correct,none,incorrect,omission,6.0
+H109,NoFM-Q23,NoFM,parent_child,5,B,NoFM,C,درست و کامل,,,incorrect,conditional,incorrect,contradiction,8.0
+H110,NoFM-Q09,NoFM,fixed_w200_o40,7,D,NoFM,C,درست و کامل,,,correct,none,incorrect,omission,6.0
+H111,NoFM-Q02,NoFM,parent_child,5,A,NoFM,C,درست و کامل,,,correct,none,correct,none,11.5
+H112,NoFM-Q11,NoFM,parent_child,3,B,NoFM,I,درست ولی ناقص,عدد یا واحد,مجموعاً ۱۰۰ امتیاز: ۶۰ امتیاز محورهای عمومی و ۴۰ امتیاز محورهای اختصاصی.,incorrect,numerical,incorrect,numerical,8.0
+H113,NoFM-Q16,NoFM,parent_child,7,A,NoFM,C,درست و کامل,,,correct,none,correct,none,11.5
+H114,NoFM-Q15,NoFM,fixed_w200_o40,3,C,NoFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,17.0
+H115,NoFM-Q05,NoFM,fixed_w100_o20,3,D,NoFM,C,درست و کامل,,,incorrect,omission,correct,none,3.0
+H116,NoFM-Q12,NoFM,fixed_w400_o80,7,B,NoFM,E,دارای خطا,عدد یا واحد,عضو به ازای یک ماه خدمت از ۲/۵ روز کاری (۳۰ روز کاری در سال) مرخصی استحقاقی با استفاده از حقوق رتبه و پایه، فوق‌العاده‌ها و مزایای مندرج در حکم کارگزینی یا قرارداد حسب مورد برخوردار می‌شود که باید مطابق با برنامه زمانی اعلام‌شده و موافقت مؤسسه از آن استفاده کند. مؤسسه می‌تواند در تابستان هر سال با کاهش فعالیت‌ها به عضو ۱۰ روز کاری مرخصی فوق‌العاده با استفاده از حقوق رتبه و پایه، فوق‌العاده‌ها و مزایای مندرج در حکم کارگزینی یا قرارداد حسب مورد اعطا کند که در این صورت عضو باید الزاماً آن را مطابق با برنامه زمانی اعلام‌شده از سوی مؤسسه استفاده کند.,incorrect,numerical,incorrect,numerical,12.5
+H117,NoFM-Q28,NoFM,heading,7,A,NoFM,C,درست و کامل,,,correct,none,correct,none,10.5
+H118,NoFM-Q16,NoFM,fixed_w100_o20,3,C,NoFM,C,درست و کامل,,,incorrect,conditional,incorrect,omission,20.5
+H119,NoFM-Q30,NoFM,fixed_w100_o20,3,D,NoFM,I,درست ولی ناقص,سایر,نسبت به سن بازنشستگی معمول برای مادران بدون فرزند یک سال (به ازای یک فرزند) زودتر می‌توانید بازنشسته شوید، مشروط بر اینکه حداقل ۲۰ سال سابقه بیمه داشته باشید.حداقل سن بازنشستگی برای شما ۴۱ سال تعیین شده است.,correct,none,incorrect,omission,3.0
+H120,NoFM-Q25,NoFM,heading,3,C,NoFM,I,درست ولی ناقص,سایر,بله. اگر در یک سال نتوانید حداقل امتیاز لازم برای دریافت یک پایه استحقاقی را کسب کنید، در همان سال ۳۰ ٪ «فوق‌العاده هیئت امنای» مربوط به آن سال از حقوق شما کسر می‌شود. در صورت تکرار این وضعیت، برای سال دوم ۵۰ ٪ و برای سال سوم ۱۰۰ ٪ از همان «فوق‌العاده هیئت امنای» مربوط به همان سال کسر می‌شود؛ و اگر این روند تا سال چهارم ادامه یابد، رابطه استخدامی قطع می‌شود.,incorrect,omission,incorrect,omission,24.5
+H121,NoFM-Q27,NoFM,heading,7,A,NoFM,I,درست ولی ناقص,سایر,هفته‌ای حداقل دو روز باید در محل کار برای هماهنگی حضور داشته باشید.,correct,none,correct,none,10.5
+H122,NoFM-Q10,NoFM,fixed_w400_o80,3,B,NoFM,C,درست و کامل,,,incorrect,numerical,incorrect,numerical,12.5
+H123,NoFM-Q02,NoFM,fixed_w400_o80,7,A,NoFM,C,درست و کامل,,,correct,none,correct,none,13.5
+H124,NoFM-Q11,NoFM,fixed_w200_o40,3,B,NoFM,I,درست ولی ناقص,عدد یا واحد,مجموعاً ۱۰۰ امتیاز: ۶۰ امتیاز محورهای عمومی و ۴۰ امتیاز محورهای اختصاصی.,incorrect,numerical,incorrect,numerical,12.0
+H125,NoFM-Q27,NoFM,fixed_w200_o40,7,A,NoFM,C,درست و کامل,,هفته‌ای حداقل دو روز باید در محل کار برای هماهنگی حضور داشته باشید.,correct,none,correct,none,12.0
+H126,NoFM-Q10,NoFM,fixed_w100_o20,5,B,NoFM,I,درست ولی ناقص,شرط یا تبصره,"فوق العاده فنی 40 درصد حقوق رتبه و پایه (مطابق ماده 3 پیوست 10 آیین نامه استخدامی غیر هیات علمی) است. اما تا حداکثر ۸۰ درصد قابل پرداخت است. البته این درصد تنها در صورتی اعمال می‌شود که مجموع امتیازهای ارزیابی عملکرد حداقل ۵۰ درصد از مجموع عوامل موردنظر را پوشش دهد؛ محاسبه مقدار نهایی فوق‌العادهٔ فنی با فرمول زیر به‌دست می‌آید:
+
+فوق‌العادهٔ فنی نهایی = حقوق رتبه و پایه × [(ضریب پست سازمانی × امتیاز کسب‑شده) + (درصد فوق‌العادهٔ فنی تعیین‌شده)].
+
+همچنین، ضرایب زیر برای مدرک پایین تر از کارشناسی اعمال خواهد شد: فوق‌العادهٔ فنی فقط می‌تواند تا ۹۰ درصد (برای دارندهٔ دیپلم) یا ۸۰ درصد (برای دارندهٔ زیردیپلم) از مؤلفهٔ حقوق پایه افزایش یابد.",incorrect,contradiction,incorrect,contradiction,15.5
+H127,NoFM-Q22,NoFM,fixed_w400_o80,3,C,NoFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,16.5
+H128,NoFM-Q04,NoFM,fixed_w400_o80,7,D,NoFM,C,درست و کامل,,,correct,none,incorrect,omission,6.0
+H129,NoFM-Q21,NoFM,parent_child,7,D,NoFM,C,درست و کامل,,,incorrect,omission,correct,none,6.0
+H130,NoFM-Q03,NoFM,fixed_w200_o40,3,A,NoFM,C,درست و کامل,,,correct,none,correct,none,12.0
+H131,NoFM-Q25,NoFM,parent_child,5,C,NoFM,I,درست ولی ناقص,سایر,بله. اگر در یک سال نتوانید حداقل امتیاز لازم برای دریافت یک پایه استحقاقی را کسب کنید، در همان سال ۳۰ ٪ «فوق‌العاده هیئت امنای» مربوط به آن سال از حقوق شما کسر می‌شود. در صورت تکرار این وضعیت، برای سال دوم ۵۰ ٪ و برای سال سوم ۱۰۰ ٪ از همان «فوق‌العاده هیئت امنای» مربوط به همان سال کسر می‌شود؛ و اگر این روند تا سال چهارم ادامه یابد، رابطه استخدامی قطع می‌شود.,incorrect,omission,incorrect,omission,24.0
+H132,NoFM-Q27,NoFM,fixed_w100_o20,3,A,NoFM,C,درست و کامل,,هفته‌ای حداقل دو روز باید در محل کار برای هماهنگی حضور داشته باشید.,correct,none,correct,none,7.0
+H133,NoFM-Q07,NoFM,fixed_w200_o40,5,C,NoFM,E,دارای خطا,عدد یا واحد,میانگین حداقل ۸۶ امتیاز ارزیابی عملکرد طی دورهٔ ماندگاری و کسب حداقل امتیاز ۸۵ از جدول پنج عامل ارزیابی (هر عامل ۰ تا ۲۰) در پایان دوره ماندگاری.,incorrect,contradiction,incorrect,omission,17.0
+H134,NoFM-Q06,NoFM,heading,5,C,NoFM,C,درست و کامل,,,incorrect,omission,incorrect,omission,24.5
+H135,NoFM-Q29,NoFM,fixed_w100_o20,7,C,NoFM,I,درست ولی ناقص,سایر,,incorrect,omission,incorrect,contradiction,20.5
+H136,NoFM-Q10,NoFM,heading,3,B,NoFM,I,درست ولی ناقص,شرط یا تبصره,"فوق العاده فنی 40 درصد حقوق رتبه و پایه (مطابق ماده 3 پیوست 10 آیین نامه استخدامی غیر هیات علمی) است. اما تا حداکثر ۸۰ درصد قابل پرداخت است. البته این درصد تنها در صورتی اعمال می‌شود که مجموع امتیازهای ارزیابی عملکرد حداقل ۵۰ درصد از مجموع عوامل موردنظر را پوشش دهد؛ محاسبه مقدار نهایی فوق‌العادهٔ فنی با فرمول زیر به‌دست می‌آید:
+
+فوق‌العادهٔ فنی نهایی = حقوق رتبه و پایه × [(ضریب پست سازمانی × امتیاز کسب‑شده) + (درصد فوق‌العادهٔ فنی تعیین‌شده)].
+
+همچنین، ضرایب زیر برای مدرک پایین تر از کارشناسی اعمال خواهد شد: فوق‌العادهٔ فنی فقط می‌تواند تا ۹۰ درصد (برای دارندهٔ دیپلم) یا ۸۰ درصد (برای دارندهٔ زیردیپلم) از مؤلفهٔ حقوق پایه افزایش یابد.",incorrect,contradiction,incorrect,contradiction,7.5
+H137,NoFM-Q29,NoFM,parent_child,3,C,NoFM,C,درست و کامل,,,incorrect,contradiction,incorrect,omission,24.0
+H138,NoFM-Q28,NoFM,parent_child,3,D,NoFM,C,درست و کامل,,,incorrect,conditional,correct,none,6.0
+H139,NoFM-Q21,NoFM,fixed_w200_o40,7,D,NoFM,C,درست و کامل,,,incorrect,omission,correct,none,6.0
+H140,NoFM-Q19,NoFM,heading,5,D,NoFM,C,درست و کامل,,,incorrect,conditional,correct,none,6.0
