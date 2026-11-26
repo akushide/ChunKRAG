@@ -54,3 +54,19 @@ imputation.
   windows (stride 800), maximum over windows. Prompt versions `+fullev`, `+win1000`.
 * NLI model loaded in float32 (transformers 5 otherwise loads the stored float16 weights).
 * Second judge `qwen/qwen3.8-27b` (qwen3-32b was retired by Groq on 2026-07-17).
+
+## Amendment, 2026-11-26 (after the human review, before the last 91 gpt-oss cases)
+
+The human review of 140 blinded answers (`reports/human_validation.md`) showed that the judges'
+"correct" is reliable (94–95% confirmed) but their "incorrect" is not (about half of those answers
+were fully correct for the reviewer), and that the "material error" outcome (primary outcome 2)
+confirms as a human-judged error in only 18–19% of cases. Therefore:
+
+* Primary outcome 2 is reported, but as a judge-based quantity whose validity failed; it is not used
+  to rank strategies.
+* Added (labelled post hoc in the paper): **judge-calibrated human estimates**. Each answered case is
+  given the human label distribution of its judge-agreement pattern (A both correct, B both material,
+  C both incorrect otherwise, D disagreement), estimated from the weighted human sample; abstentions
+  count as not correct. Shares of fully correct / incomplete / erroneous answers per strategy and k
+  follow, with a bootstrap that resamples both the questions and the human sample. A check of whether
+  the pattern rates differ by strategy and by bylaw is reported with it.
