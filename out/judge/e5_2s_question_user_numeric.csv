@@ -1,0 +1,206 @@
+﻿case_id,answer_status,n_ref_numbers,numeric_flag,missing_numbers,extra_numbers
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q07,not_found,1,,25,
+e5_2s|question_user|fixed_w200_o40|k3|Mali-Q09,success,7,different_numbers,1397 42,0 100
+e5_2s|question_user|fixed_w200_o40|k5|Mali-Q09,success,7,different_numbers,1 1397 1405 2.5 250 4.23 42,100
+e5_2s|question_user|fixed_w200_o40|k7|Mali-Q09,success,7,different_numbers,1397 2.5 4.23 42,100 1e+09 4.23e+09 4.23e+10
+e5_2s|question_user|fixed_w400_o80|k3|Mali-Q09,success,7,different_numbers,1397 42,0 100
+e5_2s|question_user|fixed_w400_o80|k5|Mali-Q09,success,7,different_numbers,1397 42,100
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q09,success,7,different_numbers,1397 1405 4.23 42,100
+e5_2s|question_user|heading|k3|Mali-Q09,success,7,different_numbers,1 1397,100 1e+09
+e5_2s|question_user|heading|k5|Mali-Q09,success,7,different_numbers,1 1397 4.23,100 1e+09 4.23e+09 423
+e5_2s|question_user|heading|k7|Mali-Q09,success,7,different_numbers,1 1397 4.23,100 1e+09 4.23e+09
+e5_2s|question_user|parent_child|k3|Mali-Q09,success,7,different_numbers,1397 1405 2.5 250 4.23 42,0 100
+e5_2s|question_user|parent_child|k5|Mali-Q09,success,7,different_numbers,1397,0 100
+e5_2s|question_user|parent_child|k7|Mali-Q09,success,7,different_numbers,1397,0 100
+e5_2s|question_user|fixed_w200_o40|k5|Mali-Q14,success,1,,,
+e5_2s|question_user|fixed_w200_o40|k7|Mali-Q14,success,1,,,
+e5_2s|question_user|heading|k3|Mali-Q14,success,1,different_numbers,50,120 175 176 20
+e5_2s|question_user|fixed_w200_o40|k7|Mali-Q16,success,1,additional_numbers_check,,1405 200 21 4.23e+09 8.46e+11
+e5_2s|question_user|fixed_w400_o80|k3|Mali-Q20,success,0,additional_numbers_check,,1 2 3 70
+e5_2s|question_user|fixed_w400_o80|k5|Mali-Q20,success,0,additional_numbers_check,,1 2
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q20,success,0,additional_numbers_check,,1 2 3
+e5_2s|question_user|fixed_w200_o40|k5|Mali-Q21,success,0,,,
+e5_2s|question_user|fixed_w200_o40|k7|Mali-Q21,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k5|Mali-Q21,success,0,additional_numbers_check,,50
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q21,success,0,additional_numbers_check,,49 50
+e5_2s|question_user|heading|k5|Mali-Q21,success,0,additional_numbers_check,,50
+e5_2s|question_user|heading|k7|Mali-Q21,success,0,additional_numbers_check,,50
+e5_2s|question_user|parent_child|k5|Mali-Q21,success,0,additional_numbers_check,,50
+e5_2s|question_user|parent_child|k7|Mali-Q21,success,0,additional_numbers_check,,50
+e5_2s|question_user|fixed_w200_o40|k7|Mali-Q23,success,0,additional_numbers_check,,4
+e5_2s|question_user|fixed_w400_o80|k3|Mali-Q23,success,0,additional_numbers_check,,1 32 4
+e5_2s|question_user|fixed_w400_o80|k5|Mali-Q23,success,0,additional_numbers_check,,2 32 4
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q23,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k3|Mali-Q24,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k5|Mali-Q24,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q24,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k5|Mali-Q25,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q25,success,0,additional_numbers_check,,58
+e5_2s|question_user|parent_child|k7|Mali-Q26,success,0,additional_numbers_check,,25
+e5_2s|question_user|fixed_w100_o20|k3|Mali-Q30,success,0,additional_numbers_check,,1 2
+e5_2s|question_user|fixed_w100_o20|k5|Mali-Q30,success,0,additional_numbers_check,,1 2 3
+e5_2s|question_user|fixed_w100_o20|k7|Mali-Q30,success,0,additional_numbers_check,,23
+e5_2s|question_user|fixed_w200_o40|k7|Mali-Q30,success,0,additional_numbers_check,,1 2 22 23 24 3
+e5_2s|question_user|heading|k3|Mali-Q30,success,0,,,
+e5_2s|question_user|heading|k5|Mali-Q30,success,0,additional_numbers_check,,19 20 21 22 23
+e5_2s|question_user|heading|k7|Mali-Q30,success,0,additional_numbers_check,,19 23 24
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q33,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q36,success,1,additional_numbers_check,,100
+e5_2s|question_user|fixed_w100_o20|k3|Mali-Q38,success,5,different_numbers,1 5 50 62,63 80
+e5_2s|question_user|fixed_w100_o20|k5|Mali-Q38,success,5,different_numbers,1 5 50 62,80
+e5_2s|question_user|fixed_w100_o20|k7|Mali-Q38,success,5,different_numbers,5 50 62,40
+e5_2s|question_user|fixed_w200_o40|k3|Mali-Q38,success,5,different_numbers,1 100 5 50 62,10 25
+e5_2s|question_user|fixed_w200_o40|k5|Mali-Q38,success,5,different_numbers,1 100 5 50 62,10
+e5_2s|question_user|heading|k3|Mali-Q38,success,5,reference_numbers_missing,1 100 5 50 62,
+e5_2s|question_user|parent_child|k3|Mali-Q38,success,5,different_numbers,1 100 5 50 62,1.5
+e5_2s|question_user|fixed_w100_o20|k3|Mali-Q40,not_found,0,,,
+e5_2s|question_user|fixed_w100_o20|k5|Mali-Q40,not_found,0,,,
+e5_2s|question_user|fixed_w100_o20|k7|Mali-Q40,not_found,0,,,
+e5_2s|question_user|fixed_w200_o40|k3|Mali-Q40,not_found,0,,,
+e5_2s|question_user|fixed_w200_o40|k5|Mali-Q40,not_found,0,,,
+e5_2s|question_user|fixed_w400_o80|k3|Mali-Q40,not_found,0,,,
+e5_2s|question_user|fixed_w400_o80|k5|Mali-Q40,not_found,0,,,
+e5_2s|question_user|fixed_w400_o80|k7|Mali-Q40,not_found,0,,,
+e5_2s|question_user|fixed_w100_o20|k3|FM-Q01,success,0,,,
+e5_2s|question_user|fixed_w100_o20|k5|FM-Q01,success,0,additional_numbers_check,,24 28 34 36
+e5_2s|question_user|fixed_w100_o20|k7|FM-Q01,success,0,additional_numbers_check,,12 24 36
+e5_2s|question_user|fixed_w200_o40|k7|FM-Q01,success,0,additional_numbers_check,,12 24 30 36 48 6
+e5_2s|question_user|parent_child|k3|FM-Q01,not_found,0,,,
+e5_2s|question_user|fixed_w100_o20|k3|FM-Q03,success,3,different_numbers,2.6,0.33
+e5_2s|question_user|fixed_w100_o20|k5|FM-Q03,success,3,reference_numbers_missing,2 6,
+e5_2s|question_user|fixed_w100_o20|k7|FM-Q03,success,3,different_numbers,2.6,33
+e5_2s|question_user|fixed_w200_o40|k3|FM-Q03,not_found,3,,2 2.6 6,
+e5_2s|question_user|fixed_w200_o40|k5|FM-Q03,success,3,reference_numbers_missing,2.6,
+e5_2s|question_user|fixed_w200_o40|k7|FM-Q03,success,3,reference_numbers_missing,2 6,
+e5_2s|question_user|fixed_w400_o80|k5|FM-Q03,success,3,different_numbers,2.6,0.33
+e5_2s|question_user|fixed_w400_o80|k7|FM-Q03,success,3,different_numbers,2.6,0.33
+e5_2s|question_user|parent_child|k5|FM-Q03,success,3,different_numbers,2.6,0.333
+e5_2s|question_user|parent_child|k7|FM-Q03,success,3,reference_numbers_missing,2.6,
+e5_2s|question_user|fixed_w100_o20|k3|FM-Q15,not_found,3,,70 73 75,
+e5_2s|question_user|fixed_w100_o20|k5|FM-Q15,success,3,reference_numbers_missing,70 73,
+e5_2s|question_user|fixed_w100_o20|k7|FM-Q15,success,3,different_numbers,70 73,4
+e5_2s|question_user|fixed_w200_o40|k3|FM-Q15,not_found,3,,70 73 75,
+e5_2s|question_user|heading|k3|FM-Q15,success,3,different_numbers,70 73 75,65
+e5_2s|question_user|parent_child|k5|FM-Q15,success,3,reference_numbers_missing,70 73,
+e5_2s|question_user|parent_child|k7|FM-Q15,success,3,reference_numbers_missing,70 73 75,
+e5_2s|question_user|fixed_w100_o20|k3|FM-Q16,success,1,reference_numbers_missing,1.5,
+e5_2s|question_user|fixed_w200_o40|k3|FM-Q18,success,1,reference_numbers_missing,30,
+e5_2s|question_user|fixed_w200_o40|k5|FM-Q18,success,1,,,
+e5_2s|question_user|fixed_w200_o40|k7|FM-Q18,success,1,,,
+e5_2s|question_user|fixed_w400_o80|k5|FM-Q18,success,1,additional_numbers_check,,2.5
+e5_2s|question_user|fixed_w400_o80|k7|FM-Q18,success,1,reference_numbers_missing,30,
+e5_2s|question_user|fixed_w200_o40|k3|FM-Q20,success,4,different_numbers,1398 6,1
+e5_2s|question_user|fixed_w100_o20|k3|FM-Q22,success,0,,,
+e5_2s|question_user|fixed_w100_o20|k5|FM-Q22,success,0,,,
+e5_2s|question_user|fixed_w100_o20|k7|FM-Q22,success,0,,,
+e5_2s|question_user|fixed_w200_o40|k5|FM-Q22,success,0,,,
+e5_2s|question_user|fixed_w200_o40|k7|FM-Q22,success,0,additional_numbers_check,,3
+e5_2s|question_user|fixed_w400_o80|k3|FM-Q22,success,0,additional_numbers_check,,17 3
+e5_2s|question_user|fixed_w400_o80|k5|FM-Q22,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k7|FM-Q22,success,0,additional_numbers_check,,17 6
+e5_2s|question_user|parent_child|k7|FM-Q27,success,0,,,
+e5_2s|question_user|fixed_w200_o40|k7|FM-Q28,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k3|FM-Q28,success,0,additional_numbers_check,,3
+e5_2s|question_user|fixed_w400_o80|k5|FM-Q28,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k7|FM-Q28,success,0,,,
+e5_2s|question_user|fixed_w100_o20|k3|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w100_o20|k5|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w100_o20|k7|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w200_o40|k3|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w200_o40|k5|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w200_o40|k7|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w400_o80|k3|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w400_o80|k5|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w400_o80|k7|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|heading|k3|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|heading|k5|FM-Q31,success,4,additional_numbers_check,,0.2 846
+e5_2s|question_user|heading|k7|FM-Q31,success,4,additional_numbers_check,,0.2 846
+e5_2s|question_user|parent_child|k3|FM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|parent_child|k5|FM-Q31,success,4,,,
+e5_2s|question_user|parent_child|k7|FM-Q31,success,4,additional_numbers_check,,0.2 846
+e5_2s|question_user|fixed_w200_o40|k3|FM-Q36,success,3,additional_numbers_check,,1 2 3 4
+e5_2s|question_user|fixed_w200_o40|k5|FM-Q36,success,3,different_numbers,70 85,1 2 3 4 6
+e5_2s|question_user|fixed_w200_o40|k7|FM-Q36,success,3,additional_numbers_check,,1 2 3 4 6
+e5_2s|question_user|fixed_w400_o80|k3|FM-Q36,success,3,reference_numbers_missing,5 70 85,
+e5_2s|question_user|fixed_w400_o80|k5|FM-Q36,success,3,different_numbers,5 70 85,1 2 3 4
+e5_2s|question_user|fixed_w400_o80|k7|FM-Q36,success,3,reference_numbers_missing,5 70 85,
+e5_2s|question_user|parent_child|k7|FM-Q36,success,3,reference_numbers_missing,5 70 85,
+e5_2s|question_user|fixed_w100_o20|k5|FM-Q38,success,1,different_numbers,1,4
+e5_2s|question_user|fixed_w100_o20|k7|FM-Q38,success,1,different_numbers,1,20 4
+e5_2s|question_user|fixed_w200_o40|k5|FM-Q38,success,1,different_numbers,1,4
+e5_2s|question_user|fixed_w200_o40|k7|FM-Q38,success,1,different_numbers,1,12 2 4
+e5_2s|question_user|fixed_w400_o80|k3|FM-Q38,not_found,1,,1,
+e5_2s|question_user|fixed_w400_o80|k5|FM-Q38,not_found,1,,1,
+e5_2s|question_user|fixed_w400_o80|k7|FM-Q38,success,1,different_numbers,1,22 30 8
+e5_2s|question_user|heading|k3|FM-Q38,not_found,1,,1,
+e5_2s|question_user|heading|k5|FM-Q38,not_found,1,,1,
+e5_2s|question_user|heading|k7|FM-Q38,not_found,1,,1,
+e5_2s|question_user|parent_child|k3|FM-Q38,not_found,1,,1,
+e5_2s|question_user|parent_child|k5|FM-Q38,not_found,1,,1,
+e5_2s|question_user|parent_child|k7|FM-Q38,not_found,1,,1,
+e5_2s|question_user|fixed_w400_o80|k3|FM-Q39,not_found,2,,3 55,
+e5_2s|question_user|fixed_w400_o80|k5|FM-Q39,not_found,2,,3 55,
+e5_2s|question_user|fixed_w400_o80|k7|FM-Q39,not_found,2,,3 55,
+e5_2s|question_user|fixed_w100_o20|k3|NoFM-Q01,success,2,reference_numbers_missing,5,
+e5_2s|question_user|fixed_w100_o20|k5|NoFM-Q01,success,2,,,
+e5_2s|question_user|fixed_w100_o20|k7|NoFM-Q01,success,2,reference_numbers_missing,5,
+e5_2s|question_user|fixed_w200_o40|k3|NoFM-Q01,success,2,,,
+e5_2s|question_user|fixed_w400_o80|k3|NoFM-Q01,not_found,2,,40 5,
+e5_2s|question_user|fixed_w400_o80|k5|NoFM-Q01,success,2,reference_numbers_missing,5,
+e5_2s|question_user|fixed_w400_o80|k7|NoFM-Q01,success,2,different_numbers,5,21
+e5_2s|question_user|heading|k3|NoFM-Q10,success,3,reference_numbers_missing,0.8 80,
+e5_2s|question_user|heading|k5|NoFM-Q10,success,3,reference_numbers_missing,0.8 80,
+e5_2s|question_user|heading|k7|NoFM-Q10,success,3,additional_numbers_check,,0 32 72 8
+e5_2s|question_user|fixed_w200_o40|k5|NoFM-Q12,success,3,different_numbers,10 2.5,120 2 5 54
+e5_2s|question_user|fixed_w200_o40|k7|NoFM-Q12,success,3,different_numbers,10 2.5,120 2 5
+e5_2s|question_user|heading|k3|NoFM-Q12,success,3,different_numbers,2.5,2 40 5
+e5_2s|question_user|parent_child|k3|NoFM-Q12,success,3,different_numbers,2.5,12 2 5
+e5_2s|question_user|fixed_w200_o40|k3|NoFM-Q19,success,4,reference_numbers_missing,2 3 4 80,
+e5_2s|question_user|fixed_w400_o80|k3|NoFM-Q20,success,0,additional_numbers_check,,1 2
+e5_2s|question_user|fixed_w400_o80|k5|NoFM-Q20,success,0,,,
+e5_2s|question_user|fixed_w400_o80|k7|NoFM-Q20,success,0,additional_numbers_check,,15 65 75 85
+e5_2s|question_user|fixed_w200_o40|k7|NoFM-Q21,success,5,different_numbers,1 1403,15 37
+e5_2s|question_user|fixed_w400_o80|k7|NoFM-Q28,success,4,,,
+e5_2s|question_user|fixed_w200_o40|k7|NoFM-Q29,success,4,different_numbers,20 70,22 73
+e5_2s|question_user|fixed_w400_o80|k7|NoFM-Q29,success,4,different_numbers,20 70,22 73
+e5_2s|question_user|fixed_w200_o40|k7|NoFM-Q30,success,4,different_numbers,40,1 1403
+e5_2s|question_user|fixed_w400_o80|k3|NoFM-Q30,success,4,different_numbers,20,1403
+e5_2s|question_user|fixed_w400_o80|k5|NoFM-Q30,success,4,different_numbers,20 40 42,1403
+e5_2s|question_user|fixed_w400_o80|k7|NoFM-Q30,success,4,different_numbers,20 40 42,1 1403
+e5_2s|question_user|heading|k7|NoFM-Q30,success,4,different_numbers,40 42,1 1403 2
+e5_2s|question_user|fixed_w100_o20|k3|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w100_o20|k5|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w100_o20|k7|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w200_o40|k3|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w200_o40|k5|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w200_o40|k7|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w400_o80|k3|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w400_o80|k5|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|fixed_w400_o80|k7|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|heading|k3|NoFM-Q31,not_found,4,,1405 20 4.23e+09 8.46e+08,
+e5_2s|question_user|heading|k5|NoFM-Q31,success,4,different_numbers,20,0.2 105 80
+e5_2s|question_user|heading|k7|NoFM-Q31,success,4,different_numbers,20,105 22
+e5_2s|question_user|parent_child|k3|NoFM-Q31,success,4,different_numbers,20,0.2 105
+e5_2s|question_user|parent_child|k5|NoFM-Q31,success,4,additional_numbers_check,,0.2
+e5_2s|question_user|parent_child|k7|NoFM-Q31,success,4,additional_numbers_check,,0.2
+e5_2s|question_user|fixed_w100_o20|k3|NoFM-Q35,not_found,0,,,
+e5_2s|question_user|fixed_w100_o20|k5|NoFM-Q35,success,0,,,
+e5_2s|question_user|fixed_w100_o20|k7|NoFM-Q35,not_found,0,,,
+e5_2s|question_user|fixed_w200_o40|k3|NoFM-Q35,not_found,0,,,
+e5_2s|question_user|fixed_w200_o40|k5|NoFM-Q35,not_found,0,,,
+e5_2s|question_user|fixed_w200_o40|k7|NoFM-Q35,success,0,additional_numbers_check,,115
+e5_2s|question_user|fixed_w400_o80|k3|NoFM-Q35,not_found,0,,,
+e5_2s|question_user|heading|k3|NoFM-Q35,success,0,,,
+e5_2s|question_user|parent_child|k3|NoFM-Q35,success,0,,,
+e5_2s|question_user|parent_child|k5|NoFM-Q35,success,0,,,
+e5_2s|question_user|parent_child|k7|NoFM-Q35,success,0,additional_numbers_check,,115
+e5_2s|question_user|fixed_w100_o20|k3|NoFM-Q36,not_found,2,,2.5 30,
+e5_2s|question_user|fixed_w100_o20|k5|NoFM-Q36,not_found,2,,2.5 30,
+e5_2s|question_user|fixed_w100_o20|k7|NoFM-Q36,not_found,2,,2.5 30,
+e5_2s|question_user|heading|k3|NoFM-Q36,success,2,different_numbers,2.5 30,2 5
+e5_2s|question_user|heading|k5|NoFM-Q36,success,2,reference_numbers_missing,2.5 30,
+e5_2s|question_user|parent_child|k3|NoFM-Q36,success,2,different_numbers,2.5,10 2 4.8 5
+e5_2s|question_user|parent_child|k5|NoFM-Q36,success,2,different_numbers,2.5,10 2 5
+e5_2s|question_user|parent_child|k7|NoFM-Q36,success,2,different_numbers,2.5 30,10 2 4.8 5
+e5_2s|question_user|parent_child|k3|NoFM-Q37,success,0,,,
+e5_2s|question_user|fixed_w100_o20|k3|NoFM-Q38,not_found,0,,,
