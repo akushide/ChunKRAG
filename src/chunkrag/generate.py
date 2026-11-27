@@ -184,6 +184,13 @@ def run(a, client=None, sleep=time.sleep, log=print):
     ks = [int(k) for k in a.ks.split(",")]
     strategies = a.strategies.split(",") if a.strategies else None
     qids = set(a.qids.split(",")) if a.qids else None
+    same = {}
+    if getattr(a, "skip_same_as", None):
+        with open(a.skip_same_as, encoding="utf-8") as f:
+            for line in f:
+                o = json.loads(line)
+                for kk, v in o.get("chunks_by_k", {}).items():
+                    same[(o["qid"], o["strategy"], kk)] = [c["id"] for c in v]
     n_new = 0
     for q, r, k in load_cases(a.retrieval, a.gold, ks, strategies, qids):
         case_id = f"{r['retriever']}|{r['field']}|{r['strategy']}|k{k}|{q['id']}"
@@ -194,6 +201,8 @@ def run(a, client=None, sleep=time.sleep, log=print):
         chunks = r.get("chunks_by_k", {}).get(str(k)) or r["chunks"][:k]
         if getattr(a, "changed_only", False) and not r.get("two_stage", {}).get(str(k), {}).get("changed", True):
             continue
+        if same.get((q["id"], r["strategy"], str(k))) == [c["id"] for c in chunks]:
+            continue   # identical context in an earlier two-stage version: its answer is reused
         t0 = time.time()
         ans, meta, ctx_len = gen.answer(q[r["field"]], chunks, K_DEPTH[k])
         append(a.out, {
@@ -229,6 +238,8 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0, help="stop after N new rows (trial runs)")
     ap.add_argument("--changed-only", action="store_true",
                     help="two-stage dumps: generate only cases whose context differs from stage 1")
+    ap.add_argument("--skip-same-as", default=None,
+                    help="another two-stage dump: skip cases whose final context is identical there")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between cases")
     ap.add_argument("--show-prompt", action="store_true", help="print the adapted system prompt and exit")
     a = ap.parse_args(argv)

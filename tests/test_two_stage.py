@@ -65,6 +65,16 @@ class TestTwoStage(unittest.TestCase):
         final, _ = two_stage(ranked, 1, "استاد در ۱۴۰۵", lambda d, anc: extra[d])
         self.assertEqual([c["id"] for c in final], ["a"])
 
+    def test_protect_anchors_keeps_referring_chunk(self):
+        ranked = [ch("a", "FM"), ch("b", "FM"),
+                  ch("r", "FM", "بیست درصد نصاب معاملات کوچک مصوب هیئت‌وزیران")]
+        nesab = ch("n1", "Nesab1405")
+        best = lambda d, anc: nesab if d == "Nesab1405" else None
+        v1, _ = two_stage(ranked, 3, "کمک‌هزینهٔ ازدواج", best)
+        self.assertEqual([c["id"] for c in v1], ["a", "b", "n1"])        # v1 drops the referring chunk
+        v2, _ = two_stage(ranked, 3, "کمک‌هزینهٔ ازدواج", best, protect_anchors=True)
+        self.assertEqual([c["id"] for c in v2], ["a", "r", "n1"])
+
 
 if __name__ == "__main__":
     unittest.main()

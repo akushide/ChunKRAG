@@ -113,6 +113,18 @@ python -m chunkrag.judge llm --prefix out/judge/e5_2s_question_user
 python -m chunkrag.judge llm --prefix out/judge/e5_2s_question_user --model qwen/qwen3.8-27b --tag qwen
 ```
 
+v2 (28 Nov, `--protect-anchors`, see docs/analysis_plan.md) never drops the chunk that named the
+added document; only cases whose context differs from v1 are regenerated:
+
+```bash
+python -m chunkrag.two_stage --retriever e5 --field question_user --emb out/emb --protect-anchors \
+    --suffix _2s2 --dump out/retrieval/e5_question_user_2s2.jsonl --out reports/two_stage_e5_v2
+python -m chunkrag.generate --retrieval out/retrieval/e5_question_user_2s2.jsonl --changed-only \
+    --skip-same-as out/retrieval/e5_question_user_2s.jsonl --out out/answers/e5_2s2_question_user.csv
+# judge prepare / numeric / llm / llm --tag qwen with prefix out/judge/e5_2s2_question_user, then
+python tools/two_stage_analysis.py --v2
+```
+
 ## Gold set versions
 
 `gold/gold_v1.json` is the reviewed set the main generation run started from. `gold/gold_v2.json`

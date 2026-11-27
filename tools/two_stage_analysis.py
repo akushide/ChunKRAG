@@ -1,7 +1,8 @@
 """Answer-level analysis of the two-stage retrieval experiment (exploratory; docs/analysis_plan.md,
 amendment of 27 Nov).
 
-    python tools/two_stage_analysis.py      # -> reports/two_stage_analysis.md / .json
+    python tools/two_stage_analysis.py          # v1 -> reports/two_stage_analysis.md / .json
+    python tools/two_stage_analysis.py --v2     # v2 (--protect-anchors) -> reports/two_stage_analysis_v2.*
 
 The two-stage answer set is the one-stage set with the changed cases swapped in (their new answers
 and judgments); unchanged cases keep their one-stage answers, which is exactly what a two-stage
@@ -41,10 +42,36 @@ def read(path):
 A1 = read(P("out", "answers", "e5_question_user.csv"))
 J1 = {"gpt": read(P("out", "judge", "e5_question_user_llm.csv")),
       "qwen": read(P("out", "judge", "e5_question_user_llm_qwen.csv"))}
-A2c = read(P("out", "answers", "e5_2s_question_user.csv"))
-J2c = {"gpt": read(P("out", "judge", "e5_2s_question_user_llm.csv")),
-       "qwen": read(P("out", "judge", "e5_2s_question_user_llm_qwen.csv"))}
-missing = [c for c in A2c if any(c not in J2c[j] for j in J2c)]
+V2 = "--v2" in sys.argv     # v2 = --protect-anchors (28 Nov); v1 cases with an identical context are reused
+TAG = "2s2" if V2 else "2s"
+
+
+def finals(path):
+    """(qid, strategy, k) -> (changed, final chunk ids) from a two-stage dump."""
+    out = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            o = json.loads(line)
+            for k, v in o["chunks_by_k"].items():
+                out[f"{o['field']}|{o['strategy']}|k{k}|{o['qid']}"] = (o["two_stage"][k]["changed"], [c["id"] for c in v])
+    return out
+
+
+def judged(tag):
+    return (read(P("out", "answers", f"e5_{tag}_question_user.csv")),
+            {"gpt": read(P("out", "judge", f"e5_{tag}_question_user_llm.csv")),
+             "qwen": read(P("out", "judge", f"e5_{tag}_question_user_llm_qwen.csv"))})
+
+
+A2c, J2c = judged("2s")
+if V2:
+    f1, f2 = finals(P("out", "retrieval", "e5_question_user_2s.jsonl")), finals(P("out", "retrieval", "e5_question_user_2s2.jsonl"))
+    An, Jn = judged("2s2")
+    reuse = {c for c, (ch, ids) in f2.items() if ch and f1[c] == (True, ids)}
+    A2c = {c: (A2c[c] if c in reuse else An.get(c)) for c, (ch, _) in f2.items() if ch}
+    J2c = {j: {c: (J2c[j][c] if c in reuse else Jn[j].get(c)) for c in A2c} for j in J2c}
+    A2c = {c: v for c, v in A2c.items() if v is not None} | {c: None for c in A2c if A2c[c] is None}
+missing = [c for c in A2c if A2c[c] is None or any(J2c[j].get(c) is None for j in J2c)]
 if missing and "--partial" not in sys.argv:
     raise SystemExit(f"{len(missing)} changed cases are not judged yet by both judges (use --partial to preview)")
 CHANGED = [c for c in A2c if c not in missing]
@@ -116,7 +143,7 @@ def boot(grp, sel=lambda c: True):
 
 
 R = {"changed": len(CHANGED), "missing": len(missing)}
-md = ["# بازیابی دومرحله‌ای — تحلیل پاسخ‌ها (اکتشافی)", "",
+md = ["# بازیابی دومرحله‌ای — تحلیل پاسخ‌ها (اکتشافی" + ("، نسخهٔ ۲: حفظ چانک ارجاع‌دهنده" if V2 else "، نسخهٔ ۱") + ")", "",
       f"حالت‌های تغییرکرده: {fa(len(CHANGED))} از {fa(len(A2c))}" + (f" (پیش‌نمایش؛ {fa(len(missing))} حالت هنوز داوری نشده)"
                                                                 if missing else "") +
       ". حالت‌های بدون تغییر همان پاسخ یک‌مرحله‌ای را نگه می‌دارند. سهم‌ها با نرخ‌های الگوی ۲۶ نوامبر واسنجی شده‌اند.", ""]
@@ -167,6 +194,6 @@ for c in sorted(c for c in CHANGED if group(c) == "cross" and A1[c]["status"] !=
     md.append(f"- {c}: پاسخ قبلی «{lab(c, 1)}»؛ مراجع قبلی {A1[c]['chunk_refs'][:120]} → جدید {A2[c]['chunk_refs'][:120]}")
 
 os.makedirs(P("reports"), exist_ok=True)
-open(P("reports", "two_stage_analysis.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
-json.dump(R, open(P("reports", "two_stage_analysis.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+open(P("reports", f"two_stage_analysis{'_v2' if V2 else ''}.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+json.dump(R, open(P("reports", f"two_stage_analysis{'_v2' if V2 else ''}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("\n".join(md))

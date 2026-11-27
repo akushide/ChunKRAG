@@ -90,3 +90,12 @@ A second-stage, document-aware retrieval (`src/chunkrag/two_stage.py`) is tested
   single-document questions, paired with the one-stage results, with a cluster bootstrap over
   questions. With n = 8 the cross-document result is descriptive; the main claim of the paper does
   not depend on it.
+
+### Addendum, 2026-11-28: two-stage v2 (after seeing v1 answers)
+
+v1 replaces the lowest-ranked stage-1 chunk, which in 37 of 1,800 cases (5 cross-document) was the
+very chunk that named the added document (e.g. FM-Q31: the decree was added but article 105, "20% of
+the small-transaction threshold", was dropped, and the model abstained). v2 (`--protect-anchors`)
+never replaces an anchor chunk and replaces the lowest-ranked other chunk instead. This change was
+made after seeing v1's answers; both versions are reported. Only v2 cases whose context differs from
+v1 are regenerated; the others reuse v1's answers and judgments.

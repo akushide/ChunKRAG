@@ -132,7 +132,7 @@ class Index:
         return self.item_of[idx[0]]
 
 
-def two_stage(ranked, k, question, best_in_doc, max_add=MAX_ADD):
+def two_stage(ranked, k, question, best_in_doc, max_add=MAX_ADD, protect_anchors=False):
     """ranked: stage-1 items (whole corpus); best_in_doc(doc, anchor) -> item or None.
 
     -> (final top-k, info). Needed documents come from the question (route) and from explicit
@@ -160,8 +160,16 @@ def two_stage(ranked, k, question, best_in_doc, max_add=MAX_ADD):
         if c is not None and c["id"] not in taken:
             taken.add(c["id"])
             adds.append(c)
-    adds = adds[:min(max_add, k - 1)]
-    final = base[:k - len(adds)] + adds
+    if protect_anchors:
+        # v2 (28 Nov): never drop a chunk that motivated an addition; replace the lowest-ranked others
+        keep = {anchors[d]["id"] for d in anchors if anchors[d] is not None}
+        droppable = [c for c in reversed(base) if c["id"] not in keep]
+        adds = adds[:min(max_add, len(droppable), k - 1)]
+        drop = {c["id"] for c in droppable[:len(adds)]}
+        final = [c for c in base if c["id"] not in drop] + adds
+    else:
+        adds = adds[:min(max_add, k - 1)]
+        final = base[:k - len(adds)] + adds
     return final, {"xref": xref, "route": route, "added": [c["doc_id"] for c in adds],
                    "changed": [c["id"] for c in final] != [c["id"] for c in base]}
 
@@ -189,7 +197,8 @@ def run(a):
             by_k, info_k = {}, {}
             for k in KS:
                 final, info = two_stage(ranking[q["id"]], k, q[a.field],
-                                        lambda d, anc, q=q: index.best_in_doc(q, d, anc))
+                                        lambda d, anc, q=q: index.best_in_doc(q, d, anc),
+                                        protect_anchors=a.protect_anchors)
                 by_k[str(k)], info_k[str(k)] = final, info
                 if q in ans:
                     gold = {art(r) for r in q["refs"]}
@@ -211,7 +220,7 @@ def run(a):
             if a.dump:
                 with open(a.dump, "a", encoding="utf-8") as f:
                     f.write(json.dumps({
-                        "qid": q["id"], "strategy": s, "field": a.field, "retriever": a.retriever + "_2s",
+                        "qid": q["id"], "strategy": s, "field": a.field, "retriever": a.retriever + a.suffix,
                         "chunks": [slim(c) for c in ranking[q["id"]][:max(KS)]],
                         "chunks_by_k": {k: [slim(c) for c in v] for k, v in by_k.items()},
                         "two_stage": info_k}, ensure_ascii=False) + "\n")
@@ -260,6 +269,9 @@ def main(argv=None):
     ap.add_argument("--emb", default="out/emb")
     ap.add_argument("--dump", help="write final contexts here (.jsonl, overwritten)")
     ap.add_argument("--out", default="reports/two_stage_e5")
+    ap.add_argument("--suffix", default="_2s", help="appended to the retriever name in the dump (case ids)")
+    ap.add_argument("--protect-anchors", action="store_true",
+                    help="v2: never replace the stage-1 chunk that names the added document (or the route anchor)")
     run(ap.parse_args(argv))
 
 
