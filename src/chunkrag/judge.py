@@ -89,7 +89,8 @@ def prepare(a):
     for path in a.retrieval:
         with open(path, encoding="utf-8") as f:
             for line in f:
-                for c in json.loads(line)["chunks"]:
+                r = json.loads(line)
+                for c in r["chunks"] + [c for v in r.get("chunks_by_k", {}).values() for c in v]:
                     texts[c["id"]] = c["text"]
     gold = {}
     if a.gold:
