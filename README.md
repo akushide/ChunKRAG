@@ -95,6 +95,24 @@ python -m chunkrag.judge nli --prefix out/judge/e5_question_user --nli-model C:/
 All long runs append to CSV and resume when rerun. Every answer row logs the chunk ids, the
 prompt sha256, the sha256 of the M19 helper code it ran, tokens, latency and the key slot used.
 
+## Two-stage retrieval for cross-document questions (exploratory, 27 Nov)
+
+`chunkrag.two_stage` adds a document-aware second stage to the same E5 retrieval (rules and
+rationale in its docstring and in docs/analysis_plan.md). It needs only the existing `out/emb`
+vectors (no new encoding, no API calls). Only cases whose context changes are regenerated:
+
+```bash
+python -m chunkrag.two_stage --retriever e5 --field question_user --emb out/emb \
+    --dump out/retrieval/e5_question_user_2s.jsonl --out reports/two_stage_e5
+python -m chunkrag.generate --retrieval out/retrieval/e5_question_user_2s.jsonl --changed-only \
+    --out out/answers/e5_2s_question_user.csv
+python -m chunkrag.judge prepare --answers out/answers/e5_2s_question_user.csv \
+    --retrieval out/retrieval/e5_question_user_2s.jsonl --gold gold/gold_v2.json --out out/judge/e5_2s_question_user
+python -m chunkrag.judge numeric --prefix out/judge/e5_2s_question_user
+python -m chunkrag.judge llm --prefix out/judge/e5_2s_question_user
+python -m chunkrag.judge llm --prefix out/judge/e5_2s_question_user --model qwen/qwen3.8-27b --tag qwen
+```
+
 ## Gold set versions
 
 `gold/gold_v1.json` is the reviewed set the main generation run started from. `gold/gold_v2.json`

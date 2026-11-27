@@ -12,7 +12,8 @@ helpers are executed from the pinned M19 file (see m19.py). The system prompt is
 prompt with two edits only: the domain sentence, and one sentence specific to building
 inspection removed. The exact prompt and its sha256 are logged with every row.
 
-Contexts are fixed in advance: each case uses the top-k chunks stored by retrieval_eval --dump.
+Contexts are fixed in advance: each case uses the top-k chunks stored by retrieval_eval --dump
+(or, for two_stage dumps, the final list stored per k in `chunks_by_k`).
 Rows are appended to a CSV as soon as they are produced; rerunning the same command resumes.
 Loop order is question -> strategy -> k, so a partial run holds complete blocks per question.
 """
@@ -190,7 +191,9 @@ def run(a, client=None, sleep=time.sleep, log=print):
             continue
         if a.limit and n_new >= a.limit:
             break
-        chunks = r["chunks"][:k]
+        chunks = r.get("chunks_by_k", {}).get(str(k)) or r["chunks"][:k]
+        if getattr(a, "changed_only", False) and not r.get("two_stage", {}).get(str(k), {}).get("changed", True):
+            continue
         t0 = time.time()
         ans, meta, ctx_len = gen.answer(q[r["field"]], chunks, K_DEPTH[k])
         append(a.out, {
@@ -224,6 +227,8 @@ def main(argv=None):
     ap.add_argument("--strategies", default="", help="comma list; default all")
     ap.add_argument("--qids", default="", help="comma list of question ids; default all")
     ap.add_argument("--limit", type=int, default=0, help="stop after N new rows (trial runs)")
+    ap.add_argument("--changed-only", action="store_true",
+                    help="two-stage dumps: generate only cases whose context differs from stage 1")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between cases")
     ap.add_argument("--show-prompt", action="store_true", help="print the adapted system prompt and exit")
     a = ap.parse_args(argv)

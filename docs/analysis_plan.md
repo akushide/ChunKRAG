@@ -70,3 +70,23 @@ confirms as a human-judged error in only 18–19% of cases. Therefore:
   count as not correct. Shares of fully correct / incomplete / erroneous answers per strategy and k
   follow, with a bootstrap that resamples both the questions and the human sample. A check of whether
   the pattern rates differ by strategy and by bylaw is reported with it.
+
+## Amendment, 2026-11-27 (after the final analysis): two-stage retrieval, exploratory
+
+The final analysis left the 8 cross-document questions (Mali-Q08, Q09, Q38, FM-Q31, NoFM-Q31,
+Q35, Q36, Q37) as a known weakness: one-stage retrieval often finds only one of the two articles.
+A second-stage, document-aware retrieval (`src/chunkrag/two_stage.py`) is tested as an
+**exploratory** add-on, labelled as such in the paper:
+
+* The rules are written once and are identical for all 120 questions: explicit references to
+  another document in the stage-1 chunks (bylaw titles; the cabinet decree on transaction
+  thresholds), and the people named in the question (faculty → FM, staff → NoFM) or the decree
+  year. No LLM and no per-question tuning; k and the context budget stay fixed.
+* Retrieval outcomes: coverage of all gold articles (cross-document questions) and losses of gold
+  articles (the 104 single-document answerable questions, as a harm check).
+* Answer outcomes: only cases whose context changes are regenerated and judged with the same
+  generator and both LLM judges; unchanged cases reuse their answers. Shares are calibrated with
+  the 26 Nov pattern rates (no new human labels), reported separately for cross- and
+  single-document questions, paired with the one-stage results, with a cluster bootstrap over
+  questions. With n = 8 the cross-document result is descriptive; the main claim of the paper does
+  not depend on it.
