@@ -48,10 +48,15 @@ class TestIndex(Fixture):
         self.assertEqual([c["id"] for c in final], ["p1", "p3"])     # p2 replaced, anchor p1 kept
         self.assertEqual(added, ["Nesab1405"])
 
-    def test_domain_filter_and_no_second_stage(self):
-        final, added = self.index.search("پرسش", 2, docs={"FM"})
+    def test_domain_filter_still_adds_referenced_decree(self):
+        final, added = self.index.search("کمک‌هزینهٔ ازدواج", 2, docs={"FM"})
+        self.assertEqual([c["id"] for c in final], ["p1", "p3"])
+        self.assertEqual(added, ["Nesab1405"])
+        final, added = self.index.search("کمک‌هزینهٔ ازدواج", 2, docs={"FM"}, second_stage=False)
         self.assertEqual([c["id"] for c in final], ["p1", "p2"])
-        self.assertEqual(added, [])
+
+    def test_prefix_stripped(self):
+        self.assertEqual(A.PREFIX.sub("", "• 👤 👤 آیا کارپرداز؟"), "آیا کارپرداز؟")
 
     def test_source_label(self):
         p = self.index.parents["p1"]

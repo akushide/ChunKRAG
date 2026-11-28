@@ -8,7 +8,8 @@ experiments already use (numpy, sentence-transformers, openai); there is nothing
 
 The answer path is the best configuration of the study: parent-child chunks (search the 90-word
 child, read the whole parent article), multilingual-e5-large over the four documents, the
-document-aware second stage v2 (src/chunkrag/two_stage.py, only when all documents are searched),
+document-aware second stage v2 (src/chunkrag/two_stage.py; when one bylaw is selected, stage 2 may
+still add the documents that bylaw explicitly defers to, i.e. the annual threshold decree),
 and generation with gpt-oss-120b through the M19 v24 prompt and context assembly (generate.py).
 Answer depth = k: Instant 3, Deep 5, Deeper 7 (as in the M19 platform).
 
@@ -40,6 +41,9 @@ DOMAINS = {"all": ("همهٔ اسناد", None), "Mali": ("مالی و معام�
 SHORT = {"Mali": "آیین‌نامهٔ مالی و معاملاتی", "FM": "آیین‌نامهٔ استخدامی هیئت علمی",
          "NoFM": "آیین‌نامهٔ استخدامی غیر هیئت علمی", "Nesab1405": "مصوبهٔ نصاب معاملات ۱۴۰۵"}
 NOT_FOUND = "پاسخ در اطلاعات موجود یافت نشد."
+# documents that the bylaws themselves defer to: stage 2 may add them even when one bylaw is selected
+REFERENCED = {"Nesab1405"}
+PREFIX = re.compile(r"^[\s•\-–—*👤🤖]+")
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 
@@ -86,9 +90,11 @@ class Index:
                 seen.add(c["parent_id"])
                 ranked.append(self.parents[c["parent_id"]])
 
+        allowed = None if not docs else set(docs) | REFERENCED
+
         def best_in_doc(doc, anchor):
             idx = self.by_doc.get(doc)
-            if not idx:
+            if not idx or (allowed is not None and doc not in allowed):
                 return None
             score = self.vecs[idx] @ qv
             if anchor is not None:
@@ -96,7 +102,7 @@ class Index:
                 score = score + self.vecs[idx] @ (av / np.linalg.norm(av))
             return self.parents[self.children[idx[int(np.argmax(score))]]["parent_id"]]
 
-        if second_stage and not docs:
+        if second_stage:
             final, info = two_stage(ranked, k, question, best_in_doc, protect_anchors=True)
             return final, info["added"]
         return ranked[:k], []
@@ -168,6 +174,7 @@ class App:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
     def ask(self, question, depth, domain):
+        question = PREFIX.sub("", question).strip()
         k, depth_name, depth_fa = DEPTHS.get(depth, DEPTHS["deep"])
         domain = domain if domain in DOMAINS else "all"
         t0 = time.time()

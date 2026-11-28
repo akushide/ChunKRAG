@@ -122,7 +122,7 @@ async function api(path, body) {
 }
 
 async function ask() {
-  const q = $("q").value.trim(); if (!q || S.busy) return;
+  const q = $("q").value.replace(/^[\s•\-–—*👤🤖]+/u, "").trim(); if (!q || S.busy) return;
   S.busy = true; $("send").disabled = true; $("q").value = "";
   add("user", "👤 " + esc(q));
   const wait = add("bot", '<span class="thinking">در حال جست‌وجو در آیین‌نامه‌ها و نوشتن پاسخ…</span>');
