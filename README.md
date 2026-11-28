@@ -143,6 +143,16 @@ The window opens at http://127.0.0.1:8765: domain filter, answer depth (Instant 
 Deeper k=7), source chips per answer (dashed = added by stage 2), stars and like/dislike. Every
 answer and rating is logged to out/assistant/log.jsonl.
 
+## Controlled timing benchmark
+
+20 gold questions x 5 strategies at k = 5 on the frozen contexts, sequential, rotating keys, with
+Groq's server-side timings; rate-limited or retried calls are excluded:
+
+```bash
+python tools/timing_bench.py run --keys-file Keys.env      # ~100 calls, ~20 min, resumable
+python tools/timing_bench.py report                        # -> reports/timing_bench.md
+```
+
 ## Gold set versions
 
 `gold/gold_v1.json` is the reviewed set the main generation run started from. `gold/gold_v2.json`
