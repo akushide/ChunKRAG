@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دستیار هوشمند آیین‌نامه‌های دانشگاه ملی مهارت</title>
+<style>
+  :root { --red:#9b2f1f; --red2:#7d2416; --bg:#faf7f4; --side:#f6efe9; --line:#e6ddd5; --ink:#1f1f1f; --ink2:#666;
+          --user:#eef3fb; --bot:#eef7ee; --botline:#cfe5cf; --chip:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Vazirmatn, "Segoe UI", Tahoma, "DejaVu Sans", sans-serif; background:#ece7e2; color:var(--ink); }
+  .win { max-width:1180px; margin:18px auto; background:#fff; border-radius:12px; overflow:hidden;
+         box-shadow:0 6px 24px rgba(0,0,0,.12); display:flex; flex-direction:column; height:calc(100vh - 36px); min-height:620px; }
+  header { background:var(--red); color:#fff; padding:14px 22px; display:flex; align-items:center; gap:12px; }
+  header .logo { width:34px; height:34px; border-radius:8px; background:#fff; color:var(--red); display:grid; place-items:center; font-weight:700; }
+  header h1 { font-size:18px; margin:0; font-weight:700; }
+  header .sub { font-size:12px; opacity:.85; margin-right:auto; }
+  .body { flex:1; display:flex; min-height:0; }
+  aside { width:250px; background:var(--side); border-left:1px solid var(--line); padding:18px 16px; overflow:auto; }
+  aside h3 { font-size:13px; margin:0 0 10px; color:var(--ink); }
+  .dom { display:block; width:100%; text-align:center; padding:8px; margin-bottom:8px; border:1px solid #d9cbc0; border-radius:8px;
+         background:#fff; cursor:pointer; font:inherit; font-size:13px; color:var(--ink); }
+  .dom.on { background:var(--red); border-color:var(--red); color:#fff; }
+  .recent { margin-top:22px; font-size:12.5px; color:var(--ink2); }
+  .recent a { display:block; color:var(--ink2); text-decoration:none; padding:4px 0; cursor:pointer; }
+  .recent a:hover { color:var(--red); }
+  main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  #chat { flex:1; overflow:auto; padding:22px 26px; background:var(--bg); }
+  .msg { max-width:88%; margin-bottom:16px; padding:12px 16px; border-radius:12px; line-height:1.9; font-size:14.5px; }
+  .user { background:var(--user); margin-left:auto; border-bottom-right-radius:4px; }
+  .bot { background:var(--bot); border:1px solid var(--botline); margin-right:0; border-bottom-left-radius:4px; }
+  .bot .who { font-weight:700; color:#2e6b2e; }
+  .bot p { margin:.3em 0; } .bot ul,.bot ol { margin:.3em 1.4em .3em 0; padding:0; }
+  .bot table { border-collapse:collapse; margin:.5em 0; font-size:13px; } .bot td,.bot th { border:1px solid #cfd8cf; padding:3px 8px; }
+  .srcs { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12.5px; }
+  .srcs b { color:var(--ink2); font-weight:600; margin-left:4px; }
+  .chip { background:var(--chip); border:1px solid #d9c6b9; border-radius:999px; padding:3px 10px; color:#5b3a2c; }
+  .chip.added { border-style:dashed; }
+  .meta { margin-top:8px; display:flex; gap:14px; align-items:center; font-size:12px; color:var(--ink2); }
+  .stars span { cursor:pointer; color:#c9c9c9; font-size:16px; } .stars span.on { color:#f2a600; }
+  .meta button { border:0; background:none; cursor:pointer; font-size:15px; opacity:.6; } .meta button.on { opacity:1; }
+  .thinking { color:var(--ink2); font-size:13px; }
+  .bar { border-top:1px solid var(--line); padding:12px 22px 16px; background:#fff; }
+  .depth { display:flex; gap:8px; align-items:center; font-size:13px; margin-bottom:10px; }
+  .depth b { margin-left:6px; }
+  .dp { border:1px solid #d9cbc0; background:#fff; border-radius:999px; padding:5px 16px; cursor:pointer; font:inherit; font-size:13px; }
+  .dp.on { background:var(--red); color:#fff; border-color:var(--red); }
+  .dp small { opacity:.7; margin-right:4px; }
+  .row { display:flex; gap:10px; }
+  textarea { flex:1; resize:none; height:46px; border:1px solid #d9cbc0; border-radius:10px; padding:11px 14px; font:inherit; font-size:14px; }
+  .send { background:var(--red); color:#fff; border:0; border-radius:10px; padding:0 26px; font:inherit; font-weight:700; cursor:pointer; }
+  .send:disabled { opacity:.5; }
+  footer { font-size:11.5px; color:var(--ink2); padding:6px 22px 8px; background:#fff; border-top:1px solid var(--line); }
+  .err { color:#b42318; }
+</style>
+</head>
+<body>
+<div class="win">
+  <header>
+    <div class="logo">م</div>
+    <h1>دستیار هوشمند آیین‌نامه‌های دانشگاه ملی مهارت</h1>
+    <div class="sub">پاسخ فقط از متن رسمی آیین‌نامه‌ها، همراه با منبع</div>
+  </header>
+  <div class="body">
+    <main>
+      <div id="chat"></div>
+      <div class="bar">
+        <div class="depth"><b>عمق پاسخ:</b><span id="depths"></span></div>
+        <div class="row">
+          <textarea id="q" placeholder="پرسش خود را دربارهٔ آیین‌نامه‌ها بنویسید..."></textarea>
+          <button class="send" id="send">ارسال</button>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <h3>حوزه</h3>
+      <div id="domains"></div>
+      <div class="recent"><h3>پرسش‌های اخیر</h3><div id="recent"></div></div>
+    </aside>
+  </div>
+  <footer id="foot">چانکینگ والد و فرزند · بازیابی multilingual-e5-large · مرحلهٔ دوم سندمحور · مدل gpt-oss-120b</footer>
+</div>
+<script>
+const S = { domain: "all", depth: "deep", busy: false };
+const $ = (id) => document.getElementById(id);
+const fa = (s) => String(s).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+function md(text) {            // small Markdown subset: headings, bold, lists, tables, paragraphs
+  const lines = esc(text).split(/\n/); let out = "", list = null, table = [];
+  const inline = (s) => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const flushT = () => { if (!table.length) return; out += "<table>" + table.filter(r => !/^\s*\|?\s*-{2,}/.test(r)).map(r =>
+      "<tr>" + r.replace(/^\s*\||\|\s*$/g, "").split("|").map(c => "<td>" + inline(c.trim()) + "</td>").join("") + "</tr>").join("") + "</table>"; table = []; };
+  const close = () => { if (list) { out += `</${list}>`; list = null; } };
+  for (const l of lines) {
+    if (/^\s*\|.*\|\s*$/.test(l)) { close(); table.push(l); continue; } else flushT();
+    let m;
+    if ((m = l.match(/^\s*[-*•]\s+(.*)/))) { if (list !== "ul") { close(); out += "<ul>"; list = "ul"; } out += "<li>" + inline(m[1]) + "</li>"; }
+    else if ((m = l.match(/^\s*[\d۰-۹]+[.)]\s+(.*)/))) { if (list !== "ol") { close(); out += "<ol>"; list = "ol"; } out += "<li>" + inline(m[1]) + "</li>"; }
+    else if ((m = l.match(/^#{1,4}\s+(.*)/))) { close(); out += "<p><b>" + inline(m[1]) + "</b></p>"; }
+    else if (l.trim()) { close(); out += "<p>" + inline(l) + "</p>"; }
+  }
+  close(); flushT(); return out;
+}
+
+function add(cls, html) { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+  $("chat").appendChild(d); $("chat").scrollTop = 1e9; return d; }
+
+function render(info) {
+  $("domains").innerHTML = info.domains.map(d => `<button class="dom${d.key === S.domain ? " on" : ""}" data-k="${d.key}">${d.label}</button>`).join("");
+  $("depths").innerHTML = info.depths.map(d => `<button class="dp${d.key === S.depth ? " on" : ""}" data-k="${d.key}">${d.label}<small>(${fa(d.k)} بخش)</small></button>`).join(" ");
+  $("recent").innerHTML = info.recent.map(q => `<a>• ${esc(q)}</a>`).join("");
+  document.querySelectorAll(".dom").forEach(b => b.onclick = () => { S.domain = b.dataset.k; render(info); });
+  document.querySelectorAll(".dp").forEach(b => b.onclick = () => { S.depth = b.dataset.k; render(info); });
+  document.querySelectorAll(".recent a").forEach(a => a.onclick = () => { $("q").value = a.textContent.slice(2); });
+  if (info.mode === "replay" && !S.footDone) { $("foot").textContent += " · حالت بازپخش: پاسخ‌های ثبت‌شدهٔ آزمایش"; S.footDone = true; }
+}
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j;
+}
+
+async function ask() {
+  const q = $("q").value.trim(); if (!q || S.busy) return;
+  S.busy = true; $("send").disabled = true; $("q").value = "";
+  add("user", "👤 " + esc(q));
+  const wait = add("bot", '<span class="thinking">در حال جست‌وجو در آیین‌نامه‌ها و نوشتن پاسخ…</span>');
+  try {
+    const r = await api("/api/ask", { question: q, depth: S.depth, domain: S.domain });
+    const src = r.sources.length ? '<div class="srcs"><b>منبع:</b>' + r.sources.map(s =>
+        `<span class="chip${s.added ? " added" : ""}" title="${s.uid}">📄 ${esc(s.label)}</span>`).join("") + "</div>" : "";
+    wait.innerHTML = `<span class="who">🤖 دستیار (حالت ${r.depth_fa}):</span>` + md(r.answer) + src +
+      `<div class="meta"><span class="stars">${[1,2,3,4,5].map(i => `<span data-s="${i}">★</span>`).join("")}</span>
+       <button data-l="1" title="پسندیدم">👍</button><button data-l="0" title="نپسندیدم">👎</button>
+       <span>⏱ ${fa(r.latency_s)} ثانیه</span><span>شناسه ${r.id}</span></div>`;
+    wait.querySelectorAll(".stars span").forEach(st => st.onclick = () => {
+      wait.querySelectorAll(".stars span").forEach(x => x.classList.toggle("on", +x.dataset.s <= +st.dataset.s));
+      api("/api/feedback", { id: r.id, stars: +st.dataset.s }); });
+    wait.querySelectorAll(".meta button").forEach(b => b.onclick = () => {
+      wait.querySelectorAll(".meta button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+      api("/api/feedback", { id: r.id, like: b.dataset.l === "1" }); });
+    render(await api("/api/info"));
+  } catch (e) { wait.innerHTML = `<span class="err">خطا: ${esc(e.message)}</span>`; }
+  S.busy = false; $("send").disabled = false; $("q").focus();
+}
+
+$("send").onclick = ask;
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } });
+api("/api/info").then(async (info) => {
+  render(info);
+  const P = new URLSearchParams(location.search);          // ?depth=deep&ask=...&ask=...  (demo / screenshots)
+  if (P.get("depth")) { S.depth = P.get("depth"); render(info); }
+  for (const q of P.getAll("ask")) { $("q").value = q; await ask(); }
+});
+</script>
+</body>
+</html>

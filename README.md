@@ -125,6 +125,24 @@ python -m chunkrag.generate --retrieval out/retrieval/e5_question_user_2s2.jsonl
 python tools/two_stage_analysis.py --v2
 ```
 
+## Bylaw assistant (chat window)
+
+A local chat window over the best configuration of the study (parent-child, E5, two-stage v2,
+gpt-oss-120b with the M19 v24 prompt). Standard library only on top of the experiment's packages:
+
+```bash
+set M19_DIR=C:/path/M19-RAG-Judge-Benchmark
+python -m chunkrag.assistant --model-path C:/models/multilingual-e5-large --keys-file Keys.env
+# offline demo with the experiment's logged answers (gold questions only):
+python -m chunkrag.assistant --replay out/answers/e5_question_user.csv
+# real outputs on 8 new questions for the paper -> reports/assistant_samples.md
+python tools/assistant_samples.py --model-path C:/models/multilingual-e5-large --keys-file Keys.env
+```
+
+The window opens at http://127.0.0.1:8765: domain filter, answer depth (Instant k=3, Deep k=5,
+Deeper k=7), source chips per answer (dashed = added by stage 2), stars and like/dislike. Every
+answer and rating is logged to out/assistant/log.jsonl.
+
 ## Gold set versions
 
 `gold/gold_v1.json` is the reviewed set the main generation run started from. `gold/gold_v2.json`
