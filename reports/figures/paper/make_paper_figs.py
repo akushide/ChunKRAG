@@ -226,3 +226,21 @@ ax.tick_params(axis="y", length=0)
 ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, fontsize=8)
 save(fig, "fig6_two_stage")
 print("ok")
+
+# ---------------------------------------------------------------- Fig 8: accuracy vs token cost
+TC = J("token_cost.json")
+fig, ax = plt.subplots(figsize=(7.2, 3.6))
+for s in S:
+    xs = [TC[f"{s}|{k}"]["total"] for k in (3, 5, 7)]
+    ys = [100 * TC[f"{s}|{k}"]["C"] for k in (3, 5, 7)]
+    ax.plot(xs, ys, color=COL[s], ls=DASH[s], lw=1.8, marker="o", ms=5, label=LAB[s])
+    for x, y, k in zip(xs, ys, (3, 5, 7)):
+        ax.annotate(f"k={k}", (x, y), textcoords="offset points", xytext=(5, -10 if s == "fixed_w400_o80" and k == 7 else 4),
+                    fontsize=7, color=INK2)
+ax.set_xlabel("Mean tokens per answer (prompt + completion)")
+ax.set_ylabel("Fully correct, calibrated (%)")
+ax.xaxis.grid(True, color=GRID, lw=0.8)
+ax.yaxis.grid(True, color=GRID, lw=0.8)
+ax.set_axisbelow(True)
+ax.legend(fontsize=7.8, loc="lower right", handlelength=2.2)
+save(fig, "fig8_token_cost")
