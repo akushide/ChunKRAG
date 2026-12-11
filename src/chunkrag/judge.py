@@ -20,6 +20,7 @@ nli      M19 bidirectional NLI judge (mDeBERTa-v3-base-mnli-xnli); resumable.
 """
 import argparse
 import csv
+import hashlib
 import json
 import re
 import time
@@ -69,19 +70,24 @@ def windows(text, size=NLI_WINDOW, stride=NLI_STRIDE):
     return [text[i:i + size] for i in range(0, max(len(text) - size + stride, 1), stride)]
 
 
+def context_sha256(context):
+    return hashlib.sha256(context.encode("utf-8")).hexdigest()
+
+
 def prepare(a):
     """Evidence = the exact chunks each answer was generated from (its chunk_ids column), looked up in
     one or more retrieval dumps, so a later re-run of retrieval cannot shift the evidence. With --gold
     the reference answer is taken from that gold version (e.g. gold_v2) instead of the copy frozen
     into the answers CSV at generation time.
 
-    Two evidence files are written, both holding exactly the text the generator saw (the platform's
-    10,500-character context, verified against each answer's context_chars):
-      _evidence.csv      whole chunks, for the LLM evidence judge (which then must not cut chunks);
-      _evidence_nli.csv  the same text in overlapping 1,000-character windows, because the NLI model
-                         reads at most 512 tokens and M19 keeps only the first 1,500 characters of a
-                         chunk. Without this, evidence scores would penalise the strategies with long
-                         chunks (400-word windows, parents), which is the very comparison under test.
+    Two evidence files are written. For provenance-aware answer CSVs, their saved `context_text`
+    is hash-checked and is authoritative; this preserves an exact token-truncated context. Legacy
+    CSVs fall back to reconstructing the context from their chunk ids and retrieval dumps.
+    `_evidence.csv` holds the text for the LLM evidence judge, while `_evidence_nli.csv` holds
+    overlapping 1,000-character windows because the NLI model reads at most 512 tokens and M19
+    otherwise keeps only the first 1,500 characters of a chunk. Without windowing, evidence
+    scores would penalise long chunks (400-word windows, parents), which is the comparison under
+    test.
     """
     helpers, _ = m19.platform_helpers(a.m19)
     compose, max_ctx = helpers["compose_context"], helpers["MAX_CONTEXT"]
@@ -96,11 +102,8 @@ def prepare(a):
     if a.gold:
         gold = {q["id"]: q for q in json.load(open(a.gold, encoding="utf-8"))}
     rows, ev, ev_nli, changed, bad_ctx = [], [], [], set(), []
+    exact_contexts, legacy_truncated = 0, []
     for r in read_csv(a.answers):
-        ids = json.loads(r["chunk_ids"])
-        missing = [i for i in ids if i not in texts]
-        if missing:
-            raise SystemExit(f"{r['case_id']}: chunk ids not in the retrieval dumps: {missing}")
         ref = r["reference_answer"]
         if gold:
             ref = gold[r["qid"]]["answer"]
@@ -108,10 +111,30 @@ def prepare(a):
                 changed.add(r["qid"])
         rows.append({"case_id": r["case_id"], "benchmark_id": r["case_id"], "question": r["question"],
                      "reference_answer": ref, "answer": r["answer"], "gen_status": r["status"]})
-        chunks = [{"id": i, "text": texts[i]} for i in ids]
-        if len(compose(chunks, max_ctx)) != int(r["context_chars"]):
-            bad_ctx.append(r["case_id"])
-        seen = visible_chunks(chunks, compose, max_ctx)
+
+        # Matched-budget generation records the precise (possibly mid-chunk) context sent to the
+        # model. A non-empty SHA-256 marks it as authoritative and makes retrieval reconstruction
+        # unnecessary; this also permits judging after a retrieval dump has been archived.
+        saved_hash = r.get("context_sha256", "")
+        if saved_hash:
+            context = r.get("context_text", "")
+            if context_sha256(context) != saved_hash:
+                raise SystemExit(f"{r['case_id']}: saved context_sha256 does not match context_text")
+            if len(context) != int(r.get("context_chars") or 0):
+                bad_ctx.append(r["case_id"])
+            seen = [{"id": f"{r['case_id']}~exact_context", "text": context}]
+            exact_contexts += 1
+        else:
+            ids = json.loads(r["chunk_ids"])
+            missing = [i for i in ids if i not in texts]
+            if missing:
+                raise SystemExit(f"{r['case_id']}: chunk ids not in the retrieval dumps: {missing}")
+            chunks = [{"id": i, "text": texts[i]} for i in ids]
+            if len(compose(chunks, max_ctx)) != int(r["context_chars"]):
+                bad_ctx.append(r["case_id"])
+            seen = visible_chunks(chunks, compose, max_ctx)
+            if str(r.get("context_truncated", "")).lower() == "true":
+                legacy_truncated.append(r["case_id"])
         ev.append({"benchmark_id": r["case_id"], "status": "success",
                    "retrieval_json": json.dumps(seen, ensure_ascii=False)})
         ev_nli.append({"benchmark_id": r["case_id"], "status": "success", "retrieval_json": json.dumps(
@@ -126,8 +149,12 @@ def prepare(a):
     write_csv(a.out + "_evidence.csv", ["benchmark_id", "status", "retrieval_json"], ev)
     write_csv(a.out + "_evidence_nli.csv", ["benchmark_id", "status", "retrieval_json"], ev_nli)
     n_win = sum(len(json.loads(e["retrieval_json"])) for e in ev_nli)
+    if legacy_truncated:
+        print(f"WARNING: {len(legacy_truncated)} legacy truncated rows lack exact-context provenance; "
+              f"their evidence was reconstructed from whole chunks, e.g. {legacy_truncated[:3]}")
     print(f"{len(rows)} cases -> {a.out}_input.csv / _evidence.csv / _evidence_nli.csv "
-          f"(context verified; {n_win / len(ev_nli):.1f} NLI windows per case)")
+          f"(context verified; exact saved contexts={exact_contexts}; "
+          f"{n_win / len(ev_nli):.1f} NLI windows per case)")
 
 
 def numeric(a):

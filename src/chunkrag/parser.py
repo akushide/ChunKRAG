@@ -203,7 +203,8 @@ def parse_markdown(source: str, doc_id: str, title: str) -> Document:
         elif await_title and level <= 2 and not title_.startswith("مقدمه") and (":" not in ch_label or title_.startswith("موضوع")):
             # appendix title given as a heading right after "# پیوست شماره N"
             if ":" not in ch_label and not title_.startswith("موضوع"):
-                ch_label = f"{ch_label}: {re.split(r'\s+موضوع\s', title_)[0]}"
+                appendix_title = re.split(r"\s+موضوع\s", title_)[0]
+                ch_label = f"{ch_label}: {appendix_title}"
                 cur.chapter = ch_label
             text_buf.append(raw_title)
             await_title -= 1
