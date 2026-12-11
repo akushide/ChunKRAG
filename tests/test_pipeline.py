@@ -131,10 +131,6 @@ class TestPipeline(unittest.TestCase):
         self.assertIn("tvu-domain", out[0]["prompt_version"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestJudgeEvidence(unittest.TestCase):
     def test_visible_chunks_match_compose_context(self):
         from chunkrag.judge import visible_chunks, windows
@@ -203,3 +199,74 @@ class TestJsonFallback(unittest.TestCase):
             raise RuntimeError("429 rate limit")
         with self.assertRaises(RuntimeError):
             json_fallback(rate, log)(model="m")
+
+
+class TestMatchedBudgetProvenance(unittest.TestCase):
+    class CharEncoding:
+        def encode(self, text, disallowed_special=()):
+            return [ord(ch) for ch in text]
+
+        def decode(self, ids):
+            return "".join(chr(i) for i in ids)
+
+    def test_generator_records_exact_truncated_context(self):
+        from chunkrag.generate_matched_budget import Generator, context_sha256, user_content
+        helpers = {
+            "compose_context": lambda chunks, _max_chars: chunks[0]["text"],
+            "MAX_CONTEXT": 10_500,
+            "DEPTH_MAX_TOKENS": {"Deep": 100},
+            "_merge_continuation": lambda answer, part: (answer + part, True),
+            "_looks_unfinished": lambda answer: False,
+            "clean_display_citations": lambda answer: answer,
+        }
+        client = FakeClient([resp("پاسخ آزمایشی.")])
+        answer, meta, context_chars = Generator(client, helpers, "system").answer(
+            "سوال", [{"id": "c1", "text": "abcdef"}], "Deep", self.CharEncoding(), 4)
+        self.assertEqual(answer, "پاسخ آزمایشی.")
+        self.assertEqual(meta["context_text"], "abcd")
+        self.assertEqual(meta["context_sha256"], context_sha256("abcd"))
+        self.assertEqual(meta["context_original_sha256"], context_sha256("abcdef"))
+        self.assertEqual(meta["context_original_chars"], 6)
+        self.assertTrue(meta["context_truncated"])
+        self.assertEqual(context_chars, 4)
+        self.assertEqual(client.seen[0]["messages"][1]["content"], user_content("سوال", "abcd"))
+
+    def test_prepare_uses_saved_context_without_retrieval_reconstruction(self):
+        from chunkrag import judge
+        tmp = tempfile.mkdtemp()
+        answers = os.path.join(tmp, "answers.csv")
+        retrieval = os.path.join(tmp, "retrieval.jsonl")
+        out = os.path.join(tmp, "judge")
+        context = "<سند شماره=1>\nمتن بریده‌شده\n</سند>\n"
+        with open(answers, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["case_id", "qid", "question", "reference_answer", "answer",
+                                               "status", "context_chars", "context_sha256", "context_text",
+                                               "chunk_ids"])
+            w.writeheader()
+            w.writerow({"case_id": "case-1", "qid": "Q1", "question": "پرسش", "reference_answer": "مرجع",
+                        "answer": "پاسخ", "status": "success", "context_chars": len(context),
+                        "context_sha256": judge.context_sha256(context), "context_text": context,
+                        "chunk_ids": json.dumps(["missing-on-purpose"])})
+        open(retrieval, "w", encoding="utf-8").close()
+        old_helpers = judge.m19.platform_helpers
+        judge.m19.platform_helpers = lambda _path: ({"compose_context": lambda chunks, max_chars: "", "MAX_CONTEXT": 10_500}, "unused")
+        try:
+            judge.prepare(SimpleNamespace(m19=None, retrieval=[retrieval], gold="", answers=answers, out=out))
+        finally:
+            judge.m19.platform_helpers = old_helpers
+        with open(out + "_evidence.csv", encoding="utf-8-sig", newline="") as f:
+            evidence = list(csv.DictReader(f))
+        self.assertEqual(json.loads(evidence[0]["retrieval_json"])[0]["text"], context)
+
+    def test_append_rejects_legacy_schema(self):
+        from chunkrag.generate_matched_budget import append
+        path = os.path.join(tempfile.mkdtemp(), "legacy.csv")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerow(["case_id", "context_chars"])
+        with self.assertRaises(SystemExit) as raised:
+            append(path, {})
+        self.assertIn("legacy output schema", str(raised.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()
